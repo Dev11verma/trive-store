@@ -34,22 +34,14 @@ const PRODUCTS = [
           "assets/Hoodie%20acid/brown.jpg",
           "assets/Hoodie%20acid/brown%20b.jpg"
         ]
-      },
-      {
-        "name": "Forest Bottle Green",
-        "hex": "#1e382b",
-        "images": [
-          "assets/Hoodie%20acid/green.jpg",
-          "assets/Hoodie%20acid/green%20b.jpg"
-        ]
       }
     ]
   },
   {
     "id": "karan-arjun-01",
     "name": "Karan Arjun // Heavy Hoodie",
-    "price": 1299,
-    "originalPrice": 2199,
+    "price": 1799,
+    "originalPrice": 2499,
     "gender": "unisex",
     "category": "hoodie",
     "sku": "TRV-KA-01",
