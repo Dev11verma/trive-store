@@ -40,7 +40,6 @@ function renderLookbook() {
   const track = document.getElementById("nw-lookbook-track");
   if (!track) return;
   const lookbookItems = [
-    { id: "lb-01", img: "assets/lookbook/160951.jpeg", caption: "Drop 01 // Archival Heavywear" },
     { id: "lb-02", img: "assets/lookbook/160952.jpeg", caption: "Drop 01 // Street Edit" },
     { id: "lb-03", img: "assets/lookbook/160953.jpeg", caption: "Drop 01 // Night Run" },
     { id: "lb-04", img: "assets/lookbook/160954.jpeg", caption: "Drop 01 // Studio & Street" },
