@@ -911,6 +911,1051 @@ const PRODUCTS = [
     ]
   },
   {
+    "id": "malboro-tee-01",
+    "name": "Malboro Archive // Acid Wash Tee",
+    "price": 999,
+    "originalPrice": 1599,
+    "gender": "unisex",
+    "category": "t-shirt",
+    "sku": "TRV-MLB-01",
+    "tag": "Drop 01 // 240 GSM Acid Wash",
+    "desc": "240 GSM mineral-washed oversized tee featuring vintage graphic back artwork first and bold red chest box print second across 5 colorways.",
+    "colors": [
+      {
+        "name": "Washed Forest Green",
+        "hex": "#1e382b",
+        "images": [
+          "assets/Malboro/1.png",
+          "assets/Malboro/11.png"
+        ]
+      },
+      {
+        "name": "Washed Olive Drab",
+        "hex": "#4d5d3b",
+        "images": [
+          "assets/Malboro/2.png",
+          "assets/Malboro/22.png"
+        ]
+      },
+      {
+        "name": "Washed Indigo Blue",
+        "hex": "#263447",
+        "images": [
+          "assets/Malboro/3.png",
+          "assets/Malboro/33.png"
+        ]
+      },
+      {
+        "name": "Archival Maroon",
+        "hex": "#472228",
+        "images": [
+          "assets/Malboro/4.png",
+          "assets/Malboro/44.png"
+        ]
+      },
+      {
+        "name": "Washed Mineral Grey",
+        "hex": "#2b2b2e",
+        "images": [
+          "assets/Malboro/5.png",
+          "assets/Malboro/55.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shivaay-sweatshirt-01",
+    "name": "Shivaay // Archival Crewneck Sweatshirt",
+    "price": 1299,
+    "originalPrice": 2099,
+    "gender": "unisex",
+    "category": "t-shirt",
+    "sku": "TRV-SHVY-01",
+    "tag": "Drop 01 // Archival Crewneck",
+    "desc": "Heavyweight French terry crewneck featuring sacred Shiva & Trishul back print first and minimal chest emblem second across 4 pastel & clean colorways.",
+    "colors": [
+      {
+        "name": "Sky Ice",
+        "hex": "#93c5fd",
+        "images": [
+          "assets/Shivaay/1.png",
+          "assets/Shivaay/11.png"
+        ]
+      },
+      {
+        "name": "Mint Sage",
+        "hex": "#86efac",
+        "images": [
+          "assets/Shivaay/2.png",
+          "assets/Shivaay/22.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/Shivaay/3.png",
+          "assets/Shivaay/33.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/Shivaay/4.png",
+          "assets/Shivaay/44.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goku-tee-01",
+    "name": "Goku // Oversized Heavy Tee",
+    "price": 999,
+    "originalPrice": 1599,
+    "gender": "unisex",
+    "category": "t-shirt",
+    "sku": "TRV-GOKU-01",
+    "tag": "Drop 01 // Archival Heavy Tee",
+    "desc": "240 GSM oversized streetwear tee featuring full-back Goku artwork first and clean TRIVÉ front chest hit second.",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/goku/1.png",
+          "assets/goku/11.png"
+        ]
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/goku/2.png",
+          "assets/goku/22.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spotify-hoodie-01",
+    "name": "Now Playing // Archival Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-SPOT-01",
+    "tag": "Drop 01 // Full Palette",
+    "desc": "Heavyweight fleece hoodie featuring custom tracklist & waveform back print across 10 curated colorways.",
+    "colors": [
+      {
+        "name": "Sky Ice",
+        "hex": "#93c5fd",
+        "images": [
+          "assets/spotify/3.png",
+          "assets/spotify/3.png"
+        ]
+      },
+      {
+        "name": "Mint Sage",
+        "hex": "#86efac",
+        "images": [
+          "assets/spotify/4.png",
+          "assets/spotify/4.png"
+        ]
+      },
+      {
+        "name": "Terracotta Rose",
+        "hex": "#e11d48",
+        "images": [
+          "assets/spotify/5.png",
+          "assets/spotify/5.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/spotify/6.png",
+          "assets/spotify/6.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/spotify/7.png",
+          "assets/spotify/7.png"
+        ]
+      },
+      {
+        "name": "Mustard Ochre",
+        "hex": "#ca8a04",
+        "images": [
+          "assets/spotify/8.png",
+          "assets/spotify/8.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/spotify/9.png",
+          "assets/spotify/9.png"
+        ]
+      },
+      {
+        "name": "Crimson Red",
+        "hex": "#b91c1c",
+        "images": [
+          "assets/spotify/10.png",
+          "assets/spotify/10.png"
+        ]
+      },
+      {
+        "name": "Heather Grey",
+        "hex": "#9ca3af",
+        "images": [
+          "assets/spotify/11.png",
+          "assets/spotify/11.png"
+        ]
+      },
+      {
+        "name": "Olive Drab",
+        "hex": "#4d5d3b",
+        "images": [
+          "assets/spotify/12.png",
+          "assets/spotify/12.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "supra-hoodie-01",
+    "name": "Supra MK4 // Heavyweight Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-SUP-01",
+    "tag": "Drop 01 // JDM Archive",
+    "desc": "Heavyweight fleece hoodie featuring high-contrast crimson Supra MK4 back graphic first and JDM spec chest emblem second across 10 colorways.",
+    "colors": [
+      {
+        "name": "Cobalt Blue",
+        "hex": "#1d4ed8",
+        "images": [
+          "assets/SUPRAAA/1.png",
+          "assets/SUPRAAA/11.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/SUPRAAA/2.png",
+          "assets/SUPRAAA/22.png"
+        ]
+      },
+      {
+        "name": "Sky Ice",
+        "hex": "#93c5fd",
+        "images": [
+          "assets/SUPRAAA/3.png",
+          "assets/SUPRAAA/33.png"
+        ]
+      },
+      {
+        "name": "Olive Drab",
+        "hex": "#4d5d3b",
+        "images": [
+          "assets/SUPRAAA/4.png",
+          "assets/SUPRAAA/44.png"
+        ]
+      },
+      {
+        "name": "Heather Grey",
+        "hex": "#9ca3af",
+        "images": [
+          "assets/SUPRAAA/5.png",
+          "assets/SUPRAAA/55.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/SUPRAAA/6.png",
+          "assets/SUPRAAA/66.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/SUPRAAA/7.png",
+          "assets/SUPRAAA/77.png"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/SUPRAAA/8.png",
+          "assets/SUPRAAA/88.png"
+        ]
+      },
+      {
+        "name": "Crimson Red",
+        "hex": "#b91c1c",
+        "images": [
+          "assets/SUPRAAA/9.png",
+          "assets/SUPRAAA/99.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/SUPRAAA/10.png",
+          "assets/SUPRAAA/1010.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "karma-hoodie-01",
+    "name": "Karma Is Like A // Heavy Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-KRM-01",
+    "tag": "Drop 01 // Archival Heavywear",
+    "desc": "Oversized heavyweight fleece hoodie featuring bold typographic Karma back print across 9 colorways.",
+    "colors": [
+      {
+        "name": "Crimson Red",
+        "hex": "#b91c1c",
+        "images": [
+          "assets/KARMA/1.png",
+          "assets/KARMA/1.png"
+        ]
+      },
+      {
+        "name": "Powder Blue",
+        "hex": "#7dd3fc",
+        "images": [
+          "assets/KARMA/2.png",
+          "assets/KARMA/2.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/KARMA/3.png",
+          "assets/KARMA/3.png"
+        ]
+      },
+      {
+        "name": "Sky Ice",
+        "hex": "#93c5fd",
+        "images": [
+          "assets/KARMA/4.png",
+          "assets/KARMA/4.png"
+        ]
+      },
+      {
+        "name": "Olive Drab",
+        "hex": "#4d5d3b",
+        "images": [
+          "assets/KARMA/5.png",
+          "assets/KARMA/5.png"
+        ]
+      },
+      {
+        "name": "Heather Grey",
+        "hex": "#9ca3af",
+        "images": [
+          "assets/KARMA/6.png",
+          "assets/KARMA/6.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/KARMA/7.png",
+          "assets/KARMA/7.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/KARMA/8.png",
+          "assets/KARMA/8.png"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/KARMA/9.png",
+          "assets/KARMA/9.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vodka-hoodie-01",
+    "name": "Vodka Vintage Poster // Heavy Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-VDK-01",
+    "tag": "Drop 01 // Retro Poster Series",
+    "desc": "Heavyweight streetwear fleece hoodie featuring vintage illustrated Vodka poster back graphic across 8 colorways.",
+    "colors": [
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/VODKA/1.png",
+          "assets/VODKA/1.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/VODKA/2.png",
+          "assets/VODKA/2.png"
+        ]
+      },
+      {
+        "name": "Sky Ice",
+        "hex": "#93c5fd",
+        "images": [
+          "assets/VODKA/3.png",
+          "assets/VODKA/3.png"
+        ]
+      },
+      {
+        "name": "Heather Grey",
+        "hex": "#9ca3af",
+        "images": [
+          "assets/VODKA/4.png",
+          "assets/VODKA/4.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/VODKA/5.png",
+          "assets/VODKA/5.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/VODKA/6.png",
+          "assets/VODKA/6.png"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/VODKA/7.png",
+          "assets/VODKA/7.png"
+        ]
+      },
+      {
+        "name": "Crimson Red",
+        "hex": "#b91c1c",
+        "images": [
+          "assets/VODKA/8.png",
+          "assets/VODKA/8.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caffeine-hoodie-01",
+    "name": "Caffeine & Chaos // Heavyweight Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-CAF-01",
+    "tag": "Drop 01 // Archival Heavywear",
+    "desc": "Heavyweight fleece hoodie featuring bold crimson graphic back artwork first and clean TRIVÉ chest badge second across 5 colorways.",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/CAFFINE/11.png",
+          "assets/CAFFINE/5.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/CAFFINE/22.png",
+          "assets/CAFFINE/1.png"
+        ]
+      },
+      {
+        "name": "Sky Ice",
+        "hex": "#93c5fd",
+        "images": [
+          "assets/CAFFINE/33.png",
+          "assets/CAFFINE/2.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/CAFFINE/44.png",
+          "assets/CAFFINE/3.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/CAFFINE/55.png",
+          "assets/CAFFINE/4.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "make-money-hoodie-01",
+    "name": "Make Money // Heavyweight Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-MM-01",
+    "tag": "Drop 01 // Statement Fleece",
+    "desc": "Oversized heavyweight fleece hoodie featuring statement back typography first and minimal TRIVÉ chest emblem second across 7 colorways.",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/MAKE_MONEY/11.png",
+          "assets/MAKE_MONEY/1.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/MAKE_MONEY/22.png",
+          "assets/MAKE_MONEY/2.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/MAKE_MONEY/33.png",
+          "assets/MAKE_MONEY/3.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/MAKE_MONEY/44.png",
+          "assets/MAKE_MONEY/4.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/MAKE_MONEY/55.png",
+          "assets/MAKE_MONEY/5.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/MAKE_MONEY/66.png",
+          "assets/MAKE_MONEY/6.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/MAKE_MONEY/77.png",
+          "assets/MAKE_MONEY/7.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "money-follows-hoodie-01",
+    "name": "Money Follows Passion // Heavy Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-MFP-01",
+    "tag": "Drop 01 // Archival Heavywear",
+    "desc": "Heavyweight streetwear fleece hoodie featuring vertical MONEY FOLLOWS PASSION spine typography across 7 colorways.",
+    "colors": [
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/MONEY_FOLLOWS/1.png",
+          "assets/MONEY_FOLLOWS/1.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/MONEY_FOLLOWS/2.png",
+          "assets/MONEY_FOLLOWS/2.png"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/MONEY_FOLLOWS/3.png",
+          "assets/MONEY_FOLLOWS/3.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/MONEY_FOLLOWS/4.png",
+          "assets/MONEY_FOLLOWS/4.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/MONEY_FOLLOWS/5.png",
+          "assets/MONEY_FOLLOWS/5.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/MONEY_FOLLOWS/6.png",
+          "assets/MONEY_FOLLOWS/6.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/MONEY_FOLLOWS/7.png",
+          "assets/MONEY_FOLLOWS/7.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samurai-hoodie-01",
+    "name": "Ronin Archive // Heavyweight Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-RON-01",
+    "tag": "Drop 01 // Archival Heavywear",
+    "desc": "Heavyweight fleece hoodie featuring detailed Samurai & crimson calligraphy back graphic first and minimal TRIVÉ chest emblem second across 4 dark colorways.",
+    "colors": [
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/HOODIE/11.png",
+          "assets/HOODIE/1.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/HOODIE/33.png",
+          "assets/HOODIE/3.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/HOODIE/44.png",
+          "assets/HOODIE/4.png"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/HOODIE/55.png",
+          "assets/HOODIE/5.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "civic-hoodie-01",
+    "name": "Honda Civic Type-R // Heavy Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-CVC-01",
+    "tag": "Drop 01 // JDM Archive",
+    "desc": "Heavyweight streetwear hoodie featuring stacked crimson Honda Civic JDM back graphic first and Civic front chest emblem second across 7 colorways.",
+    "colors": [
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/CIVIC/11.png",
+          "assets/CIVIC/1.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/CIVIC/22.png",
+          "assets/CIVIC/2.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/CIVIC/33.png",
+          "assets/CIVIC/3.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/CIVIC/44.png",
+          "assets/CIVIC/4.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/CIVIC/55.png",
+          "assets/CIVIC/5.png"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/CIVIC/66.png",
+          "assets/CIVIC/6.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/CIVIC/77.png",
+          "assets/CIVIC/7.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anime-sweatshirt-01",
+    "name": "Wandering Blade // Archival Sweatshirt",
+    "price": 1299,
+    "originalPrice": 2099,
+    "gender": "unisex",
+    "category": "t-shirt",
+    "sku": "TRV-ANM-01",
+    "tag": "Drop 01 // Archival Crewneck",
+    "desc": "Heavyweight French terry crewneck featuring wandering ronin back artwork first and minimal TRIVÉ chest emblem second across 5 colorways.",
+    "colors": [
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/ANIME/11.png",
+          "assets/ANIME/1.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/ANIME/22.png",
+          "assets/ANIME/2.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/ANIME/44.png",
+          "assets/ANIME/4.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/ANIME/55.png",
+          "assets/ANIME/5.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/ANIME/66.png",
+          "assets/ANIME/6.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jagannath-zip-01",
+    "name": "Jagannath // Archival Zip-Up Hoodie",
+    "price": 1499,
+    "originalPrice": 2299,
+    "gender": "unisex",
+    "category": "zip-hoodie",
+    "sku": "TRV-JAG-ZIP-01",
+    "tag": "Drop 01 // Archival Zipwear",
+    "desc": "Full-zip heavyweight fleece hoodie in crisp white featuring vibrant Lord Jagannath back artwork and minimal chest crest.",
+    "colors": [
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/JAGANNATH_JACKET/11.png",
+          "assets/JAGANNATH_JACKET/1.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skate-buzz-hoodie-01",
+    "name": "Skate Buzz // Heavyweight Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-BUZ-01",
+    "tag": "Drop 01 // Street Culture",
+    "desc": "Oversized heavyweight fleece hoodie featuring crimson SKATE BUZZ back graphic first and TRIVÉ chest emblem second across 5 colorways.",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/BUZZ/11.png",
+          "assets/BUZZ/1.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/BUZZ/22.png",
+          "assets/BUZZ/2.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/BUZZ/33.png",
+          "assets/BUZZ/3.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/BUZZ/55.png",
+          "assets/BUZZ/5.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/BUZZ/66.png",
+          "assets/BUZZ/6.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-character-hoodie-01",
+    "name": "Main Character // Clapperboard Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-MC-01",
+    "tag": "Drop 01 // Cinema Series",
+    "desc": "Heavyweight streetwear fleece hoodie featuring crimson MAIN CHARACTER cinema clapperboard back print across 7 colorways.",
+    "colors": [
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/MAIN_H/11.png",
+          "assets/MAIN_H/11.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/MAIN_H/22.png",
+          "assets/MAIN_H/22.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/MAIN_H/33.png",
+          "assets/MAIN_H/33.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/MAIN_H/44.png",
+          "assets/MAIN_H/44.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/MAIN_H/55.png",
+          "assets/MAIN_H/55.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/MAIN_H/66.png",
+          "assets/MAIN_H/66.png"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/MAIN_H/77.png",
+          "assets/MAIN_H/77.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cherrie-latina-hoodie-01",
+    "name": "Cherrie // Latina Mami Heavy Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "women",
+    "category": "hoodie",
+    "sku": "TRV-CHR-01",
+    "tag": "Drop 01 // Women's Archive",
+    "desc": "Heavyweight fleece hoodie featuring glossy crimson Cherrie back artwork first and retro Latina Mami front graphic second across 7 colorways.",
+    "colors": [
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/CHERRY/11.png",
+          "assets/CHERRY/1.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/CHERRY/22.png",
+          "assets/CHERRY/2.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/CHERRY/33.png",
+          "assets/CHERRY/3.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/CHERRY/44.png",
+          "assets/CHERRY/4.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/CHERRY/55.png",
+          "assets/CHERRY/5.png"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/CHERRY/66.png",
+          "assets/CHERRY/6.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/CHERRY/77.png",
+          "assets/CHERRY/7.png"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tee-02",
     "name": "Sub-Zero Oversized Tee",
     "price": 1399,

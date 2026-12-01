@@ -10,10 +10,12 @@
 
 <!-- HOME CATALOG -->
 <main id="view-catalog" class="view active">
-    <div class="filter-section">
+  <div class="filter-section">
       <div class="category-pills">
         <button type="button" class="pill active" onclick="setCategoryFilter('all', this)">All Silhouettes</button>
         <button type="button" class="pill" onclick="setCategoryFilter('hoodie', this)">Hoodies</button>
+        <button type="button" class="pill" onclick="setCategoryFilter('zip-hoodie', this)">Zip Hoodies</button>
+        <button type="button" class="pill" onclick="setCategoryFilter('jacket', this)">Jackets</button>
         <button type="button" class="pill" onclick="setCategoryFilter('t-shirt', this)">T-Shirts</button>
         <button type="button" class="pill" onclick="setCategoryFilter('shirt', this)">Shirts</button>
         <button type="button" class="pill" onclick="setCategoryFilter('lower', this)">Lower Wear</button>
@@ -29,10 +31,19 @@
         <h2 style="font-size:clamp(22px, 4vw, 32px);font-weight:900;color:#fff;text-transform:uppercase;margin-top:4px;">The Street Editorial</h2>
       </div>
       <div style="display:grid;grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));gap:20px;">
-        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160959.jpeg" alt="Lookbook 1" style="width:100%;height:380px;object-fit:cover;"></div>
-        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160958.jpeg" alt="Lookbook 2" style="width:100%;height:380px;object-fit:cover;"></div>
-        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160957.jpeg" alt="Lookbook 3" style="width:100%;height:380px;object-fit:cover;"></div>
-        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160956.png" alt="Lookbook 4" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160959.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160959.png'" alt="Lookbook 1" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160958.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160958.png'" alt="Lookbook 2" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160957.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160957.png'" alt="Lookbook 3" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160956.png" onerror="this.onerror=null;this.src='assets/lookbook/160956.jpeg'" alt="Lookbook 4" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160951.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160951.png'" alt="Lookbook 5" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160952.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160952.png'" alt="Lookbook 6" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160953.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160953.png'" alt="Lookbook 7" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160954.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160954.png'" alt="Lookbook 8" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160960.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160960.png'" alt="Lookbook 9" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160961.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160961.png'" alt="Lookbook 10" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160962.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160962.png'" alt="Lookbook 11" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160963.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160963.png'" alt="Lookbook 12" style="width:100%;height:380px;object-fit:cover;"></div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;"><img src="assets/lookbook/160965.jpeg" onerror="this.onerror=null;this.src='assets/lookbook/160965.png'" alt="Lookbook 13" style="width:100%;height:380px;object-fit:cover;"></div>
       </div>
     </div>
 </main>

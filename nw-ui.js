@@ -40,13 +40,19 @@ function renderLookbook() {
   const track = document.getElementById("nw-lookbook-track");
   if (!track) return;
   const lookbookItems = [
-    { img: "assets/lookbook/160959.jpeg", caption: "ARCHIVE 01 // LOOK 01" },
-    { img: "assets/lookbook/160958.jpeg", caption: "ARCHIVE 01 // LOOK 02" },
-    { img: "assets/lookbook/160957.jpeg", caption: "ARCHIVE 01 // LOOK 03" },
-    { img: "assets/lookbook/160956.png", caption: "ARCHIVE 01 // LOOK 04" },
-    { img: "assets/lookbook/160953.jpeg", caption: "ARCHIVE 01 // LOOK 05" },
-    { img: "assets/lookbook/160951.jpeg", caption: "ARCHIVE 01 // LOOK 06" },
-    { img: "assets/lookbook/160950.jpeg", caption: "ARCHIVE 01 // LOOK 07" }
+    { id: "lb-01", img: "assets/lookbook/160951.jpeg", caption: "Drop 01 // Archival Heavywear" },
+    { id: "lb-02", img: "assets/lookbook/160952.jpeg", caption: "Drop 01 // Street Edit" },
+    { id: "lb-03", img: "assets/lookbook/160953.jpeg", caption: "Drop 01 // Night Run" },
+    { id: "lb-04", img: "assets/lookbook/160954.jpeg", caption: "Drop 01 // Studio & Street" },
+    { id: "lb-05", img: "assets/lookbook/160956.png", caption: "Drop 01 // Rider Fit" },
+    { id: "lb-06", img: "assets/lookbook/160957.jpeg", caption: "Drop 01 // Back Print Detail" },
+    { id: "lb-07", img: "assets/lookbook/160958.jpeg", caption: "Drop 01 // Touring Fleece" },
+    { id: "lb-08", img: "assets/lookbook/160959.jpeg", caption: "Drop 01 // On The Road" },
+    { id: "lb-09", img: "assets/lookbook/160960.jpeg", caption: "Drop 01 // Crimson Archive" },
+    { id: "lb-10", img: "assets/lookbook/160961.jpeg", caption: "Drop 01 // Everyday Drape" },
+    { id: "lb-11", img: "assets/lookbook/160962.jpeg", caption: "Drop 01 // Unisex Fit" },
+    { id: "lb-12", img: "assets/lookbook/160963.jpeg", caption: "Drop 01 // Midnight Drop" },
+    { id: "lb-13", img: "assets/lookbook/160965.jpeg", caption: "TRIVÉ // Community & Crew" }
   ];
   const cards = lookbookItems.map(item =>
     `<div class="nw-look" onclick="document.getElementById('root-hoodies').scrollIntoView({behavior:'smooth'})"><img src="${item.img}" alt="${item.caption}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.src.replace('.jpeg','.png');}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src=this.src.replace('.png','.jpg');}else{this.parentElement.style.display='none';}" /><span>${item.caption}</span></div>`
