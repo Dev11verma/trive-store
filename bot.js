@@ -19,7 +19,7 @@ const PRODUCTS = [
   { id: 'deal-01', name: "You Can't Please Everyone // Acid Wash Hoodie", price: 1799, sku: 'TRV-HD-01', category: 'Hoodie' },
   { id: 'biker-hoodie-01', name: 'Hypersport Biker Riding Hoodie', price: 2199, sku: 'TRV-HD-02', category: 'Hoodie' },
   { id: 'tee-drop-02', name: 'Lost But Never Broken // Oversized Tee', price: 1199, sku: 'TRV-TEE-02', category: 'T-Shirt' },
-  { id: 'tee-01', name: 'Born to Reign // Legacy Edition Tee', price: 1299, sku: 'TRV-TEE-01', category: 'T-Shirt' },
+  { id: 'tee-01', name: 'Born to Reign // Legacy Edition Tee', price: 1499, sku: 'TRV-TEE-01', category: 'T-Shirt' },
   { id: 'lower-01', name: 'Heavy Terry Archival Joggers', price: 1699, sku: 'TRV-LOW-01', category: 'Jogger' },
   { id: 'drop-porsche-01', name: 'Need Money For Porsche // Heavy Hoodie', price: 2299, sku: 'TRV-DROP3-01', category: 'Drop 03' },
   { id: 'drop-boss-02', name: 'Success & Power // Heavyweight Hoodie', price: 2299, sku: 'TRV-DROP3-02', category: 'Drop 03' },

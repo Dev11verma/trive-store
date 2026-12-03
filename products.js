@@ -3,7 +3,7 @@ const PRODUCTS = [
   {
     "id": "deal-01",
     "name": "You Can't Please Everyone // Acid Wash Hoodie",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 2099,
     "gender": "unisex",
     "category": "hoodie",
@@ -40,8 +40,8 @@ const PRODUCTS = [
   {
     "id": "karan-arjun-01",
     "name": "Karan Arjun // Heavy Hoodie",
-    "price": 1799,
-    "originalPrice": 2499,
+    "price": 1599,
+    "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
     "sku": "TRV-KA-01",
@@ -69,7 +69,7 @@ const PRODUCTS = [
   {
     "id": "trive-bhairav-collection-hoodie",
     "name": "TRIVÉ Bhairav Collection Heavyweight Hoodie",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 2099,
     "gender": "unisex",
     "category": "hoodie",
@@ -121,7 +121,7 @@ const PRODUCTS = [
   {
     "id": "krishn-01",
     "name": "Krishn // Archival Colorway Hoodie",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -254,7 +254,7 @@ const PRODUCTS = [
   {
     "id": "biker-hoodie-01",
     "name": "Hypersport Biker Riding Hoodie",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 2199,
     "gender": "men",
     "category": "hoodie",
@@ -366,6 +366,27 @@ const PRODUCTS = [
     ]
   },
   {
+    "id": "office-wear-zip-01",
+    "name": "TRIVÉ // Minimalist Office Wear Zip-Up Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "zip-hoodie",
+    "sku": "TRV-OFF-ZIP-01",
+    "tag": "Drop 01 // Essential Zipwear",
+    "desc": "Clean heavyweight fleece full-zip hoodie with a minimalist TRIVÉ chest crest and solid monochrome back—tailored for everyday office, travel, and smart-street layering.",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/OFFICE%20WEAR%20PLAIN/1.png",
+          "assets/OFFICE%20WEAR%20PLAIN/11.png"
+        ]
+      }
+    ]
+  },
+  {
     "id": "porsche-s-zip-01",
     "name": "Porsche S-Crest // Heavy Zip-Up Hoodie",
     "price": 1399,
@@ -450,7 +471,7 @@ const PRODUCTS = [
   {
     "id": "porsche-gt-01",
     "name": "Porsche 911 GT // Archival Sweatshirt",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 2099,
     "gender": "unisex",
     "category": "t-shirt",
@@ -519,7 +540,7 @@ const PRODUCTS = [
   {
     "id": "lions-roar-01",
     "name": "Lions Roar // Sovereign Sweatshirt",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 2099,
     "gender": "unisex",
     "category": "t-shirt",
@@ -786,7 +807,7 @@ const PRODUCTS = [
   {
     "id": "tee-01",
     "name": "Born to Reign // Legacy Edition Tee",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 1999,
     "gender": "unisex",
     "category": "t-shirt",
@@ -966,7 +987,7 @@ const PRODUCTS = [
   {
     "id": "shivaay-sweatshirt-01",
     "name": "Shivaay // Archival Crewneck Sweatshirt",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 2099,
     "gender": "unisex",
     "category": "t-shirt",
@@ -1693,7 +1714,7 @@ const PRODUCTS = [
   {
     "id": "anime-sweatshirt-01",
     "name": "Wandering Blade // Archival Sweatshirt",
-    "price": 1299,
+    "price": 1499,
     "originalPrice": 2099,
     "gender": "unisex",
     "category": "t-shirt",

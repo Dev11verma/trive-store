@@ -50,8 +50,8 @@ $BornToReignSection = @"
         </div>
 
         <div style="font-size:12px;color:#777;line-height:1.7;margin-bottom:24px;border-top:1px solid #1a1a1a;padding-top:16px;">
-          <div>• <strong>Graphic:</strong> Iconic Skeleton King 'Born to Reign' Back Print</div>
-          <div>• <strong>Fabric:</strong> 240 GSM Super Combed Cotton with Bio-Wash</div>
+          <div>ï¿½ <strong>Graphic:</strong> Iconic Skeleton King 'Born to Reign' Back Print</div>
+          <div>ï¿½ <strong>Fabric:</strong> 240 GSM Super Combed Cotton with Bio-Wash</div>
         </div>
 
         <button type="button" onclick="orderReignTee()" style="width:100%;padding:16px;background:#d7ff3e;color:#000;border:none;border-radius:8px;font-weight:900;letter-spacing:0.12em;font-size:14px;text-transform:uppercase;cursor:pointer;">
@@ -114,7 +114,7 @@ $BornToReignSection = @"
     function orderReignTee() {
       cart.push({
         name: 'Born to Reign // Legacy Edition Tee',
-        price: 1299,
+        price: 1499,
         color: reignColor.toUpperCase(),
         size: reignSize,
         image: reignData[reignColor]['front'],

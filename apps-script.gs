@@ -6,7 +6,7 @@
   var name = "Valued Customer";
   var phone = "N/A";
   var prodName = "TRIVÉ Garment";
-  var price = "1299";
+  var price = "1499";
   var paymentId = "COD_ORDER";
   var paymentMode = "prepaid";
   var rawItems = [];
@@ -132,11 +132,11 @@ function sendOrderToQikink(orderId, name, phone, street, city, state, pincode, p
       lineItems.push({
         sku: mapProductToQikinkSku(it.name || prodName),
         quantity: Number(it.quantity) || 1,
-        price: Number(it.price) || Number(price) || 1299
+        price: Number(it.price) || Number(price) || 1499
       });
     }
   } else {
-    lineItems.push({ sku: mapProductToQikinkSku(prodName), quantity: 1, price: Number(price) || 1299 });
+    lineItems.push({ sku: mapProductToQikinkSku(prodName), quantity: 1, price: Number(price) || 1499 });
   }
 
   var orderRes = UrlFetchApp.fetch("https://api.qikink.com/api/v1/orders", {
@@ -146,7 +146,7 @@ function sendOrderToQikink(orderId, name, phone, street, city, state, pincode, p
     payload: JSON.stringify({
       order_id: orderId,
       payment_mode: paymentMode || "prepaid",
-      total_amount: Number(price) || 1299,
+      total_amount: Number(price) || 1499,
       shipping_address: {
         name: name,
         phone: String(phone).replace(/^0+/, ""),

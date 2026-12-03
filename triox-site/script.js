@@ -1,6 +1,6 @@
 const products=[
-{name:"Lost But Never Broken Tee",color:"Black",price:1299,tag:"Oversized Tee"},
-{name:"Lost But Never Broken Tee",color:"Off-White",price:1299,tag:"Oversized Tee"},
+{name:"Lost But Never Broken Tee",color:"Black",price:1499,tag:"Oversized Tee"},
+{name:"Lost But Never Broken Tee",color:"Off-White",price:1499,tag:"Oversized Tee"},
 {name:"Compass Boxy Sweatshirt",color:"Charcoal",price:1799,tag:"Boxy Fit"},
 {name:"Northbound Heavyweight Hoodie",color:"Black",price:2399,tag:"Premium Hoodie"},
 {name:"TRIOX Compass Cap",color:"Black",price:699,tag:"Accessory"}

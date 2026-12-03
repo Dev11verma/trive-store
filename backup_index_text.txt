@@ -1979,7 +1979,7 @@
 
         name: 'BORN TO RULE Tee',
 
-        price: 1299,
+        price: 1499,
 
         gender: 'men',
 
