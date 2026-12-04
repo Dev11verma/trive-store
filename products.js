@@ -380,8 +380,10 @@ const PRODUCTS = [
         "name": "Onyx Black",
         "hex": "#18181b",
         "images": [
+          "assets/OFFICE%20WEAR%20PLAIN/11.png",
           "assets/OFFICE%20WEAR%20PLAIN/1.png",
-          "assets/OFFICE%20WEAR%20PLAIN/11.png"
+          "assets/OFFICE%20WEAR%20PLAIN/22.png",
+          "assets/OFFICE%20WEAR%20PLAIN/2.png"
         ]
       }
     ]
