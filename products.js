@@ -38,6 +38,210 @@ const PRODUCTS = [
     ]
   },
   {
+    "id": "wabi-sabi-hoodie-01",
+    "name": "Wabi Sabi // Minimalist Heavy Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-WSB-01",
+    "tag": "Drop 01 // Zen Minimal",
+    "desc": "Heavyweight fleece hoodie featuring minimal Wabi Sabi back typography first and clean monochrome front second across 3 pastel & pure colorways.",
+    "colors": [
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/WABI_SABI/11.png",
+          "assets/WABI_SABI/1.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/WABI_SABI/22.png",
+          "assets/WABI_SABI/2.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/WABI_SABI/33.png",
+          "assets/WABI_SABI/3.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "break-the-pattern-hoodie-01",
+    "name": "Break The Pattern // Heavyweight Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-PTN-01",
+    "tag": "Drop 01 // Statement Fleece",
+    "desc": "Oversized heavyweight fleece hoodie featuring bold crimson BREAK THE PATTERN back graphic across 5 colorways.",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/PATTERN/11.png",
+          "assets/PATTERN/11.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/PATTERN/22.png",
+          "assets/PATTERN/22.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/PATTERN/33.png",
+          "assets/PATTERN/33.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/PATTERN/44.png",
+          "assets/PATTERN/44.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/PATTERN/55.png",
+          "assets/PATTERN/55.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "too-sexy-hoodie-01",
+    "name": "Too Sexy For My Sims // Heavy Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-SXY-01",
+    "tag": "Drop 01 // Archival Heavywear",
+    "desc": "Heavyweight fleece hoodie featuring crimson graphic back typography first and minimal TRIVÉ chest emblem second across 6 colorways.",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/SEXY/11.png",
+          "assets/SEXY/1.png"
+        ]
+      },
+      {
+        "name": "Forest Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/SEXY/22.png",
+          "assets/SEXY/2.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/SEXY/33.png",
+          "assets/SEXY/3.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/SEXY/44.png",
+          "assets/SEXY/4.png"
+        ]
+      },
+      {
+        "name": "Burgundy Wine",
+        "hex": "#4c0519",
+        "images": [
+          "assets/SEXY/55.png",
+          "assets/SEXY/5.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/SEXY/66.png",
+          "assets/SEXY/6.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "who-cares-hoodie-01",
+    "name": "Who Cares // Heavyweight Hoodie",
+    "price": 1399,
+    "originalPrice": 2199,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-WC-01",
+    "tag": "Drop 01 // Statement Fleece",
+    "desc": "Heavyweight fleece hoodie featuring bold WHO CARES back print first and clean monochrome front second across 5 colorways.",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/WHO_CARES/11.png",
+          "assets/WHO_CARES/1.png"
+        ]
+      },
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/WHO_CARES/22.png",
+          "assets/WHO_CARES/2.png"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/WHO_CARES/33.png",
+          "assets/WHO_CARES/3.png"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/WHO_CARES/44.png",
+          "assets/WHO_CARES/4.png"
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/WHO_CARES/55.png",
+          "assets/WHO_CARES/5.png"
+        ]
+      }
+    ]
+  },
+  {
     "id": "karan-arjun-01",
     "name": "Karan Arjun // Heavy Hoodie",
     "price": 1599,
