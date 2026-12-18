@@ -40,6 +40,10 @@ function renderLookbook() {
   const track = document.getElementById("nw-lookbook-track");
   if (!track) return;
   const lookbookItems = [
+    { id: "lb-14", img: "assets/lookbook/160966.jpeg", caption: "Karan Arjun // Monochrome Edit" },
+    { id: "lb-15", img: "assets/lookbook/160967.jpeg", caption: "Main Character // Balcony Drop" },
+    { id: "lb-16", img: "assets/lookbook/160968.jpeg", caption: "Main Character // Noir Fit" },
+    { id: "lb-17", img: "assets/lookbook/160969.jpeg", caption: "Karan Arjun // Verified Fit" },
     { id: "lb-02", img: "assets/lookbook/160952.jpeg", caption: "Drop 01 // Street Edit" },
     { id: "lb-03", img: "assets/lookbook/160953.jpeg", caption: "Drop 01 // Night Run" },
     { id: "lb-04", img: "assets/lookbook/160954.jpeg", caption: "Drop 01 // Studio & Street" },
@@ -52,7 +56,7 @@ function renderLookbook() {
     { id: "lb-11", img: "assets/lookbook/160962.jpeg", caption: "Drop 01 // Unisex Fit" },
     { id: "lb-12", img: "assets/lookbook/160963.jpeg", caption: "Drop 01 // Midnight Drop" },
     { id: "lb-13", img: "assets/lookbook/160965.jpeg", caption: "TRIVÉ // Community & Crew" }
-  ];
+];
   const cards = lookbookItems.map(item =>
     `<div class="nw-look" onclick="document.getElementById('root-hoodies').scrollIntoView({behavior:'smooth'})"><img src="${item.img}" alt="${item.caption}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.src.replace('.jpeg','.png');}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src=this.src.replace('.png','.jpg');}else{this.parentElement.style.display='none';}" /><span>${item.caption}</span></div>`
   ).join("");
