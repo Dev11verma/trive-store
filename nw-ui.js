@@ -40,21 +40,21 @@ function renderLookbook() {
   const track = document.getElementById("nw-lookbook-track");
   if (!track) return;
   const lookbookItems = [
+    { id: "lb-18", img: "assets/lookbook/160970.jpeg", caption: "You Might Be Drunk // Lookbook 01" },
+    { id: "lb-19", img: "assets/lookbook/160971.jpeg", caption: "You Might Be Drunk // Monochrome Edit" },
+    { id: "lb-20", img: "assets/lookbook/160972.jpeg", caption: "You Might Be Drunk // Rooftop Fit" },
     { id: "lb-14", img: "assets/lookbook/160966.jpeg", caption: "Karan Arjun // Monochrome Edit" },
     { id: "lb-15", img: "assets/lookbook/160967.jpeg", caption: "Main Character // Balcony Drop" },
     { id: "lb-16", img: "assets/lookbook/160968.jpeg", caption: "Main Character // Noir Fit" },
     { id: "lb-17", img: "assets/lookbook/160969.jpeg", caption: "Karan Arjun // Verified Fit" },
+    { id: "lb-01", img: "assets/lookbook/160951.jpeg", caption: "Drop 01 // Rider Fit" },
     { id: "lb-02", img: "assets/lookbook/160952.jpeg", caption: "Drop 01 // Street Edit" },
-    { id: "lb-03", img: "assets/lookbook/160953.jpeg", caption: "Drop 01 // Night Run" },
     { id: "lb-04", img: "assets/lookbook/160954.jpeg", caption: "Drop 01 // Studio & Street" },
-    { id: "lb-05", img: "assets/lookbook/160956.png", caption: "Drop 01 // Rider Fit" },
     { id: "lb-06", img: "assets/lookbook/160957.jpeg", caption: "Drop 01 // Back Print Detail" },
     { id: "lb-07", img: "assets/lookbook/160958.jpeg", caption: "Drop 01 // Touring Fleece" },
     { id: "lb-08", img: "assets/lookbook/160959.jpeg", caption: "Drop 01 // On The Road" },
-    { id: "lb-09", img: "assets/lookbook/160960.jpeg", caption: "Drop 01 // Crimson Archive" },
     { id: "lb-10", img: "assets/lookbook/160961.jpeg", caption: "Drop 01 // Everyday Drape" },
     { id: "lb-11", img: "assets/lookbook/160962.jpeg", caption: "Drop 01 // Unisex Fit" },
-    { id: "lb-12", img: "assets/lookbook/160963.jpeg", caption: "Drop 01 // Midnight Drop" },
     { id: "lb-13", img: "assets/lookbook/160965.jpeg", caption: "TRIVÉ // Community & Crew" }
 ];
   const cards = lookbookItems.map(item =>
