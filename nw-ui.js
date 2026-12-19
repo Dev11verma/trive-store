@@ -47,7 +47,6 @@ function renderLookbook() {
     { id: "lb-15", img: "assets/lookbook/160967.jpeg", caption: "Main Character // Balcony Drop" },
     { id: "lb-16", img: "assets/lookbook/160968.jpeg", caption: "Main Character // Noir Fit" },
     { id: "lb-17", img: "assets/lookbook/160969.jpeg", caption: "Karan Arjun // Verified Fit" },
-    { id: "lb-01", img: "assets/lookbook/160951.jpeg", caption: "Drop 01 // Rider Fit" },
     { id: "lb-02", img: "assets/lookbook/160952.jpeg", caption: "Drop 01 // Street Edit" },
     { id: "lb-04", img: "assets/lookbook/160954.jpeg", caption: "Drop 01 // Studio & Street" },
     { id: "lb-06", img: "assets/lookbook/160957.jpeg", caption: "Drop 01 // Back Print Detail" },
