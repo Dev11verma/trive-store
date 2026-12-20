@@ -40,7 +40,7 @@ const PRODUCTS = [
   {
     "id": "wabi-sabi-hoodie-01",
     "name": "Wabi Sabi // Minimalist Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -77,7 +77,7 @@ const PRODUCTS = [
   {
     "id": "break-the-pattern-hoodie-01",
     "name": "Break The Pattern // Heavyweight Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -130,7 +130,7 @@ const PRODUCTS = [
   {
     "id": "too-sexy-hoodie-01",
     "name": "Too Sexy For My Sims // Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -191,7 +191,7 @@ const PRODUCTS = [
   {
     "id": "who-cares-hoodie-01",
     "name": "Who Cares // Heavyweight Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -384,7 +384,7 @@ const PRODUCTS = [
   {
     "id": "office-wear-zip-01",
     "name": "TRIVÉ // Minimalist Office Wear Zip-Up Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "zip-hoodie",
@@ -407,7 +407,7 @@ const PRODUCTS = [
   {
     "id": "porsche-s-zip-01",
     "name": "Porsche S-Crest // Heavy Zip-Up Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "zip-hoodie",
@@ -673,7 +673,7 @@ const PRODUCTS = [
   {
     "id": "spotify-hoodie-01",
     "name": "Now Playing // Archival Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -696,7 +696,7 @@ const PRODUCTS = [
   {
     "id": "supra-hoodie-01",
     "name": "Supra MK4 // Heavyweight Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -719,7 +719,7 @@ const PRODUCTS = [
   {
     "id": "karma-hoodie-01",
     "name": "Karma Is Like A // Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -741,7 +741,7 @@ const PRODUCTS = [
   {
     "id": "vodka-hoodie-01",
     "name": "Vodka Vintage Poster // Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -762,7 +762,7 @@ const PRODUCTS = [
   {
     "id": "caffeine-hoodie-01",
     "name": "Caffeine & Chaos // Heavyweight Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -780,7 +780,7 @@ const PRODUCTS = [
   {
     "id": "make-money-hoodie-01",
     "name": "Make Money // Heavyweight Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -800,7 +800,7 @@ const PRODUCTS = [
   {
     "id": "money-follows-hoodie-01",
     "name": "Money Follows Passion // Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -820,7 +820,7 @@ const PRODUCTS = [
   {
     "id": "samurai-hoodie-01",
     "name": "Ronin Archive // Heavyweight Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -837,7 +837,7 @@ const PRODUCTS = [
   {
     "id": "civic-hoodie-01",
     "name": "Honda Civic Type-R // Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -889,7 +889,7 @@ const PRODUCTS = [
   {
     "id": "skate-buzz-hoodie-01",
     "name": "Skate Buzz // Heavyweight Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -907,7 +907,7 @@ const PRODUCTS = [
   {
     "id": "main-character-hoodie-01",
     "name": "Main Character // Clapperboard Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -927,7 +927,7 @@ const PRODUCTS = [
   {
     "id": "cherrie-latina-hoodie-01",
     "name": "Cherrie // Latina Mami Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "women",
     "category": "hoodie",
@@ -947,7 +947,7 @@ const PRODUCTS = [
   {
     "id": "inner-peace-hoodie-01",
     "name": "Inner Peace // Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -965,7 +965,7 @@ const PRODUCTS = [
   {
     "id": "butterfly-hoodie-01",
     "name": "Butterfly // Heavy Hoodie",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
@@ -1017,7 +1017,7 @@ const PRODUCTS = [
   {
     "id": "tee-02",
     "name": "Sub-Zero Oversized Tee",
-    "price": 1399,
+    "price": 1599,
     "originalPrice": 1999,
     "gender": "women",
     "category": "t-shirt",
