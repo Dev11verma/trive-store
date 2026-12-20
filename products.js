@@ -511,7 +511,7 @@ const PRODUCTS = [
   },
   {
     "id": "child-of-god-tee-01",
-    "name": "Child Of God // Heavy Graphic Tee",
+    "name": "Child of God // Heavy Graphic Tee",
     "price": 999,
     "originalPrice": 1599,
     "gender": "unisex",
@@ -964,7 +964,7 @@ const PRODUCTS = [
   },
   {
     "id": "butterfly-hoodie-01",
-    "name": "ButterFly // Heavy Hoodie",
+    "name": "Butterfly // Heavy Hoodie",
     "price": 1399,
     "originalPrice": 2199,
     "gender": "unisex",

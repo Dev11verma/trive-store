@@ -234,6 +234,7 @@
           <input class="arch-input" id="co-addr" required placeholder="Street Address / House / Landmark" />
           <div class="arch-row">
             <input class="arch-input" id="co-city" required placeholder="City" />
+            <input class="arch-input" id="co-state" required placeholder="State" />
             <input class="arch-input" id="co-pin" required pattern="[0-9]{6}" placeholder="PIN Code (6 digits)" />
           </div>
 
@@ -242,6 +243,7 @@
             <option value="UPI">Instant UPI / QR — ₹0 Shipping &amp; Handling</option>
             <option value="COD">Cash on Delivery (COD) — +₹149 Handling Fee</option>
           </select>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;">Dispatch in 24–48 business hours · Delivery in 5–7 business days across India · UPI prepaid ₹0 handling fee · COD +₹149 handling fee · 7-day size exchange on standard items.</p>
         </div>
 
         <aside class="summary-card">
@@ -249,7 +251,7 @@
           <div id="co-items"></div>
           <div style="margin-top:12px;">
             <div style="display:flex;gap:8px;">
-              <input class="arch-input" id="co-coupon" placeholder="Coupon code (₹2,500+ orders)" style="margin-bottom:0;text-transform:uppercase;" />
+              <input class="arch-input" id="co-coupon" placeholder="Coupon code — FIRST50 = 38% off ₹2,500+" style="margin-bottom:0;text-transform:uppercase;" />
               <button type="button" onclick="applyCouponCode()" style="padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--ink);color:#F5F0E6;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;">Apply</button>
             </div>
             <div id="co-coupon-msg" style="font-size:12px;margin-top:6px;min-height:16px;color:var(--muted);"></div>
@@ -275,7 +277,7 @@
     const MIN_COUPON_SUBTOTAL = 2500;
     const bag = JSON.parse(localStorage.getItem("trive_cart") || localStorage.getItem("nw_trive_bag") || "[]");
     const saved = JSON.parse(localStorage.getItem("trive_shipping") || "null");
-    if (saved) ["name","email","phone","addr","city","pin"].forEach(k => { const el = document.getElementById("co-" + k); if (el && saved[k]) el.value = saved[k]; });
+    if (saved) ["name","email","phone","addr","city","state","pin"].forEach(k => { const el = document.getElementById("co-" + k); if (el && saved[k]) el.value = saved[k]; });
     const pm = localStorage.getItem("trive_pay_mode");
     if (pm && document.getElementById("co-mode")) document.getElementById("co-mode").value = pm;
 
@@ -373,6 +375,7 @@
         phone: document.getElementById("co-phone").value.trim(),
         addr: document.getElementById("co-addr").value.trim(),
         city: document.getElementById("co-city").value.trim(),
+        state: document.getElementById("co-state").value.trim(),
         pin: document.getElementById("co-pin").value.trim()
       };
       localStorage.setItem("trive_shipping", JSON.stringify(ship));
