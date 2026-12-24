@@ -163,7 +163,3 @@ body{background:linear-gradient(180deg,#F6F0E4 0%,#EFE6D6 55%,#F6F0E4 100%)}
 @media(max-width:640px){.nw-bag-nudge{bottom:118px}}
 
 
-/* Baoli artwork backdrop behind main banner */
-#root-banner{position:relative;padding:28px 0 8px;background:url("assets/Main/baoli-backdrop.svg") center 38%/cover no-repeat}
-#root-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,240,228,.55),rgba(246,240,228,.18) 45%,rgba(246,240,228,.72));pointer-events:none}
-#root-banner .nw-banner{position:relative;z-index:1;margin-top:0}
