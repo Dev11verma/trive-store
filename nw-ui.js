@@ -3,7 +3,7 @@ const colorIdx = {}, sizeIdx = {};
 let nwBag = JSON.parse(localStorage.getItem("trive_cart") || localStorage.getItem("nw_trive_bag") || "[]");
 
 function mountShell() {
-  document.getElementById("root-ticker").innerHTML = `<div class="nw-ticker">DROP 01 LIVE // BORN TO RULE • FIRST50 = 38% OFF UP TO ₹1,000 ON ₹2,500+ • UPI ₹0 FEE • COD +₹149</div>`;
+  document.getElementById("root-ticker").innerHTML = `<div class="nw-ticker">DROP 01 LIVE // BORN TO RULE • FIRST50 = ₹300 OFF ON ₹2,500+ • UPI ₹0 FEE • COD +₹149</div>`;
   document.getElementById("root-header").innerHTML = `<div class="nw-header"><nav class="nw-nav"><a href="index.html" class="nw-brand">TRIVÉ</a><div class="nw-links"><a href="#root-hoodies">Hoodies</a><a href="#root-zip-hoodies">Zip Hoodies</a><a href="#root-jackets">Jackets</a><a href="#root-tees">Tees &amp; Sweatshirts</a><a href="#root-shirts">Shirts</a><a href="#root-lowerwear">Lowerwear</a><a href="#root-custom">Custom Atelier</a><a href="#root-reviews">Reviews</a><a href="#root-faq">FAQ</a><a href="#root-story">Our Story</a></div><div class="nw-actions"><button type="button" class="nw-btn ghost nw-burger" aria-label="Menu" onclick="document.querySelector('.nw-links').classList.toggle('open')">☰</button><button type="button" class="nw-btn ghost" onclick="openTrackModal()">Track AWB</button><button type="button" class="nw-btn" onclick="openBag()">Bag (<span id="nw-bag-count">0</span>)</button></div></nav></div>`;
   document.getElementById("root-banner").innerHTML = `<div class="nw-banner"><div class="nw-banner-box"><img src="assets/Main/banner.svg" fetchpriority="high" alt="TRIVÉ Archival Heritage Banner" onerror="this.style.display='none'" /><div class="nw-banner-bar"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;">DROP 01 // ARCHIVAL HEAVYWEAR</span><button type="button" class="nw-btn" style="background:var(--gold-soft);color:#161412;border-color:var(--gold-soft);" onclick="toggleGlobalView()">View: <span id="nw-view-txt">Back Artwork</span></button></div></div></div>`;
   document.getElementById("root-lookbook").innerHTML = `<div class="nw-lookbook"><div class="nw-marquee" id="nw-lookbook-track"></div></div>`;
@@ -142,8 +142,8 @@ function renderBag() {
   const promoHint = sub === 0
     ? ""
     : rem > 0
-      ? `<div style="background:rgba(212,175,55,.12);border:1px solid var(--gold);color:var(--ink);padding:8px 12px;border-radius:10px;font-size:12px;margin-top:6px;">Add <strong>₹${rem}</strong> more to unlock <strong>FIRST50 (38% OFF up to ₹1,000)</strong> on orders ₹2,500+</div>`
-      : `<div style="background:rgba(37,211,102,.14);border:1px solid #25D366;color:var(--ink);padding:8px 12px;border-radius:10px;font-size:12px;margin-top:6px;">✓ Cart eligible for <strong>FIRST50 (38% OFF up to ₹1,000)</strong> — apply at checkout!</div>`;
+      ? `<div style="background:rgba(212,175,55,.12);border:1px solid var(--gold);color:var(--ink);padding:8px 12px;border-radius:10px;font-size:12px;margin-top:6px;">Add <strong>₹${rem}</strong> more to unlock <strong>FIRST50 (₹300 OFF)</strong> on orders ₹2,500+</div>`
+      : `<div style="background:rgba(37,211,102,.14);border:1px solid #25D366;color:var(--ink);padding:8px 12px;border-radius:10px;font-size:12px;margin-top:6px;">✓ Cart eligible for <strong>FIRST50 (₹300 OFF)</strong> — apply at checkout!</div>`;
 
   document.getElementById("nw-bag-total").textContent = `Total: ₹${sub + fee}`;
   document.getElementById("nw-bag-list").innerHTML = (nwBag.length
@@ -183,7 +183,7 @@ function openProduct(id){
           <li>Dispatch 24–48 business hours • Delivery 5–7 business days</li>
           <li>COD available (+₹149) • UPI prepaid ₹0 fee</li>
           <li>7-day size exchange (unworn, tags intact)</li>
-          <li>FIRST50: 38% off up to ₹1,000 on ₹2,500+ orders</li>
+          <li>FIRST50: ₹300 off on ₹2,500+ orders</li>
         </ul>
         ${isSoon ? `<button type="button" class="nw-add" disabled style="opacity:.55;cursor:not-allowed;">Coming Soon // Drop 03</button>` : `<button type="button" class="nw-add" onclick="addProd('${p.id}'); closeProduct();">+ Add to Bag (${escHtml(c.name)} / ${sz})</button>`}
       </div>

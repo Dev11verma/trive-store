@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>TRIVÉ // Story Generator</title>
+  <title>TRIVÃ‰ // Story Generator</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: #090909; color: #fff; font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; gap: 20px; }
@@ -20,7 +20,7 @@
     <select id="bg-picker"></select>
     <label for="file-picker">Upload Photo</label>
     <input id="file-picker" type="file" accept="image/*" style="display:none;" />
-    <button class="download" id="download-btn">Download 1080×1920 PNG</button>
+    <button class="download" id="download-btn">Download 1080Ã—1920 PNG</button>
   </div>
   <canvas id="teaser-canvas" width="1080" height="1920"></canvas>
   <script>
@@ -29,13 +29,13 @@
     const bgPicker = document.getElementById('bg-picker');
     const filePicker = document.getElementById('file-picker');
     const slideBtns = document.querySelectorAll('.slide-btn');
-    const photoPaths = ['./assets/lookbook/160961.jpeg', './assets/lookbook/160951.jpeg', './assets/lookbook/160952.jpeg', './assets/lookbook/160954.jpeg', './assets/lookbook/160962.jpeg', './assets/lookbook/160965.jpeg', './assets/lookbook/160957.jpeg', './assets/lookbook/160958.jpeg', './assets/lookbook/160959.jpeg'];
+    const photoPaths = ['./assets/lookbook/160950.jpeg', './assets/lookbook/160951.jpeg', './assets/lookbook/160952.jpeg', './assets/lookbook/160954.jpeg', './assets/lookbook/160955.jpeg', './assets/lookbook/160956.png', './assets/lookbook/160957.jpeg', './assets/lookbook/160958.jpeg', './assets/lookbook/160959.jpeg'];
     let currentSlide = 0, loadedImages = [], selectedIdx = 0;
 
     const slides = [
-      { badge: 'TRIVE HEAVYWEAR // DROP 01', t1: 'BORN', t2: 'TO RULE', sub: 'ARCHIVAL STREET SILHOUETTES • 240–380 GSM COMBED COTTON', pill: 'DROPPING DECEMBER 1', cta: 'VIP EARLY ACCESS ? TRIVESTORE.IN' },
-      { badge: '240–380 GSM // HEAVY FLEECE & COTTON', t1: 'BUILT', t2: 'HEAVY.', sub: 'BOXY DROP-SHOULDER CUTS • REINFORCED RIB COLLARS', pill: 'BUNDLE300: 2+ HOODIES = 1 FREE TEE', cta: 'EXPLORE SILHOUETTES ? TRIVESTORE.IN' },
-      { badge: 'LIMITED LAUNCH ALLOCATION', t1: 'FIRST', t2: 'FIFTY.', sub: '38% OFF FOR THE FIRST 50 ORDERS ONLY • CODE: FIRST50', pill: '50 / 50 SLOTS REMAINING', cta: 'JOIN VIP LIST ? TRIVESTORE.IN' }
+      { badge: 'TRIVE HEAVYWEAR // DROP 01', t1: 'BORN', t2: 'TO RULE', sub: 'ARCHIVAL STREET SILHOUETTES â€¢ 240â€“380 GSM COMBED COTTON', pill: 'DROPPING DECEMBER 1', cta: 'VIP EARLY ACCESS â†’ TRIVESTORE.IN' },
+      { badge: '240â€“380 GSM // HEAVY FLEECE & COTTON', t1: 'BUILT', t2: 'HEAVY.', sub: 'BOXY DROP-SHOULDER CUTS â€¢ REINFORCED RIB COLLARS', pill: 'BUNDLE300: 2+ HOODIES = 1 FREE TEE', cta: 'EXPLORE SILHOUETTES â†’ TRIVESTORE.IN' },
+      { badge: 'LIMITED LAUNCH ALLOCATION', t1: 'FIRST', t2: 'FIFTY.', sub: 'â‚¹300 OFF ON â‚¹2,500+ FOR THE FIRST 50 ORDERS ONLY â€¢ CODE: FIRST50', pill: '50 / 50 SLOTS REMAINING', cta: 'JOIN VIP LIST â†’ TRIVESTORE.IN' }
     ];
 
     function roundRect(x, y, w, h, r) {
@@ -60,7 +60,7 @@
       g.addColorStop(0.62, 'rgba(8,8,8,0.78)'); g.addColorStop(1, 'rgba(8,8,8,0.97)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = '#fff'; ctx.font = '900 44px Arial'; ctx.fillText('TRIVÉ', 76, 128);
+      ctx.fillStyle = '#fff'; ctx.font = '900 44px Arial'; ctx.fillText('TRIVÃ‰', 76, 128);
       ctx.fillStyle = '#d7ff3e'; ctx.font = '700 22px Arial'; ctx.textAlign = 'right'; ctx.fillText('ARCHIVE // 01', w - 76, 124); ctx.textAlign = 'left';
 
       ctx.strokeStyle = '#d7ff3e'; ctx.lineWidth = 2; ctx.fillStyle = 'rgba(215,255,62,0.12)';
@@ -129,8 +129,8 @@
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1500);
-          btn.textContent = 'Downloaded ?';
-          setTimeout(() => { btn.textContent = 'Download 1080×1920 PNG'; }, 1500);
+          btn.textContent = 'Downloaded âœ“';
+          setTimeout(() => { btn.textContent = 'Download 1080Ã—1920 PNG'; }, 1500);
         }, 'image/png');
       } catch (err) {
         alert('Canvas export blocked on file://. Run via http://localhost:8080/instagram-teaser.html or use Upload Photo.');

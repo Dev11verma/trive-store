@@ -251,7 +251,7 @@
           <div id="co-items"></div>
           <div style="margin-top:12px;">
             <div style="display:flex;gap:8px;">
-              <input class="arch-input" id="co-coupon" placeholder="Coupon code — FIRST50 = 38% off up to ₹1,000 on ₹2,500+" style="margin-bottom:0;text-transform:uppercase;" />
+              <input class="arch-input" id="co-coupon" placeholder="Coupon code — FIRST50 = ₹300 off on ₹2,500+" style="margin-bottom:0;text-transform:uppercase;" />
               <button type="button" onclick="applyCouponCode()" style="padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--ink);color:#F5F0E6;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;">Apply</button>
             </div>
             <div id="co-coupon-msg" style="font-size:12px;margin-top:6px;min-height:16px;color:var(--muted);"></div>
@@ -295,8 +295,8 @@
         return { valid: false, code, discount: 0, msg: "Coupons require a minimum order of ₹" + MIN_COUPON_SUBTOTAL + ". Add ₹" + diff + " more to use " + code + "." };
       }
       if (code === "FIRST50") {
-        const discount = Math.min(1000, Math.round(sub * 0.38));
-        return { valid: true, code, discount, msg: "FIRST50 applied (38% off up to ₹1,000 on orders ₹2,500+) — saved ₹" + discount + "." };
+        const discount = 300;
+        return { valid: true, code, discount, msg: "FIRST50 applied (₹300 off on orders ₹2,500+) — saved ₹" + discount + "." };
       }
       return { valid: false, code, discount: 0, msg: "Invalid coupon code." };
     }

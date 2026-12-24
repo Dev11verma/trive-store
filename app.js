@@ -496,7 +496,7 @@ async function applyCoupon() {
   if (code === 'FIRST50') {
     if (subtotal < 2500) {
       discountAmount = 0;
-      alert('FIRST50 is valid on orders of ₹2,500+ (38% off, up to ₹1,000).');
+      alert('FIRST50 is valid on orders of ₹2,500+ (₹300 off).');
     } else {
       try {
         const baseApi = API_URL.replace(/\/api\/order$/, '');
@@ -506,10 +506,10 @@ async function applyCoupon() {
           discountAmount = 0;
           alert('FIRST50 limit (first 50 orders) has been reached! Use TRIVE10 for 10% off.');
         } else {
-          discountAmount = Math.min(1000, Math.round(subtotal * 0.38));
+          discountAmount = 300;
         }
       } catch (e) {
-        discountAmount = Math.min(1000, Math.round(subtotal * 0.38));
+        discountAmount = 300;
       }
     }
   } else if (code === 'TRIVE10') {
