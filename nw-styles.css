@@ -161,3 +161,10 @@ body{background:linear-gradient(180deg,#F6F0E4 0%,#EFE6D6 55%,#F6F0E4 100%)}
 .nw-bag-nudge p{font-size:13px;color:rgba(246,242,234,.8);margin:6px 0 12px}
 .nw-nudge-x{position:absolute;top:8px;right:10px;background:none;border:none;color:#F6F2EA;font-size:16px;cursor:pointer}
 @media(max-width:640px){.nw-bag-nudge{bottom:118px}}
+
+/* 360 drag-rotate */
+.nw-img{perspective:900px}
+.nw-360{touch-action:pan-y;user-select:none;-webkit-user-drag:none;transform-style:preserve-3d;will-change:transform}
+.nw-360-badge{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(23,19,16,.88);color:#E3B93E;font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.nw-look-item{position:relative}
+.nw-360-badge-sm{top:6px;font-size:10px;padding:3px 8px}
