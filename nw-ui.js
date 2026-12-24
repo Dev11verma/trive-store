@@ -40,8 +40,8 @@ function renderLookbook() {
   const track = document.getElementById("nw-lookbook-track");
   if (!track) return;
   const lookbookItems = [
-    { id: "lb-18", img: "assets/lookbook/160970.jpeg", caption: "You Might Be Drunk // Lookbook 01" },
-    { id: "lb-19", img: "assets/lookbook/160971.jpeg", caption: "You Might Be Drunk // Monochrome Edit" },
+    { id: "lb-18", img: "assets/lookbook/160970.png", caption: "You Might Be Drunk // Lookbook 01" },
+    { id: "lb-19", img: "assets/lookbook/160971.png", caption: "You Might Be Drunk // Monochrome Edit" },
     { id: "lb-20", img: "assets/lookbook/160972.jpeg", caption: "You Might Be Drunk // Rooftop Fit" },
     { id: "lb-14", img: "assets/lookbook/160966.jpeg", caption: "Karan Arjun // Monochrome Edit" },
     { id: "lb-15", img: "assets/lookbook/160967.jpeg", caption: "Main Character // Balcony Drop" },
