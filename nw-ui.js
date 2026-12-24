@@ -91,7 +91,7 @@ function buildCard(p, hero) {
     ? `<button type="button" class="nw-add" disabled style="opacity:.55;cursor:not-allowed;">Coming Soon // Drop 03</button>`
     : `<button type="button" class="nw-add" onclick="addProd('${p.id}')">+ Add (${c.name} / ${sz})</button><a class="nw-wa-btn" href="https://wa.me/919202142350?text=${waText}" target="_blank" rel="noopener noreferrer">💬 Order on WhatsApp</a>`;
   const wished = getWishlist().includes(p.id);
-  return `<article class="nw-card${hero ? " nw-hero-card" : ""}" data-name="${p.name.toLowerCase()}" data-cat="${(p.category || "").toLowerCase().replace(/\s+/g, "")}"><div class="nw-img"><span class="nw-tag">${p.tag || "Drop 01"}</span><button type="button" class="nw-heart${wished ? " active" : ""}" aria-label="Wishlist" title="Wishlist mein daalo" onclick="toggleWish('${p.id}',event)">${wished ? "❤️" : "🤍"}</button><span class="nw-360-badge">360° ⟲</span><img src="${m}" data-front="${f}" data-back="${b}" alt="${p.name}" loading="lazy" decoding="async" class="nw-360" draggable="false" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" onpointerdown="start360(event,this)" onclick="cardClick(event,'${p.id}')" style="cursor:grab;" /></div><div class="nw-body"><strong style="font-size:15px;cursor:pointer;" onclick="openProduct('${p.id}')">${p.name}</strong>${infoLine}${hero ? `<div class="nw-limited">🔥 Limited Drop 01 — khatam hone se pehle le lo</div>` : ""}<div style="margin:6px 0;"><strong style="font-size:16px;">₹${Number(p.price).toLocaleString("en-IN")}</strong>${p.originalPrice ? `<span style="text-decoration:line-through;color:var(--ink-muted);font-size:13px;margin-left:6px;">₹${Number(p.originalPrice).toLocaleString("en-IN")}</span>` : ""}</div><div class="nw-swatches">${sw}</div><div class="nw-sizes">${sl}</div>${actionBtn}</div></article>`;
+  return `<article class="nw-card${hero ? " nw-hero-card" : ""}" data-name="${p.name.toLowerCase()}" data-cat="${(p.category || "").toLowerCase().replace(/\s+/g, "")}"><div class="nw-img"><span class="nw-tag">${p.tag || "Drop 01"}</span><button type="button" class="nw-heart${wished ? " active" : ""}" aria-label="Wishlist" title="Wishlist mein daalo" onclick="toggleWish('${p.id}',event)">${wished ? "❤️" : "🤍"}</button><span class="nw-360-badge">360° ⟲</span><img src="${m}" data-front="${f}" data-back="${b}" alt="${p.name}" loading="lazy" decoding="async" class="nw-360" draggable="false" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" onpointerdown="start360(event,this)" onpointerenter="this.dataset.hover='1'" onpointerleave="this.dataset.hover='';this.dataset.nextFlip=Date.now()+1800" onclick="cardClick(event,'${p.id}')" style="cursor:grab;" /></div><div class="nw-body"><strong style="font-size:15px;cursor:pointer;" onclick="openProduct('${p.id}')">${p.name}</strong>${infoLine}${hero ? `<div class="nw-limited">🔥 Limited Drop 01 — khatam hone se pehle le lo</div>` : ""}<div style="margin:6px 0;"><strong style="font-size:16px;">₹${Number(p.price).toLocaleString("en-IN")}</strong>${p.originalPrice ? `<span style="text-decoration:line-through;color:var(--ink-muted);font-size:13px;margin-left:6px;">₹${Number(p.originalPrice).toLocaleString("en-IN")}</span>` : ""}</div><div class="nw-swatches">${sw}</div><div class="nw-sizes">${sl}</div>${actionBtn}</div></article>`;
 }
 
 function renderCatalogs() {
@@ -115,6 +115,7 @@ function renderCatalogs() {
   if (lowerEl) lowerEl.innerHTML = PRODUCTS.filter(p => ["lower", "lowerwear"].includes(norm(p)) && visible(p)).map(buildCard).join("");
   if (typeof renderHeroes === "function") renderHeroes();
   applyFilters();
+  if (typeof setupAuto360 === "function") setupAuto360();
 }
 
 function setSearch(v){searchQuery=(v||"").trim().toLowerCase();applyFilters();}
@@ -263,7 +264,7 @@ function renderWardrobe(){
     const thumbs = look.items.map(p => {
       const img = (p.colors && p.colors[0] && p.colors[0].images && p.colors[0].images[0]) || "";
       const img2=(p.colors && p.colors[0] && p.colors[0].images && p.colors[0].images[1]) || img;
-      return `<div class="nw-look-item" onclick="cardClick(event,'${p.id}')" title="${p.name}"><span class="nw-360-badge nw-360-badge-sm">360°</span><img src="${img}" data-front="${img2}" data-back="${img}" alt="${p.name}" loading="lazy" decoding="async" class="nw-360" draggable="false" onpointerdown="start360(event,this)" onerror="this.style.display='none'" /><span class="nw-look-item-name">${p.name}</span><span class="nw-look-item-price">₹${Number(p.price).toLocaleString("en-IN")}</span></div>`;
+      return `<div class="nw-look-item" onclick="cardClick(event,'${p.id}')" title="${p.name}"><span class="nw-360-badge nw-360-badge-sm">360°</span><img src="${img}" data-front="${img2}" data-back="${img}" alt="${p.name}" loading="lazy" decoding="async" class="nw-360" draggable="false" onpointerdown="start360(event,this)" onpointerenter="this.dataset.hover='1'" onpointerleave="this.dataset.hover='';this.dataset.nextFlip=Date.now()+1800" onerror="this.style.display='none'" /><span class="nw-look-item-name">${p.name}</span><span class="nw-look-item-price">₹${Number(p.price).toLocaleString("en-IN")}</span></div>`;
     }).join('<span class="nw-look-plus">+</span>');
     const badge = total >= 2500 ? `<div class="nw-look-badge">🎉 FIRST50 se ₹300 off milega — checkout par code lagao</div>` : "";
     const waText = encodeURIComponent(`Hi TRIVÉ! Mujhe pura look order karna hai: ${look.name}\n` + look.items.map(p => `- ${p.name} — ₹${p.price}`).join("\n") + `\nTotal: ₹${total}\nSize main bata deta hoon.`);
@@ -422,7 +423,7 @@ function start360(ev, img, isModal){
     if (!drag360) return;
     img.style.transition = "transform .35s ease";
     img.style.transform = "rotateY(0deg)";
-    img.dataset.dragged = drag360.moved ? "1" : "";
+    img.dataset.dragged = drag360.moved ? "1" : ""; img.dataset.nextFlip = Date.now() + 2500;
     drag360 = null;
     setTimeout(()=>{ img.dataset.dragged = ""; }, 350);
   };
@@ -440,4 +441,45 @@ function modalImgClick(ev){
   flipModalImage();
 }
 
-mountShell();renderLookbook();renderWardrobe();renderCatalogs();renderBag();updateWishCount();applyLang(localStorage.getItem("trive_lang") || "en");initBagNudge();
+
+
+/* ===== Auto 360: cards khud ghoomte hain, hover/drag par rukte hain ===== */
+const auto360Visible = new Set();
+let auto360Observer = null, auto360Timer = null;
+function flipCard360(img){
+  const front = img.dataset.front, back = img.dataset.back;
+  if (!front || !back || front === back) return;
+  const next = (img.dataset.side || "back") === "back" ? "front" : "back";
+  img.dataset.side = next;
+  img.classList.remove("nw-flipping"); void img.offsetWidth; img.classList.add("nw-flipping");
+  setTimeout(()=>{ img.src = next === "front" ? front : back; }, 180);
+}
+function setupAuto360(){
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!auto360Observer) {
+    auto360Observer = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if (e.isIntersecting) { auto360Visible.add(e.target); if (!e.target.dataset.nextFlip) e.target.dataset.nextFlip = Date.now() + 1200 + Math.random()*2600; }
+        else auto360Visible.delete(e.target);
+      });
+    }, { rootMargin: "120px" });
+  }
+  document.querySelectorAll("img.nw-360").forEach(img=>{
+    if (!img.dataset.auto360) { img.dataset.auto360 = "1"; auto360Observer.observe(img); }
+  });
+  if (!auto360Timer) {
+    auto360Timer = setInterval(()=>{
+      const now = Date.now();
+      auto360Visible.forEach(img=>{
+        if (!document.contains(img)) { auto360Visible.delete(img); return; }
+        if (img.dataset.hover || (drag360 && drag360.img === img)) return;
+        if (now >= Number(img.dataset.nextFlip || 0)) {
+          flipCard360(img);
+          img.dataset.nextFlip = now + 2800 + Math.random()*1800;
+        }
+      });
+    }, 450);
+  }
+}
+
+mountShell();renderLookbook();renderWardrobe();renderCatalogs();renderBag();setupAuto360();updateWishCount();applyLang(localStorage.getItem("trive_lang") || "en");initBagNudge();
