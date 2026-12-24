@@ -82,3 +82,24 @@ body{padding-bottom:84px}
   .nw-links.open{display:flex}
   .nw-links a{padding:10px 0;width:100%}
 }
+
+/* Sales push 2026-12-24 */
+.nw-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:16px;padding:14px 18px;background:var(--bg-dark);color:var(--gold-soft);border-radius:14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.nw-searchbar{max-width:1360px;margin:8px auto 0;padding:0 24px}
+.nw-searchbar input{width:100%;padding:14px 18px;border-radius:999px;border:1.5px solid var(--border);background:#fff;font-size:15px;outline:none}
+.nw-searchbar input:focus{border-color:var(--gold)}
+.nw-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.nw-chip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--border);background:var(--bg-ivory);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.nw-chip.active{background:var(--bg-dark);color:var(--gold-soft);border-color:var(--bg-dark)}
+.nw-wa-btn{display:block;text-align:center;margin-top:8px;padding:9px;border-radius:10px;background:#25D366;color:#111;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.nw-wa-btn:hover{filter:brightness(.95)}
+.nw-sticky-bar{display:none}
+@media(max-width:640px){
+  body{padding-bottom:150px}
+  .nw-sticky-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:998;gap:0;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  .nw-sticky-bar a{flex:1;text-align:center;padding:15px 8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+  .nw-sticky-shop{background:var(--bg-dark);color:var(--gold-soft)}
+  .nw-sticky-wa{background:#25D366;color:#111}
+  #trive-float-support{bottom:118px!important}
+  #trive-fit-widget{bottom:118px!important}
+}
