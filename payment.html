@@ -65,6 +65,7 @@
       <div style="font-size:34px;color:var(--vermilion);">✓</div>
       <h2 style="font-family:'Cinzel',serif;font-size:22px;letter-spacing:.1em;margin:8px 0;">ORDER CONFIRMED</h2>
       <p id="done-msg" style="font-size:14px;color:var(--muted);margin-bottom:20px;"></p>
+      <a id="done-wa" href="#" target="_blank" rel="noopener noreferrer" style="display:block;background:#25D366;color:#111;border-radius:6px;padding:15px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-bottom:10px;">💬 WhatsApp par order confirm karo</a>
       <a href="index.html" class="btn-vermilion" style="display:inline-block;text-decoration:none;">RETURN TO STORE</a>
     </div>
 
@@ -149,7 +150,11 @@
         localStorage.removeItem("trive_payment_draft");
         document.getElementById("pay-step").style.display = "none";
         document.getElementById("done-step").style.display = "block";
-        document.getElementById("done-msg").textContent = `Order ID: #${data.orderId || oid} • Delivery to: ${draft.shipping.city} (${draft.shipping.pin}) • Payment: ${draft.mode} • Total: ₹${draft.total}`;
+        const finalOid = data.orderId || oid;
+        document.getElementById("done-msg").textContent = `Order ID: #${finalOid} • Delivery to: ${draft.shipping.city} (${draft.shipping.pin}) • Payment: ${draft.mode} • Total: ₹${draft.total}`;
+        const waLines = (draft.items || []).map(i => `- ${i.name} (${i.color || "Standard"} / ${i.size || "L"}) x${i.quantity || 1} — ₹${i.price * (i.quantity || 1)}`);
+        const waText = encodeURIComponent(`Hi TRIVÉ! Mera order confirm kar do 🙏\nOrder ID: #${finalOid}\nNaam: ${draft.shipping.name}\nItems:\n${waLines.join("\n")}\nTotal: ₹${draft.total} • Payment: ${draft.mode}${draft.mode === "UPI" ? " • UTR: " + utr : ""}\nDelivery: ${draft.shipping.city} (${draft.shipping.pin})`);
+        document.getElementById("done-wa").href = `https://wa.me/919202142350?text=${waText}`;
       } catch (err) {
         confirmBtn.disabled = false;
         confirmBtn.textContent = "CONFIRM & PLACE ORDER";
