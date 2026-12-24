@@ -5,7 +5,7 @@ let nwBag = JSON.parse(localStorage.getItem("trive_cart") || localStorage.getIte
 
 function mountShell() {
   document.getElementById("root-ticker").innerHTML = `<div class="nw-ticker">DROP 01 LIVE // BORN TO RULE • FIRST50 = ₹300 OFF ON ₹2,500+ • UPI ₹0 FEE • COD +₹149</div>`;
-  document.getElementById("root-header").innerHTML = `<div class="nw-header"><nav class="nw-nav"><a href="index.html" class="nw-brand">TRIVÉ</a><div class="nw-links"><a href="#root-hoodies">Hoodies</a><a href="#root-zip-hoodies">Zip Hoodies</a><a href="#root-jackets">Jackets</a><a href="#root-tees">Tees &amp; Sweatshirts</a><a href="#root-shirts">Shirts</a><a href="#root-lowerwear">Lowerwear</a><a href="#root-custom">Custom Atelier</a><a href="#root-reviews">Reviews</a><a href="#root-faq">FAQ</a><a href="#root-story">Our Story</a></div><div class="nw-actions"><button type="button" class="nw-btn ghost nw-burger" aria-label="Menu" onclick="document.querySelector('.nw-links').classList.toggle('open')">☰</button><button type="button" class="nw-btn ghost" onclick="openTrackModal()">Track AWB</button><button type="button" class="nw-btn" onclick="openBag()">Bag (<span id="nw-bag-count">0</span>)</button></div></nav></div>`;
+  document.getElementById("root-header").innerHTML = `<div class="nw-header"><nav class="nw-nav"><a href="index.html" class="nw-brand">TRIVÉ</a><div class="nw-links"><a href="#root-wardrobe">Wardrobe</a><a href="#root-hoodies">Hoodies</a><a href="#root-zip-hoodies">Zip Hoodies</a><a href="#root-jackets">Jackets</a><a href="#root-tees">Tees &amp; Sweatshirts</a><a href="#root-shirts">Shirts</a><a href="#root-lowerwear">Lowerwear</a><a href="#root-custom">Custom Atelier</a><a href="#root-reviews">Reviews</a><a href="#root-faq">FAQ</a><a href="#root-story">Our Story</a></div><div class="nw-actions"><button type="button" class="nw-btn ghost nw-burger" aria-label="Menu" onclick="document.querySelector('.nw-links').classList.toggle('open')">☰</button><button type="button" class="nw-btn ghost" onclick="openTrackModal()">Track AWB</button><button type="button" class="nw-btn" onclick="openBag()">Bag (<span id="nw-bag-count">0</span>)</button></div></nav></div>`;
   document.getElementById("root-banner").innerHTML = `<div class="nw-banner"><div class="nw-banner-box"><img src="assets/Main/banner.svg" fetchpriority="high" alt="TRIVÉ Archival Heritage Banner" onerror="this.style.display='none'" /><div class="nw-banner-bar"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;">DROP 01 // ARCHIVAL HEAVYWEAR</span><button type="button" class="nw-btn" style="background:var(--gold-soft);color:#161412;border-color:var(--gold-soft);" onclick="toggleGlobalView()">View: <span id="nw-view-txt">Back Artwork</span></button></div></div><div class="nw-trust"><span>✓ COD Available</span><span>✓ 7-Day Size Exchange</span><span>✓ Pan-India Delivery 5–7 Days</span><span>✓ UPI Prepaid ₹0 Fee</span></div></div>`;
   document.getElementById("root-lookbook").innerHTML = `<div class="nw-lookbook"><div class="nw-marquee" id="nw-lookbook-track"></div></div>`;
   document.getElementById("root-slogan").innerHTML = `<div class="nw-creed"><span class="nw-seal">त्रि वे • ARCHIVE 01</span><h1>BORN TO RULE</h1><p>Heavyweight silhouettes rooted in Indian heritage, sovereign self-expression, and fearless street culture. Designed back-artwork first so your presence speaks before you turn around.</p><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;"><a href="#root-hoodies" class="nw-btn">Shop Heavy Hoodies</a><a href="#root-tees" class="nw-btn ghost">Shop Tees &amp; Sweatshirts</a></div></div><div class="nw-searchbar"><input type="search" id="nw-search" placeholder="Product dhoondho… jaise Karan Arjun, Wabi Sabi" oninput="setSearch(this.value)" aria-label="Search products" /><div class="nw-chips"><button type="button" class="nw-chip active" data-filter="all" onclick="setFilter('all',this)">All</button><button type="button" class="nw-chip" data-filter="hoodie" onclick="setFilter('hoodie',this)">Hoodies</button><button type="button" class="nw-chip" data-filter="zip" onclick="setFilter('zip',this)">Zip</button><button type="button" class="nw-chip" data-filter="jacket" onclick="setFilter('jacket',this)">Jackets</button><button type="button" class="nw-chip" data-filter="tee" onclick="setFilter('tee',this)">Tees</button><button type="button" class="nw-chip" data-filter="shirt" onclick="setFilter('shirt',this)">Shirts</button><button type="button" class="nw-chip" data-filter="lower" onclick="setFilter('lower',this)">Lowerwear</button></div><p id="nw-no-results" style="display:none;text-align:center;color:var(--ink-muted);font-size:14px;margin-top:12px;">Kuch nahi mila bhai — doosra naam try karo, ya WhatsApp par pooch lo.</p></div>`;
@@ -223,4 +223,58 @@ function openProduct(id){
 }
 function closeProduct(){document.getElementById("nw-product-modal").classList.remove("open")}
 
-mountShell();renderLookbook();renderCatalogs();renderBag();
+
+/* TRIVÉ Wardrobe — pura look ek saath */
+function findLookProduct(sub, cat){
+  const buyable = p => !(p.tag || "").toLowerCase().includes("coming soon");
+  return PRODUCTS.find(p => buyable(p) && p.name.toLowerCase().includes(sub.toLowerCase()))
+      || PRODUCTS.find(p => buyable(p) && (p.category || "").toLowerCase() === cat);
+}
+function renderWardrobe(){
+  const el = document.getElementById("root-wardrobe");
+  if (!el || typeof PRODUCTS === "undefined") return;
+  const looks = [
+    { name: "Winter Beast Look", line: "Sardi wala scene — heavy hoodie, wide-leg comfort, pura beast mode. 🖤",
+      items: [findLookProduct("Karan Arjun", "hoodie"), findLookProduct("Wide-Leg Sweatpants", "lower")] },
+    { name: "Street Clean Look", line: "Zip upar, tee andar, joggers neeche — roz ka clean street fit, zero sochna.",
+      items: [findLookProduct("S-Crest Archive", "zip-hoodie"), findLookProduct("Millionaire In Progress", "t-shirt"), findLookProduct("Signature Cuffed Joggers", "lower")] },
+    { name: "Night Ride Look", line: "Varsity jacket aur heavy tee — raat ki ride, rooftop, sab chalega. 🏍️",
+      items: [findLookProduct("Skull Archive", "jacket"), findLookProduct("Child of God", "t-shirt")] }
+  ].map(l => ({ ...l, items: l.items.filter(Boolean) })).filter(l => l.items.length >= 2);
+  if (!looks.length) { el.innerHTML = ""; return; }
+  const cards = looks.map(look => {
+    const total = look.items.reduce((s, p) => s + Number(p.price), 0);
+    const ids = look.items.map(p => p.id).join(",");
+    const thumbs = look.items.map(p => {
+      const img = (p.colors && p.colors[0] && p.colors[0].images && p.colors[0].images[0]) || "";
+      return `<div class="nw-look-item" onclick="openProduct('${p.id}')" title="${p.name}"><img src="${img}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.style.display='none'" /><span class="nw-look-item-name">${p.name}</span><span class="nw-look-item-price">₹${Number(p.price).toLocaleString("en-IN")}</span></div>`;
+    }).join('<span class="nw-look-plus">+</span>');
+    const badge = total >= 2500 ? `<div class="nw-look-badge">🎉 FIRST50 se ₹300 off milega — checkout par code lagao</div>` : "";
+    const waText = encodeURIComponent(`Hi TRIVÉ! Mujhe pura look order karna hai: ${look.name}\n` + look.items.map(p => `- ${p.name} — ₹${p.price}`).join("\n") + `\nTotal: ₹${total}\nSize main bata deta hoon.`);
+    return `<article class="nw-look-card">
+      <h3>${look.name}</h3>
+      <p class="nw-look-line">${look.line}</p>
+      <div class="nw-look-items">${thumbs}</div>
+      ${badge}
+      <div class="nw-look-total"><span>Pura look</span><strong>₹${total.toLocaleString("en-IN")}</strong></div>
+      <p class="nw-look-note">Size L default jayega — bag mein change kar sakte ho, ya WhatsApp par bata do. COD available.</p>
+      <button type="button" class="nw-add" onclick="addLook('${ids}')">🛍 Pura Look Bag Mein Daalo</button>
+      <a class="nw-wa-btn" href="https://wa.me/919202142350?text=${waText}" target="_blank" rel="noopener noreferrer">💬 WhatsApp par Look Order Karo</a>
+    </article>`;
+  }).join("");
+  el.innerHTML = `<div class="nw-sec"><div class="nw-sec-head"><div><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;">COMPLETE LOOKS • EK CLICK</span><h2>TRIVÉ WARDROBE</h2></div><span style="font-size:13px;color:var(--ink-muted);">Pura look, ek click — sochna band, pehenna shuru.</span></div><div class="nw-wardrobe-grid">${cards}</div></div>`;
+}
+function addLook(idsCsv){
+  String(idsCsv).split(",").forEach(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const c = (p.colors && p.colors[0]) || { name: "Standard", images: [""] };
+    const sz = sizeIdx[id] || "L";
+    const found = nwBag.find(i => i.id === p.id && i.color === c.name && i.size === sz);
+    if (found) found.quantity += 1;
+    else nwBag.push({ id: p.id, sku: p.sku, name: p.name, price: p.price, color: c.name, size: sz, image: c.images[0], quantity: 1 });
+  });
+  saveBag(); openBag();
+}
+
+mountShell();renderLookbook();renderWardrobe();renderCatalogs();renderBag();
