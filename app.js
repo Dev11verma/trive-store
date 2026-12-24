@@ -35,7 +35,7 @@ try {
 let selectedPaymentMode = 'UPI';
 let discountAmount = 0;
 
-const RENDER_BACKEND_URL = 'https://trive-api.onrender.com';
+const RENDER_BACKEND_URL = 'https://trive-api.abhayvermasoni604.workers.dev';
 let API_URL = `${RENDER_BACKEND_URL}/api/order`;
 if (window.location.hostname.includes('onrender.com') || window.location.hostname === 'trivestore.in') {
   API_URL = '/api/order';

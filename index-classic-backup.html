@@ -67,7 +67,7 @@ async function submitTriveVipLead(e) {
   const contact = (input?.value || '').trim();
   if (!contact) return;
   try {
-    const endpoint = (typeof API_URL === 'string') ? API_URL : 'https://trive-api.onrender.com/api/order';
+    const endpoint = (typeof API_URL === 'string') ? API_URL : 'https://trive-api.abhayvermasoni604.workers.dev/api/order';
     await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

@@ -1,4 +1,4 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <!-- Google tag (gtag.js) - TRIVE Live Storefront (G-272VM2K95T) -->
@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="assets/Main/fevicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRIVÃ‰ // ARCHIVAL HEAVYWEAR</title>
+    <title>TRIVÉ // ARCHIVAL HEAVYWEAR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
@@ -33,18 +33,18 @@
     }
   }
 </style>
-  <meta name="description" content="TRIVÃ‰ Heavywear â€” Archival Indian streetwear crafted in 240â€“380 GSM combed cotton. Drop 01 & 02 launching December 1. Use code FIRST50 for 38% off the first 50 orders." />
+  <meta name="description" content="TRIVÉ Heavywear — Archival Indian streetwear crafted in 240–380 GSM combed cotton. Drop 01 & 02 launching December 1. Use code FIRST50 for 38% off the first 50 orders." />
   <meta name="keywords" content="TRIVE, TRIVE Heavywear, Indian streetwear, oversized hoodies India, heavyweight t-shirts India, streetwear drop" />
   <link rel="canonical" href="https://trivestore.in/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="TRIVÃ‰ Heavywear" />
-  <meta property="og:title" content="TRIVÃ‰ // BORN TO RULE â€” Drop 01 Launching Dec 1" />
-  <meta property="og:description" content="Archival street silhouettes in 240â€“380 GSM combed cotton. Join Drop 01 VIP Early Access before FIRST50 (38% OFF) goes live." />
+  <meta property="og:site_name" content="TRIVÉ Heavywear" />
+  <meta property="og:title" content="TRIVÉ // BORN TO RULE — Drop 01 Launching Dec 1" />
+  <meta property="og:description" content="Archival street silhouettes in 240–380 GSM combed cotton. Join Drop 01 VIP Early Access before FIRST50 (38% OFF) goes live." />
   <meta property="og:url" content="https://trivestore.in/" />
   <meta property="og:image" content="https://trivestore.in/assets/lookbook/160957.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TRIVÃ‰ // BORN TO RULE â€” Drop 01 Launching Dec 1" />
-  <meta name="twitter:description" content="240â€“380 GSM heavyweight Indian streetwear. Limited FIRST50 launch allocation." />
+  <meta name="twitter:title" content="TRIVÉ // BORN TO RULE — Drop 01 Launching Dec 1" />
+  <meta name="twitter:description" content="240–380 GSM heavyweight Indian streetwear. Limited FIRST50 launch allocation." />
   <meta name="twitter:image" content="https://trivestore.in/assets/lookbook/160957.jpeg" />
 </head>
 <body>
@@ -67,7 +67,7 @@ async function submitTriveVipLead(e) {
   const contact = (input?.value || '').trim();
   if (!contact) return;
   try {
-    const endpoint = (typeof API_URL === 'string') ? API_URL : 'https://trive-api.onrender.com/api/order';
+    const endpoint = (typeof API_URL === 'string') ? API_URL : 'https://trive-api.abhayvermasoni604.workers.dev/api/order';
     await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -111,7 +111,7 @@ async function submitTriveVipLead(e) {
                 const slot = document.getElementById(slotId);
                 if (slot) slot.innerHTML = await res.text();
             } catch (err) {
-                console.error(`[TRIVÃ‰ Loader Error]`, err);
+                console.error(`[TRIVÉ Loader Error]`, err);
             }
         }
 

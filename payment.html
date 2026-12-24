@@ -135,7 +135,7 @@
         try {
           data = await postOrder("https://www.trivestore.in/api/order", payload);
         } catch (primaryErr) {
-          data = await postOrder("https://trive-api.onrender.com/api/order", payload);
+          data = await postOrder("https://trive-api.abhayvermasoni604.workers.dev/api/order", payload);
         }
 
         localStorage.removeItem("trive_cart");
