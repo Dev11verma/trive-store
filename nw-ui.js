@@ -200,7 +200,7 @@ function openProduct(id){
   const sl = ["S","M","L","XL","XXL"].map(s => `<button type="button" class="nw-size ${s===sz?"active":""}" onclick="sizeIdx['${p.id}']='${s}'; renderCatalogs(); openProduct('${p.id}');">${s}</button>`).join("");
   document.getElementById("nw-product-body").innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
-      <div class="nw-img" style="border-radius:14px;"><span class="nw-tag">${escHtml(p.tag || "Drop 01")}</span><img src="${c.images[0] || ""}" alt="${escHtml(p.name)}" class="loaded" /></div>
+      <div><div class="nw-img nw-flip-wrap" style="border-radius:14px;cursor:pointer;" onclick="flipModalImage()" title="Tap karke front/back ghumao"><span class="nw-tag">${escHtml(p.tag || "Drop 01")}</span><img id="nw-modal-img" src="${c.images[0] || ""}" alt="${escHtml(p.name)}" class="loaded nw-flip-img" /><span id="nw-flip-label" class="nw-flip-label">Back view • tap karke ghumao 🔄</span></div><button type="button" class="nw-btn ghost" style="width:100%;margin-top:10px;" onclick="flipModalImage()">🔄 Front / Back Ghumao</button></div>
       <div>
         <strong style="font-size:20px;">${escHtml(p.name)}</strong>
         <div style="margin:8px 0;"><strong style="font-size:20px;">₹${Number(p.price).toLocaleString("en-IN")}</strong>${p.originalPrice ? `<span style="text-decoration:line-through;color:var(--ink-muted);margin-left:8px;">₹${Number(p.originalPrice).toLocaleString("en-IN")}</span>` : ""}</div>
@@ -220,8 +220,21 @@ function openProduct(id){
       </div>
     </div>`;
   document.getElementById("nw-product-modal").classList.add("open");
+  modalImages = (c.images || []).filter(Boolean); modalImgIdx = 0;
+  clearInterval(modalFlipTimer);
+  if (modalImages.length > 1) modalFlipTimer = setInterval(flipModalImage, 2200);
 }
-function closeProduct(){document.getElementById("nw-product-modal").classList.remove("open")}
+let modalImages = [], modalImgIdx = 0, modalFlipTimer = null;
+function flipModalImage(){
+  if (!modalImages.length) return;
+  modalImgIdx = (modalImgIdx + 1) % modalImages.length;
+  const img = document.getElementById("nw-modal-img"), lbl = document.getElementById("nw-flip-label");
+  if (!img) { clearInterval(modalFlipTimer); return; }
+  img.classList.remove("nw-flipping"); void img.offsetWidth; img.classList.add("nw-flipping");
+  setTimeout(() => { img.src = modalImages[modalImgIdx]; }, 180);
+  if (lbl) lbl.textContent = (modalImgIdx === 0 ? "Back view" : "Front view") + " • tap karke ghumao 🔄";
+}
+function closeProduct(){clearInterval(modalFlipTimer);document.getElementById("nw-product-modal").classList.remove("open")}
 
 
 /* TRIVÉ Wardrobe — pura look ek saath */
