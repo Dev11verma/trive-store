@@ -36,10 +36,7 @@ let selectedPaymentMode = 'UPI';
 let discountAmount = 0;
 
 const RENDER_BACKEND_URL = 'https://trive-api.abhayvermasoni604.workers.dev';
-let API_URL = `${RENDER_BACKEND_URL}/api/order`;
-if (window.location.hostname.includes('onrender.com') || window.location.hostname === 'trivestore.in') {
-  API_URL = '/api/order';
-}
+let API_URL = `${RENDER_BACKEND_URL}/api/order`; // direct backend; site is static (GitHub Pages), /api/order would 404/redirect
 
 // ==========================================
 // 1. CATALOG RENDERING & FILTERING
@@ -497,9 +494,9 @@ async function applyCoupon() {
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   if (code === 'FIRST50') {
-    if (subtotal <= 1) {
+    if (subtotal < 2500) {
       discountAmount = 0;
-      alert('FIRST50 is valid on orders over ₹1.');
+      alert('FIRST50 is valid on orders of ₹2,500+ (38% off, up to ₹1,000).');
     } else {
       try {
         const baseApi = API_URL.replace(/\/api\/order$/, '');
@@ -509,10 +506,10 @@ async function applyCoupon() {
           discountAmount = 0;
           alert('FIRST50 limit (first 50 orders) has been reached! Use TRIVE10 for 10% off.');
         } else {
-          discountAmount = Math.round(subtotal * 0.38);
+          discountAmount = Math.min(1000, Math.round(subtotal * 0.38));
         }
       } catch (e) {
-        discountAmount = Math.round(subtotal * 0.38);
+        discountAmount = Math.min(1000, Math.round(subtotal * 0.38));
       }
     }
   } else if (code === 'TRIVE10') {
@@ -668,7 +665,7 @@ async function dispatchOrder() {
     utr: selectedPaymentMode === 'UPI' ? (window.__TRIVE_ACTIVE_UPI_REF__ || utr || 'AUTO_UPI_CONFIRMED') : 'COD_ORDER',
     paymentMode: selectedPaymentMode,
     deliveryWay: selectedPaymentMode === 'UPI' ? 'UPI Prepaid' : 'Cash on Delivery (COD - ₹149 Fee)',
-    address: { street, city, state: 'Madhya Pradesh', pincode: pin }
+    address: { street, city, state: (document.getElementById('cust-state')?.value || '').trim() || 'Madhya Pradesh', pincode: pin }
   };
 
   try {

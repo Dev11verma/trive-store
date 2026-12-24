@@ -356,7 +356,7 @@ const PRODUCTS = [
     "desc": "380 GSM Heavy Thermal Fleece built for long-distance motorcycle touring. Features reinforced elbow panels, high-wind structured hood, and reflective archival back graphics.",
     "colors": [
       { "name": "Onyx Black", "hex": "#141416", "images": ["assets/hoodies/black%20back.png", "assets/hoodies/black%20front.png"] },
-      { "name": "Kawasaki Green", "hex": "#1e382b", "images": ["assets/hoodies/green%20back.png", "assets/hoodies/green%20front.png"] },
+      { "name": "Racing Green", "hex": "#1e382b", "images": ["assets/hoodies/green%20back.png", "assets/hoodies/green%20front.png"] },
       { "name": "Touring Blue", "hex": "#263447", "images": ["assets/hoodies/blue%20back.png", "assets/hoodies/blue%20front.png"] },
       { "name": "Chalk White", "hex": "#e4e4e7", "images": ["assets/hoodies/white%20back.png", "assets/hoodies/white%20front.png"] }
     ]
@@ -406,14 +406,14 @@ const PRODUCTS = [
   },
   {
     "id": "porsche-s-zip-01",
-    "name": "Porsche S-Crest // Heavy Zip-Up Hoodie",
+    "name": "S-Crest Archive // Heavy Zip-Up Hoodie",
     "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "zip-hoodie",
     "sku": "TRV-POR-ZIP-01",
     "tag": "Drop 01 // Archival Zipwear",
-    "desc": "Full-zip heavyweight fleece hoodie featuring metallic Porsche S-emblem back artwork and minimal chest badge.",
+    "desc": "Full-zip heavyweight fleece hoodie featuring metallic S-emblem back artwork and minimal chest badge.",
     "colors": [
       { "name": "Black", "hex": "#18181b", "images": ["assets/PORCHE/Screenshot%202026-11-26%20142307.png", "assets/PORCHE/Screenshot%202026-11-26%20142329.png"] },
       { "name": "White", "hex": "#f8fafc", "images": ["assets/PORCHE/Screenshot%202026-11-26%20142300.png", "assets/PORCHE/Screenshot%202026-11-26%20142324.png"] }
@@ -421,14 +421,14 @@ const PRODUCTS = [
   },
   {
     "id": "punisher-jacket-01",
-    "name": "Punisher // Contrast Varsity Jacket",
+    "name": "Skull Archive // Contrast Varsity Jacket",
     "price": 1899,
     "originalPrice": 2799,
     "gender": "unisex",
     "category": "jacket",
     "sku": "TRV-JKT-01",
     "tag": "Drop 01 // Archival Outerwear",
-    "desc": "Heavyweight fleece varsity jacket with contrast off-white sleeves, bold Punisher back emblem in front, and minimal TRIVÉ chest crest.",
+    "desc": "Heavyweight fleece varsity jacket with contrast off-white sleeves, bold skull back emblem in front, and minimal TRIVÉ chest crest.",
     "colors": [
       { "name": "Black", "hex": "#18181b", "images": ["assets/Punisher%20Jacket/Back_3_c_2.jpg", "assets/Punisher%20Jacket/Left_Pocket_1_c_2.jpg"] },
       { "name": "Navy Blue", "hex": "#1e293b", "images": ["assets/Punisher%20Jacket/Back_3_c_3.jpg", "assets/Punisher%20Jacket/Left_Pocket_1_c_3.jpg"] },
@@ -439,14 +439,14 @@ const PRODUCTS = [
   },
   {
     "id": "porsche-gt-01",
-    "name": "Porsche 911 GT // Archival Sweatshirt",
+    "name": "911 GT Archive // Archival Sweatshirt",
     "price": 1499,
     "originalPrice": 2099,
     "gender": "unisex",
     "category": "t-shirt",
     "sku": "TRV-POR-02",
     "tag": "Drop 01 // Archival Crewneck",
-    "desc": "Heavyweight French terry crewneck featuring rear GT wing schematic in front and Porsche side-profile crest on the chest across 7 colorways.",
+    "desc": "Heavyweight French terry crewneck featuring rear GT wing schematic in front and sports-car side-profile crest on the chest across 7 colorways.",
     "colors": [
       { "name": "Forest Green", "hex": "#1b3626", "images": ["assets/PORCHE%202/11.png", "assets/PORCHE%202/1.png"] },
       { "name": "Lavender Mist", "hex": "#c4b5fd", "images": ["assets/PORCHE%202/22.png", "assets/PORCHE%202/2.png"] },
@@ -622,7 +622,7 @@ const PRODUCTS = [
   },
   {
     "id": "malboro-tee-01",
-    "name": "Malboro Archive // Acid Wash Tee",
+    "name": "Archive Wash // Acid Wash Tee",
     "price": 999,
     "originalPrice": 1599,
     "gender": "unisex",
@@ -657,14 +657,14 @@ const PRODUCTS = [
   },
   {
     "id": "goku-tee-01",
-    "name": "Goku // Oversized Heavy Tee",
+    "name": "Anime Warrior // Oversized Heavy Tee",
     "price": 999,
     "originalPrice": 1599,
     "gender": "unisex",
     "category": "t-shirt",
     "sku": "TRV-GOKU-01",
     "tag": "Drop 01 // Archival Heavy Tee",
-    "desc": "240 GSM oversized streetwear tee featuring full-back Goku artwork first and clean TRIVÉ front chest hit second.",
+    "desc": "240 GSM oversized streetwear tee featuring full-back anime warrior artwork first and clean TRIVÉ front chest hit second.",
     "colors": [
       { "name": "Onyx Black", "hex": "#18181b", "images": ["assets/goku/1.png", "assets/goku/11.png"] },
       { "name": "Chalk White", "hex": "#f8fafc", "images": ["assets/goku/2.png", "assets/goku/22.png"] }
@@ -695,14 +695,14 @@ const PRODUCTS = [
   },
   {
     "id": "supra-hoodie-01",
-    "name": "Supra MK4 // Heavyweight Hoodie",
+    "name": "MK4 Legend // Heavyweight Hoodie",
     "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
     "sku": "TRV-SUP-01",
     "tag": "Drop 01 // JDM Archive",
-    "desc": "Heavyweight fleece hoodie featuring high-contrast crimson Supra MK4 back graphic first and JDM spec chest emblem second across 10 colorways.",
+    "desc": "Heavyweight fleece hoodie featuring high-contrast crimson MK4 back graphic first and JDM spec chest emblem second across 10 colorways.",
     "colors": [
       { "name": "Cobalt Blue", "hex": "#1d4ed8", "images": ["assets/SUPRAAA/1.png", "assets/SUPRAAA/11.png"] },
       { "name": "Forest Green", "hex": "#14532d", "images": ["assets/SUPRAAA/2.png", "assets/SUPRAAA/22.png"] },
@@ -836,14 +836,14 @@ const PRODUCTS = [
   },
   {
     "id": "civic-hoodie-01",
-    "name": "Honda Civic Type-R // Heavy Hoodie",
+    "name": "Type-R Street // Heavy Hoodie",
     "price": 1599,
     "originalPrice": 2199,
     "gender": "unisex",
     "category": "hoodie",
     "sku": "TRV-CVC-01",
     "tag": "Drop 01 // JDM Archive",
-    "desc": "Heavyweight streetwear hoodie featuring stacked crimson Honda Civic JDM back graphic first and Civic front chest emblem second across 7 colorways.",
+    "desc": "Heavyweight streetwear hoodie featuring stacked crimson JDM back graphic first and front chest emblem second across 7 colorways.",
     "colors": [
       { "name": "Forest Green", "hex": "#14532d", "images": ["assets/CIVIC/11.png", "assets/CIVIC/1.png"] },
       { "name": "Lavender Lilac", "hex": "#c4b5fd", "images": ["assets/CIVIC/22.png", "assets/CIVIC/2.png"] },
@@ -1086,14 +1086,14 @@ const PRODUCTS = [
   },
   {
     "id": "drop-porsche-01",
-    "name": "Need Money For Porsche // Heavy Hoodie",
+    "name": "Need Money For The Dream // Heavy Hoodie",
     "price": 2299,
     "originalPrice": 2999,
     "gender": "unisex",
     "category": "hoodie",
     "sku": "TRV-DRP-01",
     "tag": "Coming Soon // Drop 03",
-    "desc": "380 GSM Heavy Thermal Fleece. Features minimalist chest crest branding and high-definition \"Need Money For Porsche\" archival back graphics.",
+    "desc": "380 GSM Heavy Thermal Fleece. Features minimalist chest crest branding and high-definition \"Need Money For The Dream\" archival back graphics.",
     "colors": [
       { "name": "Chalk White", "hex": "#e4e4e7", "images": ["assets/soonnn.png", "assets/soonnn.png"] }
     ]

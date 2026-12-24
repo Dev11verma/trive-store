@@ -51,7 +51,7 @@
         <div id="pay-big" style="font-size:28px;font-weight:800;margin:6px 0;">₹0</div>
         <div id="qr-slot"></div>
         <div style="font-size:13px;margin-top:8px;">UPI ID: <strong>Dev11verma@ybl</strong></div>
-        <input id="pay-utr" placeholder="Enter 12-digit UPI UTR / Ref No. (optional)" style="margin-top:12px;width:100%;max-width:340px;padding:10px;border-radius:6px;border:1px solid #444;background:#24201c;color:#fff;" />
+        <input id="pay-utr" placeholder="Enter 12-digit UPI UTR / Ref No. (required)" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{12}" required aria-label="12-digit UPI UTR number" style="margin-top:12px;width:100%;max-width:340px;padding:10px;border-radius:6px;border:1px solid #444;background:#24201c;color:#fff;" />
       </div>
 
       <div id="cod-panel" style="display:none;padding:16px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.45);margin:14px 0;font-size:14px;">
@@ -115,14 +115,20 @@
 
     confirmBtn.addEventListener("click", async function () {
       if (!draft) return;
+      const utrRaw = (document.getElementById("pay-utr")?.value || "").trim();
+      if (draft.mode === "UPI" && !/^\d{12}$/.test(utrRaw)) {
+        alert("UTR zaroori hai bhai — UPI payment ke baad jo 12-digit UTR / Ref No. mila hai, wo daalo. Bina UTR order confirm nahi hoga. (A valid 12-digit UTR is required for UPI orders.)");
+        document.getElementById("pay-utr")?.focus();
+        return;
+      }
       confirmBtn.disabled = true;
       confirmBtn.textContent = "PLACING ORDER...";
-      const utr = (document.getElementById("pay-utr")?.value || "").trim() || (draft.mode === "COD" ? "COD" : "UPI_PENDING");
-      const oid = "TV-" + Math.floor(1000 + Math.random() * 9000);
+      const utr = draft.mode === "COD" ? "COD" : utrRaw;
+      const oid = "TV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       const payload = {
         orderId: oid,
         customer: { name: draft.shipping.name, phone: draft.shipping.phone, email: draft.shipping.email },
-        address: { street: draft.shipping.addr, city: draft.shipping.city, state: "Madhya Pradesh", pincode: draft.shipping.pin },
+        address: { street: draft.shipping.addr, city: draft.shipping.city, state: (draft.shipping.state || "Madhya Pradesh"), pincode: draft.shipping.pin },
         product: { name: draft.items[0]?.name || "TRIVE Drop 01", sku: draft.items[0]?.sku || "TRV-01", price: draft.total },
         items: draft.items,
         totalAmount: draft.total,
@@ -133,9 +139,9 @@
       try {
         let data;
         try {
-          data = await postOrder("https://www.trivestore.in/api/order", payload);
-        } catch (primaryErr) {
           data = await postOrder("https://trive-api.abhayvermasoni604.workers.dev/api/order", payload);
+        } catch (primaryErr) {
+          data = await postOrder("https://trive-api.onrender.com/api/order", payload); // fallback backend
         }
 
         localStorage.removeItem("trive_cart");
@@ -147,7 +153,7 @@
       } catch (err) {
         confirmBtn.disabled = false;
         confirmBtn.textContent = "CONFIRM & PLACE ORDER";
-        alert("Order submission error: " + err.message);
+        alert("Order submit nahi ho paya: " + err.message + " — please WhatsApp par order details bhej do, hum manually confirm kar denge.");
       }
     });
   </script>
