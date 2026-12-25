@@ -29,6 +29,17 @@
     .btn-vermilion { width:100%; background:var(--vermilion); color:#F5F0E6; border:none; border-radius:6px; padding:15px; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; margin-top:10px; }
     .btn-vermilion:disabled { opacity:.6; cursor:not-allowed; }
     @media(max-width:780px) { .engrave-side { display:none; } }
+    /* Mobile repair 2026-12-25 */
+    @media(max-width:640px) {
+      .pay-shell { padding: 18px 14px 42px; }
+      .brand-head { margin-bottom: 22px; }
+      .word { font-size: 2rem; }
+      .box { padding: 20px 16px; }
+      .qr-dark { padding: 18px 12px; }
+      .qr-dark canvas, .qr-dark img { max-width: 100%; height: auto; }
+      #pay-utr { font-size: 16px; max-width: 100% !important; }
+      .btn-vermilion, #payu-link { min-height: 54px; }
+    }
   </style>
 </head>
 <body>

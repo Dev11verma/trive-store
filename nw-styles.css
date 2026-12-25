@@ -298,3 +298,79 @@ section[id]{scroll-margin-top:92px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8C6A12;outline-offset:2px}
 
 .nw-skip{position:absolute;left:-9999px;top:0;background:#100E0C;color:#F6F2EA;padding:12px 18px;z-index:2000;border-radius:0 0 12px 0;font-weight:700}.nw-skip:focus{left:0}
+
+/* Mobile-first repair 2026-12-25: phone layout */
+@media(max-width:640px){
+  html,body{overflow-x:hidden;max-width:100%}
+  img,video{max-width:100%}
+  .nw-ticker{font-size:10px;letter-spacing:.1em;padding:8px 10px;line-height:1.5}
+  .nw-nav{padding:10px 12px;gap:8px;flex-wrap:nowrap}
+  .nw-brand{font-size:20px;letter-spacing:.14em;flex:0 0 auto}
+  .nw-actions{gap:5px;flex-wrap:nowrap;margin-left:auto}
+  .nw-actions .nw-btn{padding:8px 9px;font-size:10px;letter-spacing:.04em;white-space:nowrap}
+  .nw-banner{padding:0 12px;margin-top:14px}
+  .nw-banner-box{border-radius:14px}
+  #nw-banner-video{aspect-ratio:1/1!important;max-height:380px!important;object-fit:cover}
+  .nw-banner-bar{padding:10px 12px}
+  .nw-trust{gap:6px 12px;font-size:10.5px;padding:11px 10px;line-height:1.6}
+  .nw-order-steps{font-size:12px;padding:12px;gap:6px 8px;line-height:1.6}
+  .nw-pay-honesty{font-size:12.5px;padding:0 4px}
+  .nw-creed{margin:28px 12px;padding:28px 16px;border-radius:16px}
+  .nw-creed h1{font-size:1.65rem;letter-spacing:.08em}
+  .nw-creed p{font-size:14px;line-height:1.7}
+  .nw-searchbar{padding:0 12px}
+  .nw-searchbar input{font-size:16px;padding:13px 16px}
+  .nw-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nw-chips::-webkit-scrollbar{display:none}
+  .nw-chip{flex:0 0 auto;min-height:42px;padding:9px 15px}
+  .nw-popular{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;scrollbar-width:none}
+  .nw-popular::-webkit-scrollbar{display:none}
+  .nw-popular button{flex:0 0 auto}
+  .nw-sec{padding:0 12px;margin:40px auto}
+  .nw-sec-head{margin-bottom:18px;padding-bottom:11px}
+  .nw-sec-head h2{font-size:20px;line-height:1.25}
+  .nw-sec-sub{font-size:13px;line-height:1.6}
+  .nw-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .nw-card{border-radius:13px}
+  .nw-body{padding:11px}
+  .nw-body>button{font-size:14px!important;line-height:1.35!important;overflow-wrap:break-word}
+  .nw-tag{font-size:9px;padding:3px 7px;max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nw-heart{width:40px;height:40px;top:7px;right:7px}
+  .nw-swatches{gap:3px;margin:5px 0}
+  .nw-sizes{gap:5px;margin-bottom:10px}
+  .nw-size{min-width:38px;min-height:38px;padding:7px 8px;font-size:11px}
+  .nw-add{padding:11px 6px;font-size:11px;letter-spacing:.05em;line-height:1.35;white-space:normal}
+  .nw-wa-btn{padding:10px 6px;font-size:11px;line-height:1.35;white-space:normal}
+  .nw-drop02{padding:22px 14px;border-radius:18px}
+  .nw-d2-grid{grid-template-columns:1fr 1fr;gap:11px}
+  .nw-d2-body{padding:12px}
+  .nw-d2-controls{gap:10px}
+  .nw-d2-tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:5px;scrollbar-width:none}
+  .nw-d2-tabs::-webkit-scrollbar{display:none}
+  .nw-d2-tab{flex:0 0 auto;padding:9px 13px}
+  .nw-look{width:148px}
+  .nw-look img{height:178px}
+  .nw-review-gallery{grid-template-columns:1fr 1fr;gap:11px}
+  .nw-split{padding:18px 16px;border-radius:14px}
+  .nw-faq-q{font-size:14px;line-height:1.5;gap:10px;padding:4px 0}
+  .nw-wardrobe-grid{grid-template-columns:1fr;gap:16px}
+  .nw-look-card{padding:18px 16px}
+  .nw-footer{padding:42px 18px 118px;margin-top:48px}
+  .nw-footer-grid{gap:24px}
+  .nw-modal-bg{padding:0;align-items:stretch}
+  .nw-modal-card{max-width:100%;width:100%;max-height:100dvh;height:100dvh;border-radius:0;padding:18px 16px 28px}
+  .nw-modal-sticky{bottom:-28px;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+  #trive-float-support{right:10px!important;bottom:64px!important}
+  #trive-fit-widget{left:10px!important;bottom:64px!important}
+  .trive-float-btn{padding:9px 12px!important;font-size:11px!important}
+  .nw-bag-nudge{left:10px;right:10px;width:auto;max-width:none;bottom:118px}
+  .nw-sticky-bar a{padding:14px 6px;font-size:12px}
+  body{padding-bottom:64px}
+}
+@media(max-width:380px){
+  .nw-actions .nw-btn{padding:7px 7px;font-size:9.5px}
+  .nw-brand{font-size:18px}
+  .nw-grid{gap:10px}
+  .nw-body{padding:10px}
+  .nw-size{min-width:34px;padding:7px 6px}
+}
