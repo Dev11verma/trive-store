@@ -65,8 +65,7 @@ function mountShell() {
     ["assets/reviews/review-panda-hoodie.svg", "Delivered — acid-wash hoodie with back artwork"],
     ["assets/reviews/review-custom-back-print.svg", "Delivered — custom back-print hoodie"],
     ["assets/reviews/review-black-hoodie-front.svg", "Delivered — black hoodie, front print detail"],
-    ["assets/reviews/review-zip-hoodie-worn.svg", "Worn by a customer — zip hoodie fit"],
-    ["assets/reviews/review-trive-hoodie-mirror.svg", "Worn by a customer — oversized hoodie fit"]
+    ["assets/reviews/review-zip-hoodie-worn.svg", "Worn by a customer — zip hoodie fit"]
   ];
   const reviewWa = "https://wa.me/919202142350?text=" + encodeURIComponent("Hi TRIVÉ! I want to share my review.\nProduct: ___\nRating: ___/5\nMy review: ___\n(I will attach my photo)");
   document.getElementById("root-reviews").innerHTML = `<div class="nw-sec"><div class="nw-sec-head"><div><span class="nw-eyebrow" data-i18n="reviewsEyebrow">Community</span><h2 data-i18n="hReviews">CUSTOMER LOVE ❤️</h2></div><span class="nw-sec-sub" data-i18n="reviewsSub">Real deliveries, real customers — faces hidden for privacy.</span></div>
