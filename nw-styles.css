@@ -269,7 +269,7 @@ section[id]{scroll-margin-top:92px}
 /* Round 2: accessibility + search */
 :focus-visible{outline:3px solid #8C6A12;outline-offset:2px;border-radius:6px}
 .nw-size{min-height:40px;min-width:44px;padding:8px 12px;font-size:12px}
-.nw-swatch{width:44px;height:44px;box-sizing:border-box;padding:9px;background-clip:content-box;border-color:transparent}
+.nw-swatch{width:28px;height:28px;box-sizing:border-box;padding:5px;background-clip:content-box;border-color:transparent}
 .nw-chip{min-height:44px}
 .nw-heart{width:44px;height:44px}
 .nw-links a{padding:10px 4px;display:inline-block}
@@ -289,10 +289,6 @@ section[id]{scroll-margin-top:92px}
 .nw-review-photo img{background:#EFE7D8}
 .nw-image-note{margin-top:14px!important;font-size:13px!important;line-height:1.7!important;color:var(--ink-muted)}
 .nw-review-honesty{max-width:760px;margin:22px auto 0;text-align:center;font-size:13px;line-height:1.7;color:var(--ink-muted)}
-.nw-fabric-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.nw-fabric-proof img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:12px;border:1px solid var(--border);display:block}
-.nw-fabric-proof-note{font-size:12px;color:var(--ink-muted);margin-top:10px}
-.nw-fabric-proof-note a{color:var(--gold);font-weight:800}
 @media(max-width:640px){.nw-trust{gap:8px 14px;font-size:11px;padding:12px}.nw-order-steps{font-size:12px;padding:12px}.nw-modal-card{padding:20px 16px}}
 
 /* Round 7 audit fixes */
