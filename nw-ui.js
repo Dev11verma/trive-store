@@ -523,7 +523,7 @@ function buildCard(p, hero) {
   ).join("");
   const gsmMatch = ((p.desc || "") + " " + (p.tag || "")).match(/(\d{3}(?:[–-]\d{3})?)\s*GSM/i);
   const fitMatch = (p.desc || "").match(/(boxy oversized|oversized|drop-shoulder|relaxed|wide-leg|cuffed)/i);
-  const infoBits = [gsmMatch ? gsmMatch[1] + " GSM" : null, fitMatch ? fitMatch[1].replace(/^./, ch => ch.toUpperCase()) + " fit" : null, isSoon ? "Drop 03" : "COD available"].filter(Boolean);
+  const infoBits = [gsmMatch ? gsmMatch[1] + " GSM" : null, fitMatch ? fitMatch[1].replace(/^./, ch => ch.toUpperCase()) + " fit" : null, isSoon ? "Drop 03" : (nwIsHi() ? "COD उपलब्ध" : "COD available")].filter(Boolean);
   const infoLine = `<div style="font-size:12px;color:var(--ink-muted);margin:2px 0 4px;">${infoBits.join(" • ")}</div>`;
   const waText = encodeURIComponent(`Hi TRIVÉ! I would like to order this: ${p.name} — ₹${p.price}, Size ${sz}, Colour ${c.name}`);
   const actionBtn = isSoon
@@ -695,6 +695,18 @@ function relatedProducts(p){
 function rememberViewed(id){
   try{let v=JSON.parse(localStorage.getItem("trive_recent")||"[]");v=[id,...v.filter(x=>x!==id)].slice(0,6);localStorage.setItem("trive_recent",JSON.stringify(v));return v;}catch(e){return[];}
 }
+
+function nwIsHi(){ try{return localStorage.getItem("trive_lang")==="hi";}catch(e){return false;} }
+function nwHiDesc(p){
+  const catMap={hoodie:"हुडी","zip-hoodie":"ज़िप हुडी","zip hoodie":"ज़िप हुडी",zip:"ज़िप हुडी",lower:"लोअरवियर",jacket:"जैकेट",tee:"टी-शर्ट","t-shirt":"टी-शर्ट",shirt:"शर्ट",lowerwear:"लोअरवियर",sweatpants:"स्वेटपैंट",joggers:"जॉगर",sweatshirt:"स्वेटशर्ट"};
+  const cat=catMap[String(p.category||"").toLowerCase()]||"पीस";
+  const gsm=((p.desc||"")+" "+(p.tag||"")).match(/(\d{3}(?:[–-]\d{3})?)\s*GSM/i);
+  const fit=(p.desc||"").match(/(boxy oversized|oversized|drop-shoulder|relaxed|wide-leg|cuffed)/i);
+  const fitHi=fit?{"boxy oversized":"बॉक्सी ओवरसाइज़्ड","oversized":"ओवरसाइज़्ड","drop-shoulder":"ड्रॉप-शोल्डर","relaxed":"रिलैक्स्ड","wide-leg":"वाइड-लेग","cuffed":"कफ़्ड"}[fit[1].toLowerCase()]:"";
+  const bits=[gsm?gsm[1]+" GSM हेवीवेट कपड़ा":null, fitHi?fitHi+" फ़िट":null, (p.colors&&p.colors.length)?p.colors.length+" रंग विकल्प":null].filter(Boolean);
+  return "TRIVÉ "+cat+(bits.length?" — "+bits.join(", ")+".":".")+" डिज़ाइन ही इस पीस की पहचान है।";
+}
+
 function escHtml(s){return String(s||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 let lastViewedId = "";
 function openProduct(id){
@@ -712,18 +724,18 @@ function openProduct(id){
       <div>
         <strong style="font-size:20px;">${escHtml(p.name)}</strong>
         <div style="margin:8px 0;"><strong style="font-size:20px;">₹${Number(p.price).toLocaleString("en-IN")}</strong></div>
-        <p style="font-size:14px;color:var(--ink-muted);">${escHtml(p.desc || "")}</p>
-        ${gsmMatch ? `<p style="font-size:13px;margin-top:8px;"><strong>Fabric:</strong> ${gsmMatch[1]} GSM</p>` : ""}
-        <p style="font-size:13px;margin-top:4px;"><strong>Colour:</strong> ${escHtml(c.name)}</p>
+        <p style="font-size:14px;color:var(--ink-muted);">${escHtml(nwIsHi()?nwHiDesc(p):(p.desc || ""))}</p>
+        ${gsmMatch ? `<p style="font-size:13px;margin-top:8px;"><strong>${nwIsHi()?"कपड़ा:":"Fabric:"}</strong> ${gsmMatch[1]} GSM</p>` : ""}
+        <p style="font-size:13px;margin-top:4px;"><strong>${nwIsHi()?"रंग:":"Colour:"}</strong> ${escHtml(c.name)}</p>
         <div class="nw-swatches">${sw}</div>
-        <p style="font-size:13px;"><strong>Size:</strong> ${sz} <span style="color:var(--ink-muted);">(boxy oversized fit — take your regular size, or size down one for a cleaner fit)</span></p>
+        <p style="font-size:13px;"><strong>${nwIsHi()?"साइज़:":"Size:"}</strong> ${sz} <span style="color:var(--ink-muted);">${nwIsHi()?"(बॉक्सी ओवरसाइज़्ड फ़िट — अपना सामान्य साइज़ लें, या साफ़ फ़िट के लिए एक साइज़ छोटा लें)":"(boxy oversized fit — take your regular size, or size down one for a cleaner fit)"}</span></p>
         <div class="nw-sizes" style="margin-top:8px;">${sl}</div>
         <ul style="font-size:13px;color:var(--ink-muted);margin:10px 0 14px 18px;line-height:1.7;">
-          <li>Dispatch 24–48 business hours • Delivery 5–7 business days after dispatch</li>
-          ${isSoon?"<li>Not on sale yet — join the notify list on WhatsApp.</li>":"<li>COD available (+₹149) • UPI prepaid ₹0 fee</li>"}
-          <li>7-day size exchange (unworn, tags intact)</li>
-          <li>FIRST50: ₹300 off on orders of ₹2,500 or more — code FIRST50 at checkout</li>
-          <li>Studio preview image — colour and print placement can vary slightly on delivery.</li><li><a href="#root-reviews" onclick="closeProduct()" style="color:var(--gold);font-weight:700;">See real customer delivery photos ↓</a></li>
+          <li>${nwIsHi()?"डिस्पैच 24–48 कार्य-घंटे • डिस्पैच के बाद डिलीवरी 5–7 कार्य-दिवस":"Dispatch 24–48 business hours • Delivery 5–7 business days after dispatch"}</li>
+          ${isSoon?"<li>Not on sale yet — join the notify list on WhatsApp.</li>":(nwIsHi()?"<li>COD उपलब्ध (+₹149) • UPI प्रीपेड ₹0 शुल्क</li>":"<li>COD available (+₹149) • UPI prepaid ₹0 fee</li>")}
+          <li>${nwIsHi()?"7-दिन साइज़ एक्सचेंज (बिना पहना, टैग सहित)":"7-day size exchange (unworn, tags intact)"}</li>
+          <li>${nwIsHi()?"FIRST50: ₹2,500 या अधिक के ऑर्डर पर ₹300 छूट — चेकआउट पर कोड FIRST50":"FIRST50: ₹300 off on orders of ₹2,500 or more — code FIRST50 at checkout"}</li>
+          <li>${nwIsHi()?"स्टूडियो प्रीव्यू छवि — डिलीवरी पर रंग और प्रिंट की जगह थोड़ी भिन्न हो सकती है।":"Studio preview image — colour and print placement can vary slightly on delivery."}</li><li><a href="#root-reviews" onclick="closeProduct()" style="color:var(--gold);font-weight:700;">${nwIsHi()?"असली ग्राहक डिलीवरी फ़ोटो देखें ↓":"See real customer delivery photos ↓"}</a></li>
         </ul>
         ${isSoon ? `<button type="button" class="nw-add" disabled style="opacity:.55;cursor:not-allowed;">Coming Soon // Drop 03</button>` : `<button type="button" class="nw-add" onclick="addProd('${p.id}'); closeProduct();">+ Add to Bag (${escHtml(c.name)} / ${sz})</button><a class="nw-wa-btn" style="margin-top:8px;padding:11px;" href="https://wa.me/919202142350?text=${encodeURIComponent(`Hi TRIVÉ! I would like to order this: ${p.name} — ₹${p.price}, Size ${sz}, Colour ${c.name}`)}" target="_blank" rel="noopener noreferrer">💬 Order on WhatsApp</a><button type="button" class="nw-btn ghost" style="width:100%;margin-top:8px;" onclick="shareProduct('${p.id}',this)">🔗 Share this product</button>`}
         ${isSoon?"":`<p style="font-size:13px;margin-top:12px;background:rgba(201,162,39,.12);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;">🚚 ${deliveryEstimate()}</p>`}
