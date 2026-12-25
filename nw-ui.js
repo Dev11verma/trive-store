@@ -5,7 +5,7 @@ let nwBag = JSON.parse(localStorage.getItem("trive_cart") || localStorage.getIte
 
 function mountShell() {
   document.getElementById("root-ticker").innerHTML = `<div class="nw-ticker" data-i18n="ticker">DROP 01 LIVE // BORN TO RULE • FIRST50 = ₹300 OFF ON ₹2,500+ • UPI ₹0 FEE • COD +₹149</div>`;
-  document.getElementById("root-header").innerHTML = `<div class="nw-header"><nav class="nw-nav"><a href="index.html" class="nw-brand">TRIVÉ</a><div class="nw-links"><a href="#root-heroes" data-i18n="navHeroes">Bestsellers</a><a href="#root-hoodies" data-i18n="navHoodies">Hoodies</a><a href="#root-zip-hoodies" data-i18n="navZip">Zip Hoodies</a><a href="#root-jackets" data-i18n="navJackets">Jackets</a><a href="#root-tees" data-i18n="navTees">Tees &amp; Sweatshirts</a><a href="#root-lowerwear" data-i18n="navLower">Lowerwear</a><a href="#root-custom" data-i18n="navCustom">Custom Atelier</a><a href="#root-coming-soon" data-i18n="navComingSoon">Coming Soon</a><a href="#root-reviews" data-i18n="navReviews">Reviews</a><a href="#root-story" data-i18n="navStory">Our Story</a><a href="#root-faq">FAQ</a><a href="#root-wardrobe" data-i18n="navWardrobe">Wardrobe</a></div><div class="nw-actions"><button type="button" class="nw-btn ghost nw-burger" aria-label="Menu" onclick="document.querySelector('.nw-links').classList.toggle('open')">☰</button><button type="button" class="nw-btn ghost" id="nw-lang-btn" onclick="toggleLang()">हिंदी / EN</button><button type="button" class="nw-btn ghost" onclick="openWishlist()">🤍 <span id="nw-wish-count">0</span></button><button type="button" class="nw-btn ghost" onclick="openTrackModal()" data-i18n="track">Track AWB</button><button type="button" class="nw-btn" onclick="openBag()"><span data-i18n="bag">Bag</span> (<span id="nw-bag-count">0</span>)</button></div></nav></div>`;
+  document.getElementById("root-header").innerHTML = `<div class="nw-header"><nav class="nw-nav"><a href="index.html" class="nw-brand">TRIVÉ</a><div class="nw-links"><a href="#root-drop01" data-i18n="navDrop01">Drop 01</a><a href="#root-heroes" data-i18n="navHeroes">Bestsellers</a><a href="#root-hoodies" data-i18n="navHoodies">Hoodies</a><a href="#root-zip-hoodies" data-i18n="navZip">Zip Hoodies</a><a href="#root-jackets" data-i18n="navJackets">Jackets</a><a href="#root-tees" data-i18n="navTees">Tees &amp; Sweatshirts</a><a href="#root-lowerwear" data-i18n="navLower">Lowerwear</a><a href="#root-custom" data-i18n="navCustom">Custom Atelier</a><a href="#root-drop02" data-i18n="navDrop02">Drop 02</a><a href="#root-coming-soon" data-i18n="navComingSoon">Coming Soon</a><a href="#root-reviews" data-i18n="navReviews">Reviews</a><a href="#root-story" data-i18n="navStory">Our Story</a><a href="#root-faq">FAQ</a><a href="#root-wardrobe" data-i18n="navWardrobe">Wardrobe</a></div><div class="nw-actions"><button type="button" class="nw-btn ghost nw-burger" aria-label="Menu" onclick="document.querySelector('.nw-links').classList.toggle('open')">☰</button><button type="button" class="nw-btn ghost" id="nw-lang-btn" onclick="toggleLang()">हिंदी / EN</button><button type="button" class="nw-btn ghost" onclick="openWishlist()">🤍 <span id="nw-wish-count">0</span></button><button type="button" class="nw-btn ghost" onclick="openTrackModal()" data-i18n="track">Track AWB</button><button type="button" class="nw-btn" onclick="openBag()"><span data-i18n="bag">Bag</span> (<span id="nw-bag-count">0</span>)</button></div></nav></div>`;
   document.getElementById("root-banner").innerHTML = `<div class="nw-banner"><div class="nw-banner-box" style="position:relative;background:#100E0C;"><video id="nw-banner-video" muted loop playsinline preload="auto" poster="assets/Main/banner.svg" style="width:100%;display:block;aspect-ratio:16/9;max-height:520px;object-fit:cover;" aria-label="TRIVÉ card — name on the front, baoli artwork on the back"></video><div class="nw-banner-bar"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;">DROP 01 // ARCHIVAL HEAVYWEAR</span></div></div><div class="nw-trust"><span data-i18n="trustCod">✓ COD Available</span><span data-i18n="trustExchange">✓ 7-Day Size Exchange</span><span data-i18n="trustDelivery">✓ Pan-India Delivery 5–7 Days</span><span data-i18n="trustUpi">✓ UPI Prepaid ₹0 Fee</span><a href="https://instagram.com/the_trivestore" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:none;" data-i18n="dmOrder">📩 DM 'TRIVE' to order</a></div></div>`;
   document.getElementById("root-lookbook").innerHTML = `<div class="nw-sec" style="margin-bottom:0;"><div class="nw-sec-head"><div><span class="nw-eyebrow">On the Street</span><h2>THE LOOKBOOK</h2></div><span class="nw-sec-sub">Drop 01 worn, styled and lived in.</span></div></div><div class="nw-lookbook" style="margin-top:0;"><div class="nw-marquee" id="nw-lookbook-track"></div></div>`;
   document.getElementById("root-slogan").innerHTML = `<div class="nw-creed"><span class="nw-seal">त्रि वे • ARCHIVE 01</span><h1>BORN TO RULE</h1><p>Heavyweight silhouettes rooted in Indian heritage, sovereign self-expression, and fearless street culture. Designed back-artwork first so your presence speaks before you turn around.</p><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;"><a href="#root-hoodies" class="nw-btn">Shop Heavy Hoodies</a><a href="#root-tees" class="nw-btn ghost">Shop Tees &amp; Sweatshirts</a></div></div><div class="nw-searchbar"><input type="search" id="nw-search" placeholder="Search products… e.g. Karan Arjun, Wabi Sabi" data-i18n-ph="searchPh" oninput="setSearch(this.value)" aria-label="Search products" /><div class="nw-chips"><button type="button" class="nw-chip active" data-filter="all" onclick="setFilter('all',this)">All</button><button type="button" class="nw-chip" data-filter="hoodie" onclick="setFilter('hoodie',this)">Hoodies</button><button type="button" class="nw-chip" data-filter="zip" onclick="setFilter('zip',this)">Zip</button><button type="button" class="nw-chip" data-filter="jacket" onclick="setFilter('jacket',this)">Jackets</button><button type="button" class="nw-chip" data-filter="tee" onclick="setFilter('tee',this)">Tees</button><button type="button" class="nw-chip" data-filter="lower" onclick="setFilter('lower',this)">Lowerwear</button></div><p id="nw-no-results" style="display:none;text-align:center;color:var(--ink-muted);font-size:14px;margin-top:12px;">Nothing found — try another name, or ask us on WhatsApp.</p></div>`;
@@ -28,6 +28,36 @@ function mountShell() {
   document.getElementById("root-lowerwear").innerHTML = `<div class="nw-sec"><div class="nw-sec-head"><div><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--vermilion);text-transform:uppercase;">HEAVY TERRY &amp; JOGGERS</span><h2 data-i18n="hLower">LOWERWEAR</h2></div><span style="font-size:13px;color:var(--ink-muted);">Wide-Leg Sweatpants &amp; Cuffed Joggers</span></div><div class="nw-grid" id="nw-lower-grid"></div></div>`;
 
   document.getElementById("root-custom").innerHTML = `<div class="nw-sec"><div class="nw-sec-head"><div><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;">1-OF-1 BESPOKE • UPI PREPAID ONLY</span><h2 data-i18n="hCustom">TRIVÉ CUSTOM ATELIER</h2></div><span class="nw-sec-sub">Your words, printed on heavyweight fabric.</span></div><div class="nw-split"><div style="display:flex;flex-direction:column;gap:12px;"><select id="cust-garment" onchange="updateCustomPreview()" style="padding:10px;border-radius:10px;border:1px solid var(--border);"><option value="Heavyweight Custom Hoodie|1599">Heavyweight Custom Hoodie — ₹1,599</option><option value="Oversized Custom Graphic Tee|1299">Oversized Custom Tee — ₹1,299</option></select><input type="text" id="cust-text" maxlength="26" value="BORN TO RULE // 01" oninput="updateCustomPreview()" style="padding:10px;border-radius:10px;border:1px solid var(--border);" /><div style="display:flex;gap:10px;"><select id="cust-ink" onchange="updateCustomPreview()" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);"><option value="#D4AF37">Antique Gold</option><option value="#9E2A2B">Vermilion Red</option><option value="#F6F2EA">Bone Ivory</option></select><select id="cust-size" style="width:110px;padding:10px;border-radius:10px;border:1px solid var(--border);"><option>S</option><option>M</option><option selected>L</option><option>XL</option></select></div><button type="button" class="nw-add" onclick="addCustomToBag()">+ Add Custom Piece (UPI Prepaid)</button></div><div style="background:var(--bg-dark);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#F6F2EA;"><div id="cust-preview-txt" style="font-family:'Cinzel',serif;font-size:20px;font-weight:800;color:#D4AF37;">BORN TO RULE // 01</div><div id="cust-price-lbl" style="margin-top:12px;font-weight:700;">₹1,599 (UPI Prepaid Only)</div></div></div></div>`;
+  if (document.getElementById("root-drop01")) {
+    document.getElementById("root-drop01").innerHTML = `<div class="nw-sec" style="margin-bottom:0;"><div class="nw-drop-divider"><span class="nw-eyebrow" data-i18n="drop01Eyebrow">Drop 01 • Live Now</span><h2 data-i18n="hDrop01">THE FIRST ARCHIVE</h2><p data-i18n="drop01Sub">Our launched collection — heavyweight hoodies, zip-ups, jackets, tees and lowerwear, designed back-artwork first. Everything below is live and ready to order.</p></div></div>`;
+  }
+  if (document.getElementById("root-drop02")) {
+    document.getElementById("root-drop02").innerHTML = `<div class="nw-sec"><div class="nw-drop02">
+      <div class="nw-sec-head"><div><span class="nw-eyebrow" data-i18n="drop02Eyebrow">Drop 02 • The Interactive Edit</span><h2 data-i18n="hDrop02">DROP 02</h2></div><span class="nw-sec-sub" data-i18n="drop02Sub">A sharper way to explore the archive — switch categories, flip every piece front to back, and build your look.</span></div>
+      <div class="nw-d2-controls">
+        <div class="nw-d2-tabs" role="tablist">
+          <button type="button" class="nw-d2-tab active" data-d2tab="hoodie" onclick="setDrop02Tab('hoodie',this)">Hoodies</button>
+          <button type="button" class="nw-d2-tab" data-d2tab="zip-hoodie" onclick="setDrop02Tab('zip-hoodie',this)">Zip</button>
+          <button type="button" class="nw-d2-tab" data-d2tab="jacket" onclick="setDrop02Tab('jacket',this)">Jackets</button>
+          <button type="button" class="nw-d2-tab" data-d2tab="t-shirt" onclick="setDrop02Tab('t-shirt',this)">Tees</button>
+          <button type="button" class="nw-d2-tab" data-d2tab="looks" onclick="setDrop02Tab('looks',this)">Complete Looks</button>
+        </div>
+        <button type="button" class="nw-btn" id="nw-d2-flip" onclick="toggleDrop02Flip()">View: Back Artwork 🔄</button>
+      </div>
+      <div class="nw-d2-grid" id="nw-d2-grid"></div>
+      <div class="nw-d2-builder">
+        <h3>Build Your Look</h3>
+        <p>Pick a top and a bottom. We will total it up and check your FIRST50 saving.</p>
+        <div class="nw-d2-builder-row">
+          <select id="nw-d2-top" onchange="updateDrop02Builder()" aria-label="Choose a top"></select>
+          <span class="nw-look-plus">+</span>
+          <select id="nw-d2-bottom" onchange="updateDrop02Builder()" aria-label="Choose a bottom"></select>
+        </div>
+        <div class="nw-d2-builder-total" id="nw-d2-total"></div>
+        <button type="button" class="nw-add" onclick="addDrop02Look()">🛍 Add Both to Bag</button>
+      </div>
+    </div></div>`;
+  }
   if (document.getElementById("root-coming-soon")) {
     document.getElementById("root-coming-soon").innerHTML = `<div class="nw-sec"><div class="nw-sec-head"><div><span class="nw-eyebrow" data-i18n="comingSoonEyebrow">The Next Archive</span><h2 data-i18n="hComingSoon">COMING SOON</h2></div><span class="nw-sec-sub" data-i18n="comingSoonSub">Drop 03 is in the works. Preview what is arriving next.</span></div><div style="text-align:center;margin:6px 0 4px;"><button type="button" class="nw-btn" id="nw-coming-btn" aria-expanded="false" aria-controls="nw-coming-wrap" onclick="toggleComingSoon()">See What's Coming</button></div><div id="nw-coming-wrap" class="nw-coming-wrap" hidden><div class="nw-grid" id="nw-coming-grid" style="margin-top:26px;"></div></div></div>`;
   }
@@ -414,6 +444,11 @@ const NW_I18N = {
   hFaq:["FREQUENT QUESTIONS","आम सवाल"], wishlist:["🤍 WISHLIST","🤍 पसंदीदा"],
   navComingSoon:["Coming Soon","जल्द आ रहा है"], hComingSoon:["COMING SOON","जल्द आ रहा है"],
   comingSoonEyebrow:["The Next Archive","अगला संग्रह"], comingSoonSub:["Drop 03 is in the works. Preview what is arriving next.","ड्रॉप 03 तैयार हो रहा है। आगे आने वाला संग्रह देखें।"],
+  navDrop01:["Drop 01","ड्रॉप 01"], navDrop02:["Drop 02","ड्रॉप 02"],
+  drop01Eyebrow:["Drop 01 • Live Now","ड्रॉप 01 • अभी लाइव है"], hDrop01:["THE FIRST ARCHIVE","पहला संग्रह"],
+  drop01Sub:["Our launched collection — heavyweight hoodies, zip-ups, jackets, tees and lowerwear, designed back-artwork first. Everything below is live and ready to order.","हमारा लॉन्च किया गया संग्रह — हेवीवेट हुडी, ज़िप, जैकेट, टी-शर्ट और लोअरवियर। नीचे सब कुछ लाइव है और ऑर्डर के लिए तैयार है।"],
+  drop02Eyebrow:["Drop 02 • The Interactive Edit","ड्रॉप 02 • इंटरैक्टिव एडिट"], hDrop02:["DROP 02","ड्रॉप 02"],
+  drop02Sub:["A sharper way to explore the archive — switch categories, flip every piece front to back, and build your look.","संग्रह को देखने का नया तरीका — श्रेणी बदलें, हर पीस को आगे-पीछे पलटें और अपना लुक बनाएँ।"],
   searchPh:["Search products… e.g. Karan Arjun, Wabi Sabi","उत्पाद खोजें… जैसे Karan Arjun, Wabi Sabi"]
 };
 function applyLang(lang, silent){
@@ -442,4 +477,93 @@ function initBannerVideo(){
     document.head.appendChild(s); };
   load();
 }
-mountShell();renderComingSoon();renderLookbook();renderWardrobe();renderCatalogs();renderBag();updateWishCount();applyLang(localStorage.getItem("trive_lang") || "en");initBagNudge();initBannerVideo();
+
+/* ===== Drop 02 — interactive edit ===== */
+let drop02Tab = "hoodie", drop02Front = false;
+function drop02Buyable(){ return PRODUCTS.filter(p => !(p.tag || "").toLowerCase().includes("coming soon")); }
+function drop02Card(p){
+  const c = (p.colors && p.colors[0]) || { name: "Standard", images: [""] };
+  const back = c.images[0] || "", front = c.images[1] || back;
+  const img = drop02Front ? front : back;
+  const wa = "https://wa.me/919202142350?text=" + encodeURIComponent(`Hi TRIVÉ! I would like to order this: ${p.name} — ₹${p.price}, Size L, Colour ${c.name}`);
+  return `<article class="nw-d2-card">
+    <div class="nw-d2-img" onclick="openProduct('${p.id}')" title="View ${escHtml(p.name)}">
+      <span class="nw-tag">Drop 02 Edit</span>
+      <img src="${img}" alt="${escHtml(p.name)}" loading="lazy" decoding="async" class="nw-d2-photo" onerror="this.classList.add('loaded')" />
+      <span class="nw-d2-side">${drop02Front ? "Front view" : "Back artwork"}</span>
+    </div>
+    <div class="nw-d2-body">
+      <strong onclick="openProduct('${p.id}')" style="cursor:pointer;">${escHtml(p.name)}</strong>
+      <div class="nw-d2-price">₹${Number(p.price).toLocaleString("en-IN")}${p.originalPrice ? `<span>₹${Number(p.originalPrice).toLocaleString("en-IN")}</span>` : ""}</div>
+      <button type="button" class="nw-add" onclick="addProd('${p.id}')">+ Add to Bag (L)</button>
+      <a class="nw-wa-btn" href="${wa}" target="_blank" rel="noopener noreferrer">💬 Order on WhatsApp</a>
+    </div>
+  </article>`;
+}
+function renderDrop02(){
+  const grid = document.getElementById("nw-d2-grid");
+  if (!grid || typeof PRODUCTS === "undefined") return;
+  if (drop02Tab === "looks") {
+    const looks = [
+      { name: "Winter Beast Look", items: [findLookProduct("Karan Arjun", "hoodie"), findLookProduct("Wide-Leg Sweatpants", "lower")] },
+      { name: "Street Clean Look", items: [findLookProduct("S-Crest Archive", "zip-hoodie"), findLookProduct("Millionaire In Progress", "t-shirt"), findLookProduct("Signature Cuffed Joggers", "lower")] },
+      { name: "Night Ride Look", items: [findLookProduct("Skull Archive", "jacket"), findLookProduct("Child of God", "t-shirt")] }
+    ].map(l => ({ ...l, items: l.items.filter(Boolean) })).filter(l => l.items.length >= 2);
+    grid.innerHTML = looks.map(look => {
+      const total = look.items.reduce((s, p) => s + Number(p.price), 0);
+      const ids = look.items.map(p => p.id).join(",");
+      const thumbs = look.items.map(p => {
+        const c = (p.colors && p.colors[0]) || { images: [""] };
+        const img = drop02Front ? (c.images[1] || c.images[0] || "") : (c.images[0] || "");
+        return `<div class="nw-d2-look-item" onclick="openProduct('${p.id}')"><img src="${img}" alt="${escHtml(p.name)}" loading="lazy" class="nw-d2-photo" onerror="this.style.display='none'" /><span>${escHtml(p.name)}</span><span>₹${Number(p.price).toLocaleString("en-IN")}</span></div>`;
+      }).join('<span class="nw-look-plus">+</span>');
+      return `<article class="nw-d2-card nw-d2-look"><div class="nw-d2-body"><strong>${look.name}</strong><div class="nw-d2-look-items">${thumbs}</div>${total >= 2500 ? `<div class="nw-look-badge">🎉 Get ₹300 off with FIRST50 at checkout</div>` : ""}<div class="nw-d2-price">Complete look — ₹${total.toLocaleString("en-IN")}</div><button type="button" class="nw-add" onclick="addLook('${ids}')">🛍 Add Full Look to Bag</button></div></article>`;
+    }).join("");
+  } else {
+    const wanted = { "hoodie": ["Karan Arjun","Wabi Sabi","Break The Pattern","Who Cares"], "zip-hoodie": ["S-Crest Archive","Vodka Archive","Minimalist Office"], "jacket": ["Skull Archive","You Might Be Drunk"], "t-shirt": ["Millionaire In Progress","Child of God","Mohmaya","Spiritual Gangster"] }[drop02Tab] || [];
+    const buyable = drop02Buyable();
+    let picks = wanted.map(s => buyable.find(p => p.name.toLowerCase().includes(s.toLowerCase()))).filter(Boolean);
+    if (picks.length < 4) picks = picks.concat(buyable.filter(p => (p.category || "").toLowerCase() === drop02Tab && !picks.includes(p))).slice(0, 4);
+    grid.innerHTML = picks.slice(0, 4).map(drop02Card).join("");
+  }
+  initDrop02Builder();
+}
+function setDrop02Tab(tab, btn){
+  drop02Tab = tab;
+  document.querySelectorAll(".nw-d2-tab").forEach(b => b.classList.toggle("active", b === btn));
+  renderDrop02();
+}
+function toggleDrop02Flip(){
+  drop02Front = !drop02Front;
+  const btn = document.getElementById("nw-d2-flip");
+  if (btn) btn.textContent = drop02Front ? "View: Front 🔄" : "View: Back Artwork 🔄";
+  renderDrop02();
+  document.querySelectorAll("#nw-d2-grid .nw-d2-photo").forEach(img => { img.classList.remove("nw-flipping"); void img.offsetWidth; img.classList.add("nw-flipping"); });
+}
+function initDrop02Builder(){
+  const top = document.getElementById("nw-d2-top"), bottom = document.getElementById("nw-d2-bottom");
+  if (!top || !bottom || top.options.length) { updateDrop02Builder(); return; }
+  const buyable = drop02Buyable();
+  const tops = buyable.filter(p => ["hoodie","zip-hoodie","jacket","t-shirt"].includes((p.category || "").toLowerCase())).slice(0, 24);
+  const bottoms = buyable.filter(p => (p.category || "").toLowerCase() === "lower");
+  top.innerHTML = tops.map(p => `<option value="${p.id}">${escHtml(p.name)} — ₹${Number(p.price).toLocaleString("en-IN")}</option>`).join("");
+  bottom.innerHTML = bottoms.map(p => `<option value="${p.id}">${escHtml(p.name)} — ₹${Number(p.price).toLocaleString("en-IN")}</option>`).join("");
+  updateDrop02Builder();
+}
+function updateDrop02Builder(){
+  const top = document.getElementById("nw-d2-top"), bottom = document.getElementById("nw-d2-bottom"), out = document.getElementById("nw-d2-total");
+  if (!top || !bottom || !out || !top.value || !bottom.value) return;
+  const a = PRODUCTS.find(p => p.id === top.value), b = PRODUCTS.find(p => p.id === bottom.value);
+  if (!a || !b) return;
+  const total = Number(a.price) + Number(b.price);
+  out.innerHTML = total >= 2500
+    ? `Total <strong>₹${total.toLocaleString("en-IN")}</strong> — FIRST50 unlocks <strong>₹300 off</strong> at checkout. You pay <strong>₹${(total - 300).toLocaleString("en-IN")}</strong> plus delivery terms.`
+    : `Total <strong>₹${total.toLocaleString("en-IN")}</strong> — add ₹${(2500 - total).toLocaleString("en-IN")} more to unlock ₹300 off with FIRST50.`;
+}
+function addDrop02Look(){
+  const top = document.getElementById("nw-d2-top"), bottom = document.getElementById("nw-d2-bottom");
+  if (!top || !bottom) return;
+  addLook(top.value + "," + bottom.value);
+}
+
+mountShell();renderComingSoon();renderDrop02();renderLookbook();renderWardrobe();renderCatalogs();renderBag();updateWishCount();applyLang(localStorage.getItem("trive_lang") || "en");initBagNudge();initBannerVideo();
