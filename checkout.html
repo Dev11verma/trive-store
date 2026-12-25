@@ -276,8 +276,8 @@
       <a href="https://wa.me/919202142350?text=Hi%20TRIV%C3%89%20Support%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener noreferrer" style="padding:10px 16px;border-radius:6px;background:#25D366;color:#111;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.06em;">💬 WhatsApp Support</a>
     </div>
   </div>
-  <script src="products.js?v=round20"></script>
-  <script src="trive-config.js?v=round17"></script>
+  <script src="products.js?v=round22"></script>
+  <script src="trive-config.js?v=round22"></script>
   <script>
     const MIN_COUPON_SUBTOTAL = 2500;
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
@@ -479,7 +479,7 @@
       const sb=document.getElementById("co-submit");if(sb&&!coSubmitting)sb.textContent="ऑर्डर पूरा करें";
     })();
     renderSummary();
-    if (bag.length && window.triveTrack) window.triveTrack("InitiateCheckout", { value: getSubtotal(), ids: bag.map(i => i.id), numItems: bag.reduce((s,i)=>s+(Number(i.quantity)||1),0) });
+    if (bag.length && window.triveTrack) window.triveTrack("InitiateCheckout", { value: getSubtotal(), ids: bag.map(i => i.id), items: bag.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })), numItems: bag.reduce((s,i)=>s+(Number(i.quantity)||1),0) });
   </script>
 </body>
 </html>

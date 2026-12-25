@@ -76,7 +76,8 @@ window.TRIVE_CONFIG = {
         window.gtag("event", GA_EVENTS[event], {
           currency: data.currency || "INR", value: value,
           transaction_id: data.orderId || undefined,
-          items: ids.map(function (id) { return { item_id: id, item_name: data.name || id, price: value, quantity: 1 }; })
+          items: (Array.isArray(data.items) && data.items.length ? data.items : ids.map(function (id) { return { id: id }; }))
+            .map(function (it) { return { item_id: String(it.id), item_name: it.name || data.name || String(it.id), price: Number(it.price) || value, quantity: Number(it.quantity) || 1 }; })
         });
       }
     } catch (e) { /* ignore */ }

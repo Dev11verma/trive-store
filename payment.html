@@ -73,7 +73,7 @@
       <div style="font-size:34px;color:var(--vermilion);">✓</div>
       <h2 id="done-title" style="font-family:'Cinzel',serif;font-size:22px;letter-spacing:.1em;margin:8px 0;">ORDER CONFIRMED</h2>
       <p id="done-msg" style="font-size:14px;color:var(--muted);margin-bottom:20px;"></p>
-      <a id="done-wa" href="#" target="_blank" rel="noopener noreferrer" style="display:block;background:#25D366;color:#111;border-radius:6px;padding:15px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-bottom:10px;">💬 Confirm your order on WhatsApp</a>
+      <a id="done-wa" href="https://wa.me/919202142350?text=Hi%20TRIV%C3%89!%20Please%20confirm%20my%20order." target="_blank" rel="noopener noreferrer" style="display:block;background:#25D366;color:#111;border-radius:6px;padding:15px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-bottom:10px;">💬 Confirm your order on WhatsApp</a>
       <a href="index.html" class="btn-vermilion" style="display:inline-block;text-decoration:none;">RETURN TO STORE</a>
     </div>
 
@@ -83,8 +83,8 @@
     </div>
   </div>
 
-  <script src="products.js?v=round20"></script>
-  <script src="trive-config.js?v=round17"></script>
+  <script src="products.js?v=round22"></script>
+  <script src="trive-config.js?v=round22"></script>
   <script src="upi-qr.js?v=round20"></script>
   <script>
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
@@ -276,7 +276,7 @@
         const finalOid = data.orderId || oid;
         if (window.triveTrack && sessionStorage.getItem("trive_purchase_" + finalOid) !== "1") {
           sessionStorage.setItem("trive_purchase_" + finalOid, "1");
-          window.triveTrack("Purchase", { value: draft.total, ids: (draft.items || []).map(i => i.id), orderId: finalOid, numItems: (draft.items || []).reduce((s,i)=>s+(Number(i.quantity)||1),0) });
+          window.triveTrack("Purchase", { value: draft.total, ids: (draft.items || []).map(i => i.id), items: (draft.items || []).map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })), orderId: finalOid, numItems: (draft.items || []).reduce((s,i)=>s+(Number(i.quantity)||1),0) });
         }
         document.getElementById("done-msg").textContent = `Order ID: #${finalOid} • Delivery to: ${draft.shipping.city} (${draft.shipping.pin}) • Payment: ${draft.mode} • Total: ₹${draft.total}`;
         const waLines = (draft.items || []).map(i => `- ${i.name} (${i.color || "Standard"} / ${i.size || "L"}) x${i.quantity || 1} — ₹${i.price * (i.quantity || 1)}`);
