@@ -203,3 +203,10 @@ section[id]{scroll-margin-top:92px}
   .nw-look{width:150px}
   .nw-look img{height:185px}
 }
+
+/* Coming Soon click-to-view */
+.nw-soon-card{background:#FBF7EE;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(23,19,16,.06);transition:transform .22s ease,box-shadow .22s ease}
+.nw-soon-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(140,106,18,.22);border-color:rgba(201,162,39,.6)}
+.nw-coming-wrap{animation:nwComingIn .35s ease}
+@keyframes nwComingIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.nw-coming-wrap{animation:none}}
