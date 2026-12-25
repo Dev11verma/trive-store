@@ -255,7 +255,7 @@
           <div style="margin-top:12px;">
             <div style="display:flex;gap:8px;align-items:flex-end;">
               <div style="flex:1;"><label for="co-coupon" style="font-size:12px;font-weight:700;">Coupon code</label><input class="arch-input" id="co-coupon" autocomplete="off" placeholder="FIRST50 = ₹300 off on ₹2,500+" style="margin-bottom:0;text-transform:uppercase;" /></div>
-              <button type="button" onclick="applyCouponCode()" style="padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--ink);color:#F5F0E6;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;">Apply</button>
+              <button type="button" onclick="applyCouponCode()" style="padding:0 16px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--ink);color:#F5F0E6;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;">Apply</button>
             </div>
             <div id="co-coupon-msg" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:16px;color:var(--muted);"></div>
           </div>
@@ -276,7 +276,7 @@
       <a href="https://wa.me/919202142350?text=Hi%20TRIV%C3%89%20Support%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener noreferrer" style="padding:10px 16px;border-radius:6px;background:#25D366;color:#111;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.06em;">💬 WhatsApp Support</a>
     </div>
   </div>
-  <script src="products.js"></script>
+  <script src="products.js?v=round20"></script>
   <script src="trive-config.js?v=round17"></script>
   <script>
     const MIN_COUPON_SUBTOTAL = 2500;
@@ -329,7 +329,7 @@
         const discount = 300;
         return { valid: true, code, discount, msg: T("FIRST50 applied (₹300 off on orders ₹2,500+) — saved ₹"+discount+".","FIRST50 लागू हो गया (₹2,500+ के ऑर्डर पर ₹300 की छूट) — ₹"+discount+" बचे।") };
       }
-      return { valid: false, code, discount: 0, msg: "Invalid coupon code." };
+      return { valid: false, code, discount: 0, msg: T("Invalid coupon code.","अमान्य कूपन कोड।") };
     }
 
     function applyCouponCode() {

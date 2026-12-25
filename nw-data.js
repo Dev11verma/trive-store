@@ -1,7 +1,7 @@
 const NW_DATA = {
   reviews: [], // No unverified written testimonials are published.
   faqs: [
-    { q: "1. What is the fabric GSM and fit?", a: "Fabric weight varies by piece; the GSM stated on each product card is the figure for that piece in a relaxed drop-shoulder oversized street silhouette." },
+    { q: "1. What is the fabric GSM and fit?", a: "Fabric weight varies by piece; where GSM is stated on a product card, that is the figure for that piece, in a relaxed drop-shoulder oversized street silhouette." },
     { q: "2. Which size should I pick?", a: "Our fit is boxy and oversized. Take your regular size for the signature drape, or size down one for a cleaner fit. Tap SIZE & FIT GUIDE on this page for chest, length and shoulder measurements." },
     { q: "3. How do UPI Prepaid and Cash on Delivery (COD) work?", a: "UPI Prepaid has a ₹0 handling fee — after payment, you must enter the 12-digit UTR so your order can be confirmed. Cash on Delivery (COD) is available on standard items with a ₹149 handling fee, payable with the order amount at delivery. Custom Atelier orders require UPI Prepaid." },
     { q: "4. How do I use the FIRST50 code?", a: "FIRST50 gives ₹300 off on orders of ₹2,500 or more. Add your items to the bag, go to checkout, enter FIRST50 in the coupon box and apply it before paying — the ₹300 discount will show in your total. One coupon can be used per order." },
@@ -17,7 +17,7 @@ const NW_DATA = {
   ],
 
   faqsHi: [
-    { q: "1. फैब्रिक का GSM और फिट क्या है?", a: "फैब्रिक का वज़न हर पीस के अनुसार अलग है; हर प्रोडक्ट कार्ड पर लिखा GSM ही उस पीस का सही आंकड़ा है। फिट रिलैक्स्ड ड्रॉप-शोल्डर ओवरसाइज़्ड स्ट्रीट सिलुएट है।" },
+    { q: "1. फैब्रिक का GSM और फिट क्या है?", a: "फैब्रिक का वज़न हर पीस के अनुसार अलग है; जहाँ प्रोडक्ट कार्ड पर GSM लिखा है, वही उस पीस का सही आंकड़ा है। फिट रिलैक्स्ड ड्रॉप-शोल्डर ओवरसाइज़्ड स्ट्रीट सिलुएट है।" },
     { q: "2. कौन-सा साइज़ चुनूँ?", a: "हमारा फिट बॉक्सी और ओवरसाइज़्ड है। सिग्नेचर ड्रेप के लिए अपना नियमित साइज़ लें, या साफ़ फिट के लिए एक साइज़ छोटा लें। छाती, लंबाई और कंधे के माप के लिए इस पेज पर SIZE & FIT GUIDE दबाएँ।" },
     { q: "3. UPI प्रीपेड और कैश ऑन डिलीवरी (COD) कैसे काम करते हैं?", a: "UPI प्रीपेड पर ₹0 हैंडलिंग शुल्क है — भुगतान के बाद आपको 12 अंकों का UTR डालना होगा ताकि आपका ऑर्डर कन्फर्म हो सके। कैश ऑन डिलीवरी (COD) मानक आइटम पर ₹149 हैंडलिंग शुल्क के साथ उपलब्ध है, जो डिलीवरी पर ऑर्डर राशि के साथ देना होगा। कस्टम एटेलियर ऑर्डर के लिए UPI प्रीपेड आवश्यक है।" },
     { q: "4. FIRST50 कोड कैसे इस्तेमाल करूँ?", a: "FIRST50 से ₹2,500 या अधिक के ऑर्डर पर ₹300 की छूट मिलती है। आइटम बैग में डालें, चेकआउट पर जाएँ, कूपन बॉक्स में FIRST50 डालकर भुगतान से पहले अप्लाई करें — ₹300 की छूट आपके कुल में दिखेगी। प्रति ऑर्डर एक कूपन इस्तेमाल हो सकता है।" },

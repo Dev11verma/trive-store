@@ -39,7 +39,7 @@ body{background:var(--bg-ivory);color:var(--ink-main);font-family:'Plus Jakarta 
 .nw-swatches{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .nw-swatch{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(0,0,0,.28);cursor:pointer}
 .nw-swatch.active{outline:2px solid var(--gold);outline-offset:2px}
-.nw-sizes{display:flex;gap:6px;margin-bottom:12px}
+.nw-sizes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .nw-size{padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg-ivory);font-size:11px;font-weight:700;cursor:pointer}
 .nw-size.active{background:var(--bg-dark);color:var(--gold-soft);border-color:var(--bg-dark)}
 .nw-add{margin-top:auto;width:100%;background:var(--bg-dark);color:var(--ink-light);border:none;padding:11px;border-radius:10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}

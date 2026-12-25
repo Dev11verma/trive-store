@@ -43,7 +43,7 @@
     <a href="checkout.html" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;">← Edit Checkout</a>
     <header class="brand-head">
       <a href="index.html" class="word">TRIVÉ</a><span class="seal">त्रि<br>वे</span>
-      <div class="sub-t">PAYMENT</div>
+      <h1 class="sub-t">PAYMENT</h1>
     </header>
 
     <div class="box" id="pay-step">
@@ -51,7 +51,7 @@
       <div id="pay-items" style="font-size:14px;margin-bottom:14px;"></div><p id="pay-meta" style="font-size:14px;color:var(--muted);margin-bottom:14px;"></p>
 
       <div id="upi-panel" class="qr-dark" style="display:none;">
-        <div style="font-size:11px;letter-spacing:.14em;color:#D4AF37;font-weight:700;">INSTANT UPI QR // SCAN TO PAY</div>
+        <div id="upi-qr-title" style="font-size:11px;letter-spacing:.14em;color:#D4AF37;font-weight:700;">INSTANT UPI QR // SCAN TO PAY</div>
         <div id="pay-big" style="font-size:28px;font-weight:800;margin:6px 0;">₹0</div>
         <div id="qr-slot"></div>
         <div style="font-size:13px;margin-top:8px;">UPI ID: <strong>Dev11verma@ybl</strong></div>
@@ -59,7 +59,7 @@
       </div>
 
       <div id="cod-panel" style="display:none;padding:16px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.45);margin:14px 0;font-size:14px;">
-        <strong>Cash on Delivery (COD)</strong> — Pay <span id="cod-big">₹0</span> at your doorstep (+₹149 handling included).
+        <strong id="cod-label">Cash on Delivery (COD)</strong><span id="cod-line"> — Pay </span><span id="cod-big">₹0</span><span id="cod-line-2"> at your doorstep (+₹149 handling included).</span>
       </div>
 
       <button type="button" id="payu-btn" class="btn-vermilion" style="display:none;background:#181512;">PAY SECURELY — UPI / CARD / NETBANKING</button>
@@ -71,7 +71,7 @@
 
     <div class="box" id="done-step" style="display:none;text-align:center;">
       <div style="font-size:34px;color:var(--vermilion);">✓</div>
-      <h2 style="font-family:'Cinzel',serif;font-size:22px;letter-spacing:.1em;margin:8px 0;">ORDER CONFIRMED</h2>
+      <h2 id="done-title" style="font-family:'Cinzel',serif;font-size:22px;letter-spacing:.1em;margin:8px 0;">ORDER CONFIRMED</h2>
       <p id="done-msg" style="font-size:14px;color:var(--muted);margin-bottom:20px;"></p>
       <a id="done-wa" href="#" target="_blank" rel="noopener noreferrer" style="display:block;background:#25D366;color:#111;border-radius:6px;padding:15px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-bottom:10px;">💬 Confirm your order on WhatsApp</a>
       <a href="index.html" class="btn-vermilion" style="display:inline-block;text-decoration:none;">RETURN TO STORE</a>
@@ -83,9 +83,9 @@
     </div>
   </div>
 
-  <script src="products.js"></script>
+  <script src="products.js?v=round20"></script>
   <script src="trive-config.js?v=round17"></script>
-  <script src="upi-qr.js"></script>
+  <script src="upi-qr.js?v=round20"></script>
   <script>
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
     function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -291,7 +291,7 @@
   
     (function(){if(localStorage.getItem("trive_lang")!=="hi")return;document.documentElement.lang="hi";
       const set=(s,v)=>{const el=document.querySelector(s);if(el)el.textContent=v;};
-      set(".sub-t","भुगतान");set("#confirm-btn","पुष्टि करें और ऑर्डर दें");set("#payu-link","PayU से भुगतान करें");
+      set(".sub-t","भुगतान");set("#confirm-btn","पुष्टि करें और ऑर्डर दें");set("#payu-link","PayU से भुगतान करें");set("#upi-qr-title","UPI QR // स्कैन करके भुगतान करें");set("#cod-label","कैश ऑन डिलीवरी (COD)");set("#cod-line"," — ");set("#cod-line-2"," अपने दरवाज़े पर दें (+₹149 हैंडलिंग सहित)।");set("#done-title","ऑर्डर कन्फर्म हो गया");set("#done-wa","💬 व्हाट्सएप पर ऑर्डर कन्फर्म करें");
       set("#payu-link-note","PayU भुगतान लिंक — इस लिंक से भुगतान करने से पहले WhatsApp पर अपने ऑर्डर का कुल योग सुनिश्चित करें।");
       const lb=document.querySelector('label[for="pay-utr"]');if(lb)lb.textContent="12 अंकों का UPI UTR / संदर्भ संख्या";
     })();
