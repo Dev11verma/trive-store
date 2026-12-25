@@ -276,12 +276,13 @@
     </div>
   </div>
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round9"></script>
+  <script src="trive-config.js?v=round10"></script>
   <script>
     const MIN_COUPON_SUBTOTAL = 2500;
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
     function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN");}
+    const HI=localStorage.getItem("trive_lang")==="hi"; const T=(en,hi)=>HI?hi:en;
     function reconcile(rawBag){
       const out=[];
       for(const raw of (Array.isArray(rawBag)?rawBag:[])){
@@ -321,11 +322,11 @@
       if (!code) return { valid: false, code: "", discount: 0, msg: "" };
       if (sub < MIN_COUPON_SUBTOTAL) {
         const diff = MIN_COUPON_SUBTOTAL - sub;
-        return { valid: false, code, discount: 0, msg: "Coupons require a minimum order of ₹" + MIN_COUPON_SUBTOTAL + ". Add ₹" + diff + " more to use " + code + "." };
+        return { valid: false, code, discount: 0, msg: T("Coupons require a minimum order of ₹"+MIN_COUPON_SUBTOTAL+". Add ₹"+diff+" more to use "+code+".","कूपन के लिए कम से कम ₹"+MIN_COUPON_SUBTOTAL+" का ऑर्डर चाहिए। "+code+" उपयोग करने के लिए ₹"+diff+" और जोड़ें।") };
       }
       if (code === "FIRST50") {
         const discount = 300;
-        return { valid: true, code, discount, msg: "FIRST50 applied (₹300 off on orders ₹2,500+) — saved ₹" + discount + "." };
+        return { valid: true, code, discount, msg: T("FIRST50 applied (₹300 off on orders ₹2,500+) — saved ₹"+discount+".","FIRST50 लागू हो गया (₹2,500+ के ऑर्डर पर ₹300 की छूट) — ₹"+discount+" बचे।") };
       }
       return { valid: false, code, discount: 0, msg: "Invalid coupon code." };
     }
@@ -337,7 +338,7 @@
       if (!code) {
         appliedCode = "";
         msgEl.style.color = "var(--muted)";
-        msgEl.textContent = "Enter a coupon code for orders of ₹2,500+.";
+        msgEl.textContent = T("Enter a coupon code for orders of ₹2,500+.","₹2,500+ के ऑर्डर के लिए कूपन कोड डालें।");
         renderSummary();
         return;
       }
@@ -364,10 +365,10 @@
         msgEl.textContent = coupon.msg;
       } else if (sub > 0 && sub < MIN_COUPON_SUBTOTAL) {
         msgEl.style.color = "var(--muted)";
-        msgEl.textContent = "Add ₹" + (MIN_COUPON_SUBTOTAL - sub) + " more to unlock coupons (₹2,500+ minimum).";
+        msgEl.textContent = T("Add ₹"+(MIN_COUPON_SUBTOTAL-sub)+" more to unlock coupons (₹2,500+ minimum).","कूपन खोलने के लिए ₹"+(MIN_COUPON_SUBTOTAL-sub)+" और जोड़ें (न्यूनतम ₹2,500+)।");
       } else {
         msgEl.style.color = "var(--muted)";
-        msgEl.textContent = sub >= MIN_COUPON_SUBTOTAL ? "Eligible for coupons on ₹2,500+ orders." : "";
+        msgEl.textContent = sub >= MIN_COUPON_SUBTOTAL ? T("Eligible for coupons on ₹2,500+ orders.","₹2,500+ के ऑर्डर पर कूपन के पात्र हैं।") : "";
       }
 
       if (coupon.valid && discount > 0) {
@@ -381,39 +382,39 @@
       }
 
       document.getElementById("co-sub").textContent = inr(sub);
-      document.getElementById("co-fee").textContent = inr(fee); document.getElementById("co-fee-label").textContent = mode === "COD" ? "Cash on Delivery handling fee" : "Handling fee (UPI prepaid)";
+      document.getElementById("co-fee").textContent = inr(fee); document.getElementById("co-fee-label").textContent = mode === "COD" ? T("Cash on Delivery handling fee","कैश ऑन डिलीवरी हैंडलिंग शुल्क") : T("Handling fee (UPI prepaid)","हैंडलिंग शुल्क (UPI प्रीपेड)");
       document.getElementById("co-total").textContent = inr(grandTotal);
     }
 
 
     function deliveryEstimateText(){
-      const fmt=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+      const fmt=d=>d.toLocaleDateString(HI?"hi-IN":"en-IN",{day:"numeric",month:"short",year:"numeric"});
       const addBiz=(d,n)=>{const x=new Date(d);let a=0;while(a<n){x.setDate(x.getDate()+1);if(x.getDay()!==0)a++;}return x;};
       const now=new Date();
-      return "Order today: dispatch by "+fmt(addBiz(now,2))+" · delivery expected "+fmt(addBiz(now,7))+" to "+fmt(addBiz(now,9))+".";
+      return T("Order today: dispatch by "+fmt(addBiz(now,2))+" · delivery expected "+fmt(addBiz(now,7))+" to "+fmt(addBiz(now,9))+".","आज ऑर्डर करें: "+fmt(addBiz(now,2))+" तक भेजा जाएगा · डिलीवरी "+fmt(addBiz(now,7))+" से "+fmt(addBiz(now,9))+" तक अपेक्षित है।");
     }
     function validateCheckout(){
       const v=id=>document.getElementById(id).value.trim();
       const errors=[];
-      if(v("co-name").length<3)errors.push(["co-name","Please enter your full name."]);
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("co-email")))errors.push(["co-email","Please enter a valid email address."]);
+      if(v("co-name").length<3)errors.push(["co-name",T("Please enter your full name.","कृपया अपना पूरा नाम डालें।")]);
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("co-email")))errors.push(["co-email",T("Please enter a valid email address.","कृपया सही ईमेल पता डालें।")]);
       const phone=v("co-phone").replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
-      if(!/^[6-9]\d{9}$/.test(phone))errors.push(["co-phone","Please enter a valid 10-digit Indian mobile number (WhatsApp)."]);
-      if(v("co-addr").length<10)errors.push(["co-addr","Please enter your complete address with house number and landmark."]);
-      if(v("co-city").length<2)errors.push(["co-city","Please enter your city."]);
-      if(v("co-state").length<2)errors.push(["co-state","Please enter your state."]);
-      if(!/^[1-9]\d{5}$/.test(v("co-pin")))errors.push(["co-pin","Please enter a valid 6-digit PIN code."]);
+      if(!/^[6-9]\d{9}$/.test(phone))errors.push(["co-phone",T("Please enter a valid 10-digit Indian mobile number (WhatsApp).","कृपया सही 10 अंकों का भारतीय मोबाइल नंबर (WhatsApp) डालें।")]);
+      if(v("co-addr").length<10)errors.push(["co-addr",T("Please enter your complete address with house number and landmark.","कृपया घर नंबर और लैंडमार्क सहित पूरा पता डालें।")]);
+      if(v("co-city").length<2)errors.push(["co-city",T("Please enter your city.","कृपया अपना शहर डालें।")]);
+      if(v("co-state").length<2)errors.push(["co-state",T("Please enter your state.","कृपया अपना राज्य डालें।")]);
+      if(!/^[1-9]\d{5}$/.test(v("co-pin")))errors.push(["co-pin",T("Please enter a valid 6-digit PIN code.","कृपया सही 6 अंकों का पिन कोड डालें।")]);
       return errors;
     }
     let coSubmitting=false;
     function proceedToPayment(e) {
       e.preventDefault(); if(coSubmitting)return;
       const errBox=document.getElementById("co-errors");
-      if (!bag.length) { errBox.style.display="block"; errBox.textContent="Your bag is empty. Please add a product before checkout."; return; }
+      if (!bag.length) { errBox.style.display="block"; errBox.textContent=T("Your bag is empty. Please add a product before checkout.","आपका बैग खाली है। चेकआउट से पहले कोई उत्पाद जोड़ें।"); return; }
       const errors=validateCheckout();
       if(errors.length){
         errBox.style.display="block";
-        errBox.innerHTML="<strong>Please fix the following:</strong><br>"+errors.map(x=>"• "+x[1]).join("<br>");
+        errBox.innerHTML="<strong>"+T("Please fix the following:","कृपया निम्नलिखित ठीक करें:")+"</strong><br>"+errors.map(x=>"• "+x[1]).join("<br>");
         const first=document.getElementById(errors[0][0]); first.focus(); first.scrollIntoView({behavior:"smooth",block:"center"});
         return;
       }
@@ -421,7 +422,7 @@
       const mode = document.getElementById("co-mode").value;
       if (mode === "COD" && bag.some(i => i.sku === "TRV-CUSTOM-01")) {
         errBox.style.display="block";
-        errBox.textContent="Custom Atelier 1-of-1 pieces are available on UPI Prepaid only. Please choose UPI Prepaid, or remove the custom piece to use Cash on Delivery.";
+        errBox.textContent=T("Custom Atelier 1-of-1 pieces are available on UPI Prepaid only. Please choose UPI Prepaid, or remove the custom piece to use Cash on Delivery.","कस्टम एटेलियर के 1-of-1 पीस केवल UPI प्रीपेड पर उपलब्ध हैं। कृपया UPI प्रीपेड चुनें, या कैश ऑन डिलीवरी के लिए कस्टम पीस हटाएँ।");
         document.getElementById("co-mode").focus();
         return;
       }
@@ -430,7 +431,7 @@
       const coupon = evaluateCoupon(appliedCode, sub);
       if (appliedCode && !coupon.valid) {
         renderSummary();
-        errBox.style.display="block"; errBox.textContent=coupon.msg+" Remove the code or add items to continue.";
+        errBox.style.display="block"; errBox.textContent=coupon.msg+T(" Remove the code or add items to continue."," आगे बढ़ने के लिए कोड हटाएँ या उत्पाद जोड़ें।");
         document.getElementById("co-coupon").focus();
         return;
       }
@@ -446,7 +447,7 @@
         pin: document.getElementById("co-pin").value.trim()
       };
       localStorage.setItem("trive_shipping", JSON.stringify(ship));
-      coSubmitting=true; const sb=document.getElementById("co-submit"); sb.disabled=true; sb.textContent="PLEASE WAIT…";
+      coSubmitting=true; const sb=document.getElementById("co-submit"); sb.disabled=true; sb.textContent=T("PLEASE WAIT…","कृपया प्रतीक्षा करें…");
       const fingerprint=JSON.stringify({mode,total,items:bag.map(i=>[i.id,i.color,i.size,i.quantity]),phone:ship.phone});
       const prev=safeParse(localStorage.getItem("trive_payment_draft"),null);
       const stableOrderId=(prev&&prev.fingerprint===fingerprint&&prev.orderId)?prev.orderId:("TV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase());
@@ -464,7 +465,7 @@
       location.href = "payment.html";
     }
     document.getElementById("co-eta").textContent = deliveryEstimateText();
-    document.getElementById("co-clear-saved").addEventListener("click",()=>{["trive_shipping","trive_payment_draft"].forEach(k=>localStorage.removeItem(k));["name","email","phone","addr","city","state","pin"].forEach(k=>{const el=document.getElementById("co-"+k);if(el)el.value="";});document.getElementById("co-clear-saved").textContent="Saved details cleared";});
+    document.getElementById("co-clear-saved").addEventListener("click",()=>{["trive_shipping","trive_payment_draft"].forEach(k=>localStorage.removeItem(k));["name","email","phone","addr","city","state","pin"].forEach(k=>{const el=document.getElementById("co-"+k);if(el)el.value="";});document.getElementById("co-clear-saved").textContent=T("Saved details cleared","सहेजा गया विवरण हटा दिया गया");});
 
     // Hindi (Devanagari) for checkout headings/labels, follows homepage toggle
     (function(){if(localStorage.getItem("trive_lang")!=="hi")return;document.documentElement.lang="hi";

@@ -46,6 +46,7 @@
     </header>
 
     <div class="box" id="pay-step">
+      <div id="pay-error" role="alert" aria-live="assertive" style="display:none;background:#f8e8e8;border:1px solid #b3543f;color:#5c2115;border-radius:6px;padding:12px 14px;font-size:14px;margin-bottom:14px;"></div>
       <div id="pay-items" style="font-size:14px;margin-bottom:14px;"></div><p id="pay-meta" style="font-size:14px;color:var(--muted);margin-bottom:14px;"></p>
 
       <div id="upi-panel" class="qr-dark" style="display:none;">
@@ -82,12 +83,14 @@
   </div>
 
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round9"></script>
+  <script src="trive-config.js?v=round10"></script>
   <script src="upi-qr.js"></script>
   <script>
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
     function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN");}
+    const HI=localStorage.getItem("trive_lang")==="hi"; const T=(en,hi)=>HI?hi:en;
+    function showPayError(msg){const b=document.getElementById("pay-error");b.textContent=msg;b.style.display="block";b.scrollIntoView({behavior:"smooth",block:"center"});}
     function reconcileItems(rawItems){
       const out=[];
       for(const raw of (Array.isArray(rawItems)?rawItems:[])){
@@ -127,9 +130,9 @@
       document.getElementById("payu-link").style.display = "none";
       document.getElementById("payu-link-note").style.display = "none";
     } else {
-      document.getElementById("pay-items").innerHTML = "<strong>Your order</strong>" + draft.items.map(i=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);"><span>${esc(i.name)}<br><small style="color:var(--muted);">${esc(i.color)} • Size ${esc(i.size)} × ${i.quantity}</small></span><strong>${inr(i.price*i.quantity)}</strong></div>`).join("") + (draft.discount?`<div style="display:flex;justify-content:space-between;padding:7px 0;"><span>FIRST50 discount</span><strong>-${inr(draft.discount)}</strong></div>`:"") + (draft.fee?`<div style="display:flex;justify-content:space-between;padding:7px 0;"><span>COD handling fee</span><strong>${inr(draft.fee)}</strong></div>`:"");
+      document.getElementById("pay-items").innerHTML = "<strong>"+T("Your order","आपका ऑर्डर")+"</strong>" + draft.items.map(i=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);"><span>${esc(i.name)}<br><small style="color:var(--muted);">${esc(i.color)} • ${T("Size","आकार")} ${esc(i.size)} × ${i.quantity}</small></span><strong>${inr(i.price*i.quantity)}</strong></div>`).join("") + (draft.discount?`<div style="display:flex;justify-content:space-between;padding:7px 0;"><span>${T("FIRST50 discount","FIRST50 छूट")}</span><strong>-${inr(draft.discount)}</strong></div>`:"") + (draft.fee?`<div style="display:flex;justify-content:space-between;padding:7px 0;"><span>${T("COD handling fee","COD हैंडलिंग शुल्क")}</span><strong>${inr(draft.fee)}</strong></div>`:"");
       if(draft.mode!=="UPI"){document.getElementById("payu-link").style.display="none";document.getElementById("payu-link-note").style.display="none";}
-      document.getElementById("pay-meta").textContent = `${draft.shipping.name} • ${draft.shipping.city} (${draft.shipping.pin}) • Grand Total: ${inr(draft.total)}`;
+      document.getElementById("pay-meta").textContent = `${draft.shipping.name} • ${draft.shipping.city} (${draft.shipping.pin}) • ${T("Grand Total","कुल योग")}: ${inr(draft.total)}`;
       document.getElementById("pay-big").textContent = inr(draft.total);
       document.getElementById("cod-big").textContent = inr(draft.total);
       if (draft.mode === "UPI") {
@@ -181,7 +184,7 @@
       } catch (err) {
         payuBtn.disabled = false;
         payuBtn.textContent = "PAY SECURELY — UPI / CARD / NETBANKING";
-        alert(err.message || "Payment could not be started. Please use the UPI QR option.");
+        showPayError(T("Payment could not be started. Please use the UPI QR option.","भुगतान शुरू नहीं हो सका। कृपया UPI QR विकल्प का उपयोग करें।"));
       }
     });
 
@@ -193,7 +196,7 @@
       if (!params.get("payu") || !draft) return;
       history.replaceState(null, "", location.pathname);
       if (params.get("payu") !== "success") {
-        alert("Payment was not completed. You can try again, or pay with the UPI QR and enter your UTR.");
+        showPayError(T("Payment was not completed. You can try again, or pay with the UPI QR and enter your UTR.","भुगतान पूरा नहीं हुआ। फिर से कोशिश करें, या UPI QR से भुगतान करके UTR डालें।"));
         return;
       }
       const fields = {};
@@ -205,22 +208,22 @@
         window.__payuVerified = fields;
         confirmBtn.click();
       } catch (err) {
-        alert("We could not verify this payment automatically. Please do not pay again — send your payment reference on WhatsApp and we will confirm your order manually.");
+        showPayError(T("We could not verify this payment automatically. Please do not pay again — send your payment reference on WhatsApp and we will confirm your order manually.","हम इस भुगतान की स्वचालित पुष्टि नहीं कर सके। कृपया दोबारा भुगतान न करें — WhatsApp पर भुगतान संदर्भ भेजें, हम ऑर्डर की पुष्टि स्वयं करेंगे।"));
       }
     })();
 
     let submitting=false;
     confirmBtn.addEventListener("click", async function () {
       if (!draft || submitting) return;
-      if (draft.mode === "COD" && (draft.items || []).some(i => i.sku === "TRV-CUSTOM-01")) { alert("Custom Atelier pieces are available on UPI Prepaid only. Please go back to checkout and choose UPI Prepaid."); return; }
+      if (draft.mode === "COD" && (draft.items || []).some(i => i.sku === "TRV-CUSTOM-01")) { showPayError(T("Custom Atelier pieces are available on UPI Prepaid only. Please go back to checkout and choose UPI Prepaid.","कस्टम एटेलियर पीस केवल UPI प्रीपेड पर उपलब्ध हैं। चेकआउट पर वापस जाकर UPI प्रीपेड चुनें।")); return; }
       const utrRaw = (document.getElementById("pay-utr")?.value || "").trim();
       if (draft.mode === "UPI" && !window.__payuVerified && !/^\d{12}$/.test(utrRaw)) {
-        alert("A valid 12-digit UTR is required. Please enter the UTR / reference number from your UPI payment. Your order cannot be confirmed without it.");
+        showPayError(T("A valid 12-digit UTR is required. Please enter the UTR / reference number from your UPI payment. Your order cannot be confirmed without it.","सही 12 अंकों का UTR आवश्यक है। कृपया अपने UPI भुगतान का UTR / संदर्भ संख्या डालें। इसके बिना ऑर्डर की पुष्टि नहीं हो सकती।"));
         document.getElementById("pay-utr")?.focus();
         return;
       }
       submitting=true; confirmBtn.disabled = true;
-      confirmBtn.textContent = "PLACING ORDER...";
+      confirmBtn.textContent = T("PLACING ORDER...","ऑर्डर दिया जा रहा है...");
       const utr = draft.mode === "COD" ? "COD" : (window.__payuVerified ? "PAYU:" + (window.__payuVerified.mihpayid || window.__payuVerified.txnid) : utrRaw);
       const oid = draft.orderId;
       const payload = {
@@ -259,8 +262,8 @@
         document.getElementById("done-wa").href = `https://wa.me/919202142350?text=${waText}`;
       } catch (err) {
         submitting=false; confirmBtn.disabled = false;
-        confirmBtn.textContent = "CONFIRM & PLACE ORDER";
-        alert("Your order could not be submitted: " + err.message + " — please send your order details on WhatsApp and we will confirm it manually.");
+        confirmBtn.textContent = T("CONFIRM & PLACE ORDER","पुष्टि करें और ऑर्डर दें");
+        showPayError(T("Your order could not be submitted — please send your order details on WhatsApp and we will confirm it manually.","आपका ऑर्डर भेजा नहीं जा सका — कृपया WhatsApp पर ऑर्डर विवरण भेजें, हम पुष्टि स्वयं करेंगे।"));
       }
     });
   
