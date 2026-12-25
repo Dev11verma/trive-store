@@ -1,4 +1,4 @@
-﻿function doPost(e) {
+function doPost(e) {
   var ss = SpreadsheetApp.openById("1MLLheo6Sz_2xPSSikNEKsR8KMCHMT0SB8LeHMZyYHg0");
   var sheet = ss.getActiveSheet();
 
@@ -10,6 +10,7 @@
   var paymentId = "COD_ORDER";
   var paymentMode = "prepaid";
   var rawItems = [];
+  var rawData = {};
 
   var street = "";
   var city = "";
@@ -18,7 +19,7 @@
 
   try {
     if (e && e.postData && e.postData.contents) {
-      var rawData = JSON.parse(e.postData.contents);
+      rawData = JSON.parse(e.postData.contents);
       if (rawData.orderId) orderId = String(rawData.orderId).replace(/^#/, "");
       if (rawData.customer) {
         name = rawData.customer.name || name;
@@ -51,6 +52,29 @@
   } catch (err) {
     Logger.log("Payload Parse Warning: " + err.toString());
   }
+
+  // Optional shared-secret authentication. Set WEBHOOK_SECRET in Script
+  // Properties and GOOGLE_SHEET_WEBHOOK_SECRET in the calling backend only
+  // after this updated Apps Script version is deployed.
+  var expectedWebhookSecret = PropertiesService.getScriptProperties().getProperty("WEBHOOK_SECRET") || "";
+  if (expectedWebhookSecret && String(rawData.webhookSecret || "") !== expectedWebhookSecret) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: "error", message: "Unauthorized" })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  orderId = String(orderId || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64) || ("TV-" + Date.now().toString().slice(-6));
+  name = String(name || "Valued Customer").slice(0, 100);
+  phone = String(phone || "N/A").slice(0, 20);
+  prodName = String(prodName || "TRIVÉ Garment").slice(0, 500);
+  var numericPrice = Number(price);
+  price = isFinite(numericPrice) && numericPrice >= 1 && numericPrice <= 100000 ? String(numericPrice) : "1499";
+  paymentId = String(paymentId || "COD_ORDER").slice(0, 100);
+  street = String(street || "").slice(0, 240);
+  city = String(city || "").slice(0, 80);
+  state = String(state || "").slice(0, 80);
+  pincode = String(pincode || "").slice(0, 12);
+  if (rawItems.length > 20) rawItems = rawItems.slice(0, 20);
 
   var fullAddress = street + (city ? ", " + city : "") + (state ? ", " + state : "") + (pincode ? " - " + pincode : "");
   if (fullAddress.trim() === "") fullAddress = "Address not provided";
@@ -159,7 +183,9 @@ function sendOrderToQikink(orderId, name, phone, street, city, state, pincode, p
     }),
     muteHttpExceptions: true
   });
-  return "HTTP_" + orderRes.getResponseCode() + ": " + orderRes.getContentText().slice(0, 120);
+  return orderRes.getResponseCode() >= 200 && orderRes.getResponseCode() < 300
+    ? "HTTP_" + orderRes.getResponseCode() + ": accepted"
+    : "HTTP_" + orderRes.getResponseCode() + ": review required";
 }
 
 function doGet(e) {

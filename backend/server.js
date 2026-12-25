@@ -39,7 +39,8 @@ async function sendOrderEmail(orderData, fullOrderText) {
       return;
     }
 
-    const custEmail = orderData?.email || orderData?.customerEmail || orderData?.customer?.email || '';
+    const rawCustEmail = orderData?.email || orderData?.customerEmail || orderData?.customer?.email || '';
+    const custEmail = validEmail(rawCustEmail) ? rawCustEmail : '';
     const deliveryWay = orderData?.deliveryWay || (orderData?.paymentMode === 'COD' ? 'Cash on Delivery (COD - ₹149 Fee)' : 'UPI Prepaid');
     const payRef = orderData?.utr || orderData?.paymentId || orderData?.paymentStatus || 'N/A';
     const productLine = orderData?.productName || orderData?.product?.name || orderData?.product || 'N/A';
@@ -77,8 +78,101 @@ async function sendOrderEmail(orderData, fullOrderText) {
   }
 }
 
-app.use(cors());
-app.use(express.json());
+const ALLOWED_ORIGINS = new Set([
+  'https://trivestore.in',
+  'https://www.trivestore.in',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'http://localhost:5000',
+  'http://127.0.0.1:5000',
+  'http://localhost:8080',
+  'http://127.0.0.1:8080'
+]);
+app.set('trust proxy', 1);
+app.use(cors({
+  origin(origin, callback) {
+    callback(null, !origin || ALLOWED_ORIGINS.has(origin));
+  }
+}));
+app.use(express.json({ limit: '128kb' }));
+
+const rateBuckets = new Map();
+function rateLimit(max, windowMs) {
+  return (req, res, next) => {
+    const now = Date.now();
+    const key = `${req.ip || req.socket?.remoteAddress || 'unknown'}:${req.path}`;
+    const bucket = (rateBuckets.get(key) || []).filter(ts => now - ts < windowMs);
+    if (bucket.length >= max) {
+      res.set('Retry-After', String(Math.ceil(windowMs / 1000)));
+      return res.status(429).json({ success: false, error: 'Too many requests. Please try again shortly.' });
+    }
+    bucket.push(now);
+    rateBuckets.set(key, bucket);
+    if (rateBuckets.size > 10000) {
+      for (const [bucketKey, timestamps] of rateBuckets) {
+        if (!timestamps.some(ts => now - ts < windowMs)) rateBuckets.delete(bucketKey);
+      }
+    }
+    next();
+  };
+}
+const orderRateLimit = rateLimit(30, 10 * 60 * 1000);
+const adminRateLimit = rateLimit(60, 10 * 60 * 1000);
+
+function cleanText(value, maxLength) {
+  return String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, maxLength);
+}
+function cleanOrderId(value) {
+  const id = cleanText(value, 64);
+  return /^[A-Za-z0-9_-]+$/.test(id) ? id : '';
+}
+function validEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || ''));
+}
+function validPaymentRef(paymentMode, utr) {
+  const mode = String(paymentMode || '').toUpperCase();
+  const ref = String(utr || '').trim();
+  return mode === 'COD' || ref.toUpperCase() === 'COD' || /^\d{12}$/.test(ref) ||
+    /^PAYU:[A-Za-z0-9_-]{1,80}$/.test(ref) || ref === '' || ref.toUpperCase() === 'UPI_PENDING';
+}
+function validateOrderBasics(customer, address) {
+  if (!customer || typeof customer !== 'object' || !address || typeof address !== 'object') {
+    return 'Customer name, phone, and address are required.';
+  }
+  customer.name = cleanText(customer.name, 100);
+  customer.phone = cleanText(customer.phone, 20);
+  customer.email = cleanText(customer.email, 120);
+  if (customer.email && !validEmail(customer.email)) customer.email = '';
+  address.street = cleanText(address.street, 240);
+  address.city = cleanText(address.city, 80);
+  address.state = cleanText(address.state, 80);
+  address.pincode = cleanText(address.pincode, 12);
+  const phoneDigits = customer.phone.replace(/\D/g, '').slice(-10);
+  if (!customer.name || phoneDigits.length !== 10 || !address.city) {
+    return 'Customer name, valid phone, and address city are required.';
+  }
+  customer.phone = phoneDigits;
+  return '';
+}
+function validateItems(items) {
+  if (items === undefined) return '';
+  if (!Array.isArray(items) || items.length > 20) return 'Invalid order items.';
+  for (const item of items) {
+    if (!item || typeof item !== 'object') return 'Invalid order items.';
+    item.name = cleanText(item.name, 160);
+    item.sku = cleanText(item.sku, 80);
+    item.color = cleanText(item.color, 60);
+    item.size = cleanText(item.size, 20);
+    const qty = Number(item.quantity ?? 1);
+    const price = Number(item.price ?? 0);
+    if (!Number.isInteger(qty) || qty < 1 || qty > 10 || !Number.isFinite(price) || price < 0 || price > 100000) {
+      return 'Invalid order item quantity or price.';
+    }
+    item.quantity = qty;
+    item.price = price;
+  }
+  return '';
+}
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -198,7 +292,7 @@ app.get('/', (req, res) => {
   });
 });
 
-app.get('/admin', requireAdmin, (req, res) => {
+app.get('/admin', adminRateLimit, requireAdmin, (req, res) => {
   orders = loadOrders();
   const orderCards = orders.slice().reverse().map(o => {
     const isAccepted = o.acceptanceStatus === 'ACCEPTED';
@@ -277,7 +371,7 @@ app.get('/admin', requireAdmin, (req, res) => {
   `);
 });
 
-app.post('/api/order/status', requireAdmin, (req, res) => {
+app.post('/api/order/status', adminRateLimit, requireAdmin, (req, res) => {
   const { orderId, status } = req.body || {};
   if (!['ACCEPTED', 'REJECTED'].includes(status)) return res.status(400).json({ error: 'Invalid status' });
   orders = loadOrders();
@@ -290,16 +384,34 @@ app.post('/api/order/status', requireAdmin, (req, res) => {
   res.status(404).json({ error: 'Order not found' });
 });
 
-app.post('/api/order', async (req, res) => {
+app.post('/api/order', orderRateLimit, async (req, res) => {
   const { customer, product, items, size, color, quantity, utr, address, totalAmount: bodyTotal, paymentMode } = req.body || {};
 
-  if (!customer?.name || !customer?.phone || !address?.city) {
-    return res.status(400).json({ error: 'Customer name, phone, and address are required.' });
+  const validationError = validateOrderBasics(customer, address) || validateItems(items);
+  if (validationError) return res.status(400).json({ error: validationError });
+  if (!validPaymentRef(paymentMode, utr)) {
+    return res.status(400).json({ error: 'Invalid payment reference.' });
   }
 
   orders = loadOrders();
+  const suppliedOrderId = cleanOrderId(req.body?.orderId);
+  const idempotencyKey = cleanOrderId(req.body?.idempotencyKey) || suppliedOrderId;
+  const existingOrder = idempotencyKey
+    ? orders.find(o => o.orderId === idempotencyKey || o.idempotencyKey === idempotencyKey)
+    : null;
+  if (existingOrder) {
+    return res.json({
+      success: true,
+      duplicate: true,
+      orderId: existingOrder.orderId,
+      total: existingOrder.total,
+      whatsappLink: existingOrder.whatsappLink,
+      qikinkStatus: existingOrder.qikinkStatus,
+      message: 'Order already recorded.'
+    });
+  }
   const orderNum = 1000 + orders.length + 1;
-  const orderId = req.body?.orderId || `TV-${orderNum}`;
+  const orderId = suppliedOrderId || `TV-${orderNum}`;
   const alphanumericOrderNo = `TRV${Date.now().toString().slice(-4)}${orderNum}`;
 
   const firstItem = Array.isArray(items) && items.length ? items[0] : null;
@@ -307,10 +419,15 @@ app.post('/api/order', async (req, res) => {
     ? items.reduce((sum, item) => sum + (Number(item.price) || 0) * (parseInt(item.quantity, 10) || 1), 0)
     : 0;
 
-  let totalAmount = Number(bodyTotal) || computedItemsTotal || Number(product?.price) || 1799;
-  if (totalAmount > 10000) totalAmount = Math.round(totalAmount / 100);
+  const totalAmount = Number(bodyTotal) || computedItemsTotal || Number(product?.price) || 1799;
+  if (!Number.isFinite(totalAmount) || totalAmount < 1 || totalAmount > 100000) {
+    return res.status(400).json({ error: 'Invalid order total.' });
+  }
 
-  const qty = parseInt(quantity || firstItem?.quantity, 10) || 1;
+  const qty = Number(quantity || firstItem?.quantity || 1);
+  if (!Number.isInteger(qty) || qty < 1 || qty > 10) {
+    return res.status(400).json({ error: 'Invalid order quantity.' });
+  }
   const unitPrice = Math.max(1, Math.round(totalAmount / qty));
   const garmentColor = color || firstItem?.color || 'Washed Mineral Grey';
   let garmentSize = (size || firstItem?.size || 'L').toUpperCase().trim();
@@ -388,13 +505,11 @@ app.post('/api/order', async (req, res) => {
         },
         body: JSON.stringify(qikinkPayload)
       });
-      const qikinkData = await qikinkRes.json();
-      console.log('Qikink Response:', qikinkData);
+      const qikinkData = await qikinkRes.json().catch(() => ({}));
+      console.log('Qikink Response Status:', qikinkRes.status);
 
-      if (qikinkData?.error) {
-        qikinkLiveStatus = `Qikink: ${qikinkData.error}`;
-      } else if (qikinkData?.errors || qikinkData?.message) {
-        qikinkLiveStatus = qikinkData.message || JSON.stringify(qikinkData.errors);
+      if (!qikinkRes.ok || qikinkData?.error || qikinkData?.errors) {
+        qikinkLiveStatus = 'Qikink review required';
       } else {
         qikinkLiveStatus = qikinkData?.status || `Sent (${auth.baseUrl.includes('sandbox') ? 'Sandbox' : 'Live'})`;
       }
@@ -410,6 +525,7 @@ app.post('/api/order', async (req, res) => {
 
   const newOrder = {
     orderId,
+    idempotencyKey: idempotencyKey || orderId,
     brand: 'TRIVÉ',
     product: productName,
     color: garmentColor,
@@ -445,7 +561,7 @@ app.post('/api/order', async (req, res) => {
   });
 });
 
-app.get('/api/orders', requireAdmin, (req, res) => res.json({ brand: 'TRIVÉ', total: orders.length, orders: loadOrders() }));
+app.get('/api/orders', adminRateLimit, requireAdmin, (req, res) => res.json({ brand: 'TRIVÉ', total: orders.length, orders: loadOrders() }));
 
 app.listen(PORT, () => {
   console.log(`TRIVÉ Engine running on http://localhost:${PORT}`);
