@@ -267,7 +267,7 @@
         </aside>
       </div>
 
-      <div id="co-errors" role="alert" aria-live="polite" style="display:none;max-width:720px;margin:18px auto 0;background:rgba(179,35,42,.08);border:1px solid #B3232A;color:#7A1F24;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.7;"></div><p id="co-eta" style="text-align:center;font-size:13px;color:var(--muted);margin-top:16px;"></p><div class="cta-wrap">
+      <div id="co-errors" role="alert" aria-live="polite" style="display:none;max-width:720px;margin:18px auto 0;background:rgba(179,35,42,.08);border:1px solid #B3232A;color:#7A1F24;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.7;"></div><p style="text-align:center;margin-top:14px;"><button type="button" id="co-clear-saved" style="background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;">Clear saved details from this device</button></p><p id="co-eta" style="text-align:center;font-size:13px;color:var(--muted);margin-top:16px;"></p><div class="cta-wrap">
         <button type="submit" class="btn-complete">COMPLETE ORDER</button>
       </div>
     </form>    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px;">
@@ -276,7 +276,7 @@
     </div>
   </div>
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round7"></script>
+  <script src="trive-config.js?v=round8"></script>
   <script>
     const MIN_COUPON_SUBTOTAL = 2500;
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
@@ -459,6 +459,7 @@
       location.href = "payment.html";
     }
     document.getElementById("co-eta").textContent = deliveryEstimateText();
+    document.getElementById("co-clear-saved").addEventListener("click",()=>{["trive_shipping","trive_payment_draft"].forEach(k=>localStorage.removeItem(k));["name","email","phone","addr","city","state","pin"].forEach(k=>{const el=document.getElementById("co-"+k);if(el)el.value="";});document.getElementById("co-clear-saved").textContent="Saved details cleared";});
     renderSummary();
     if (bag.length && window.triveTrack) window.triveTrack("InitiateCheckout", { value: getSubtotal(), ids: bag.map(i => i.id), numItems: bag.reduce((s,i)=>s+(Number(i.quantity)||1),0) });
   </script>

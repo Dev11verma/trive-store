@@ -82,7 +82,7 @@
   </div>
 
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round7"></script>
+  <script src="trive-config.js?v=round8"></script>
   <script src="upi-qr.js"></script>
   <script>
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
@@ -225,6 +225,7 @@
       const oid = draft.orderId;
       const payload = {
         orderId: oid,
+        idempotencyKey: oid,
         customer: { name: draft.shipping.name, phone: draft.shipping.phone, email: draft.shipping.email },
         address: { street: draft.shipping.addr, city: draft.shipping.city, state: draft.shipping.state, pincode: draft.shipping.pin },
         product: { name: draft.items[0]?.name || "TRIVE Drop 01", sku: draft.items[0]?.sku || "TRV-01", price: draft.total },
