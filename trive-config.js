@@ -15,7 +15,7 @@
    UPI QR + 12-digit UTR and COD flows are untouched. */
 window.TRIVE_CONFIG = {
   paymentProvider: "payu",
-  payuMerchantKey: "",
+  payuMerchantKey: "4JMTiF",
   payuMode: "test",
   metaPixelId: "",
   gaMeasurementId: "G-272VM2K95T",

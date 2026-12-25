@@ -83,7 +83,7 @@
   </div>
 
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round13"></script>
+  <script src="trive-config.js?v=round16"></script>
   <script src="upi-qr.js"></script>
   <script>
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
@@ -184,7 +184,7 @@
       } catch (err) {
         payuBtn.disabled = false;
         payuBtn.textContent = "PAY SECURELY — UPI / CARD / NETBANKING";
-        showPayError(T("Payment could not be started. Please use the UPI QR option.","भुगतान शुरू नहीं हो सका। कृपया UPI QR विकल्प का उपयोग करें।"));
+        showPayError(T("Secure payment could not be started. Please use the UPI QR above or the PayU payment link below.","सुरक्षित भुगतान शुरू नहीं हो सका। कृपया ऊपर दिए UPI QR या नीचे दिए PayU भुगतान लिंक का उपयोग करें।"));
       }
     });
 
