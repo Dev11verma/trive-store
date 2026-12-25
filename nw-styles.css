@@ -300,3 +300,5 @@ section[id]{scroll-margin-top:92px}
 @media(max-width:640px){#trive-float-support{right:12px!important;bottom:76px!important}#trive-float-support a:first-child{display:none}}
 @media (prefers-reduced-motion: reduce){.nw-marquee{animation:none!important}.nw-flip-img{transition:none!important}}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8C6A12;outline-offset:2px}
+
+.nw-skip{position:absolute;left:-9999px;top:0;background:#100E0C;color:#F6F2EA;padding:12px 18px;z-index:2000;border-radius:0 0 12px 0;font-weight:700}.nw-skip:focus{left:0}
