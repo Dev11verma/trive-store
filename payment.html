@@ -116,6 +116,7 @@
 
     confirmBtn.addEventListener("click", async function () {
       if (!draft) return;
+      if (draft.mode === "COD" && (draft.items || []).some(i => i.sku === "TRV-CUSTOM-01")) { alert("Custom Atelier pieces are available on UPI Prepaid only. Please go back to checkout and choose UPI Prepaid."); return; }
       const utrRaw = (document.getElementById("pay-utr")?.value || "").trim();
       if (draft.mode === "UPI" && !/^\d{12}$/.test(utrRaw)) {
         alert("A valid 12-digit UTR is required. Please enter the UTR / reference number from your UPI payment. Your order cannot be confirmed without it.");

@@ -278,3 +278,7 @@ section[id]{scroll-margin-top:92px}
 .nw-popular button:hover{border-color:var(--gold);color:var(--gold)}
 .nw-eyebrow,.nw-look-item-price{color:#7A5B0E}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Sticky add-to-bag inside product modal */
+.nw-modal-sticky{display:none}
+@media(max-width:700px){.nw-modal-sticky{display:flex;align-items:center;gap:12px;position:sticky;bottom:-18px;background:var(--bg-card);border-top:1px solid var(--border);padding:12px 2px;margin-top:14px;z-index:2}}

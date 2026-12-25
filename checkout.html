@@ -389,6 +389,12 @@
       }
       errBox.style.display="none";
       const mode = document.getElementById("co-mode").value;
+      if (mode === "COD" && bag.some(i => i.sku === "TRV-CUSTOM-01")) {
+        errBox.style.display="block";
+        errBox.textContent="Custom Atelier 1-of-1 pieces are available on UPI Prepaid only. Please choose UPI Prepaid, or remove the custom piece to use Cash on Delivery.";
+        document.getElementById("co-mode").focus();
+        return;
+      }
       const sub = getSubtotal();
       const fee = mode === "COD" ? 149 : 0;
       const coupon = evaluateCoupon(appliedCode, sub);
