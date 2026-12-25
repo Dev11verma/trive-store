@@ -246,3 +246,16 @@ section[id]{scroll-margin-top:92px}
 .nw-d2-builder-total{margin:18px auto;font-size:15px;color:rgba(246,242,234,.88);max-width:640px;line-height:1.7}
 .nw-d2-builder .nw-add{max-width:420px;margin:0 auto}
 @media(max-width:640px){.nw-drop02{padding:24px 16px}.nw-d2-grid{grid-template-columns:repeat(2,1fr);gap:12px}.nw-d2-tab{padding:9px 14px;font-size:12px}.nw-d2-builder select{min-width:100%}}
+
+/* Customer review photos + add review */
+.nw-review-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.nw-review-photo{margin:0;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(23,19,16,.07)}
+.nw-review-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.nw-review-photo figcaption{padding:12px 14px;font-size:13px;line-height:1.5;color:var(--ink-muted)}
+.nw-review-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:linear-gradient(160deg,#171310,#2A2118);border:1px solid rgba(201,162,39,.45);border-radius:18px;padding:24px;color:#F6F2EA}
+.nw-review-cta strong{font-family:'Cinzel',serif;font-size:20px;color:#C9A227}
+.nw-review-cta p{font-size:13px;line-height:1.7;color:rgba(246,242,234,.78);margin-top:7px;max-width:560px}
+.nw-review-actions{display:flex;flex-wrap:wrap;gap:10px}
+.nw-review-wa{background:linear-gradient(135deg,#8C6A12,#C9A227);color:#171310;border-color:#C9A227}
+.nw-review-cta .nw-btn.ghost{color:#F6F2EA;border-color:rgba(246,242,234,.45)}
+@media(max-width:640px){.nw-review-gallery{grid-template-columns:repeat(2,1fr);gap:11px}.nw-review-photo figcaption{font-size:12px;padding:10px}.nw-review-actions,.nw-review-actions .nw-btn{width:100%;text-align:center}}
