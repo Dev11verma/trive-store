@@ -245,9 +245,9 @@ function applyFilters(){
   if(nr)nr.style.display=anyVisible?"none":"block";
 }
 
-function addProd(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const c=p.colors[colorIdx[id]||0]||p.colors[0],sz=sizeIdx[id]||"L",found=nwBag.find(i=>i.id===p.id&&i.color===c.name&&i.size===sz);if(found)found.quantity+=1;else nwBag.push({id:p.id,sku:p.sku,name:p.name,price:p.price,color:c.name,size:sz,image:c.images[0],quantity:1});saveBag();openBag()}
+function addProd(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;if(window.triveTrack)triveTrack('AddToCart',{value:p.price,ids:[p.id],name:p.name});const c=p.colors[colorIdx[id]||0]||p.colors[0],sz=sizeIdx[id]||"L",found=nwBag.find(i=>i.id===p.id&&i.color===c.name&&i.size===sz);if(found)found.quantity+=1;else nwBag.push({id:p.id,sku:p.sku,name:p.name,price:p.price,color:c.name,size:sz,image:c.images[0],quantity:1});saveBag();openBag()}
 function updateCustomPreview(){const[l,p]=document.getElementById("cust-garment").value.split("|");const el=document.getElementById("cust-preview-txt");el.textContent=document.getElementById("cust-text").value||"BORN TO RULE";el.style.color=document.getElementById("cust-ink").value;document.getElementById("cust-price-lbl").textContent=`₹${p} (UPI Prepaid Only)`}
-function addCustomToBag(){const[l,p]=document.getElementById("cust-garment").value.split("|");const txt=(document.getElementById("cust-text").value||"BORN TO RULE").trim();nwBag.push({id:"cust-"+Date.now(),sku:"TRV-CUSTOM-01",name:`${l} ["${txt}"]`,price:Number(p),color:"Bespoke UPI Only",size:document.getElementById("cust-size").value,image:"assets/Main/banner.svg",quantity:1});if(payMode==="COD")setPay("UPI");saveBag();openBag()}
+function addCustomToBag(){if(window.triveTrack)triveTrack('AddToCart',{value:Number(document.getElementById('cust-garment').value.split('|')[1])||0,ids:['custom-atelier'],name:'Custom Atelier'});const[l,p]=document.getElementById("cust-garment").value.split("|");const txt=(document.getElementById("cust-text").value||"BORN TO RULE").trim();nwBag.push({id:"cust-"+Date.now(),sku:"TRV-CUSTOM-01",name:`${l} ["${txt}"]`,price:Number(p),color:"Bespoke UPI Only",size:document.getElementById("cust-size").value,image:"assets/Main/banner.svg",quantity:1});if(payMode==="COD")setPay("UPI");saveBag();openBag()}
 
 function setPay(m) {
   if (m === "COD" && nwBag.some(i => i.sku === "TRV-CUSTOM-01")) {
@@ -319,8 +319,10 @@ function rememberViewed(id){
   try{let v=JSON.parse(localStorage.getItem("trive_recent")||"[]");v=[id,...v.filter(x=>x!==id)].slice(0,6);localStorage.setItem("trive_recent",JSON.stringify(v));return v;}catch(e){return[];}
 }
 function escHtml(s){return String(s||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+let lastViewedId = "";
 function openProduct(id){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  if (window.triveTrack && lastViewedId !== p.id) { lastViewedId = p.id; triveTrack("ViewContent", { value: p.price, ids: [p.id], name: p.name }); }
   const cI = colorIdx[p.id] || 0, sz = sizeIdx[p.id] || "L";
   const c = p.colors?.[cI] || {name:"Standard",images:[""]};
   const isSoon = (p.tag || "").toLowerCase().includes("coming soon");
@@ -429,6 +431,7 @@ function renderWardrobe(){
   el.innerHTML = `<div class="nw-sec"><div class="nw-sec-head"><div><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;">COMPLETE LOOKS • ONE CLICK</span><h2 data-i18n="hWardrobe">TRIVÉ WARDROBE</h2></div><span style="font-size:13px;color:var(--ink-muted);" data-i18n="wardrobeSub">The complete look in one click.</span></div><div class="nw-wardrobe-grid">${cards}</div></div>`;
 }
 function addLook(idsCsv){
+  if (window.triveTrack) { const ps = String(idsCsv).split(",").map(id => PRODUCTS.find(x => x.id === id)).filter(Boolean); if (ps.length) triveTrack("AddToCart", { value: ps.reduce((s,p)=>s+Number(p.price),0), ids: ps.map(p=>p.id), name: ps.map(p=>p.name).join(" + "), numItems: ps.length }); }
   String(idsCsv).split(",").forEach(id => {
     const p = PRODUCTS.find(x => x.id === id);
     if (!p) return;
