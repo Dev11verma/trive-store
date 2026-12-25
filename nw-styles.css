@@ -163,3 +163,16 @@ body{background:linear-gradient(180deg,#F6F0E4 0%,#EFE6D6 55%,#F6F0E4 100%)}
 @media(max-width:640px){.nw-bag-nudge{bottom:118px}}
 
 
+
+/* Legacy palette trial: antique gold, no vermilion */
+:root{--gold:#8C6A12;--gold-soft:#C9A227;--vermilion:#8C6A12}
+.nw-ticker{color:#C9A227}
+.nw-brand{background:linear-gradient(90deg,#171310,#8C6A12);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nw-btn:hover{background:linear-gradient(135deg,#8C6A12,#C9A227);border-color:#C9A227}
+.nw-add:hover{background:linear-gradient(135deg,#8C6A12,#C9A227)}
+.nw-tag{color:#C9A227}
+.nw-card:hover{box-shadow:0 20px 40px rgba(140,106,18,.22);border-color:rgba(201,162,39,.6)}
+.nw-look-card{border-color:rgba(201,162,39,.45)}
+.nw-look-card h3{color:#C9A227}
+.nw-size.active{color:#C9A227}
+.nw-chip.active{color:#C9A227}
