@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRIVÉ // Checkout</title>
+  <meta name="description" content="Secure guest checkout for TRIVÉ Drop 01." />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="assets/Main/fevicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +18,8 @@
       --muted: #6E655C;
       --line: rgba(34, 29, 25, 0.32);
       --line-soft: rgba(34, 29, 25, 0.16);
-      --vermilion: #9E2A2B;
-      --vermilion-dark: #822021;
+      --vermilion: #8C6A12;
+      --vermilion-dark: #6E5310;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -226,35 +228,35 @@
           <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Guest checkout — no account or password needed. We confirm every order with you on WhatsApp before dispatch.</p><div class="sec-lbl">CONTACT</div>
           <label for="co-name" style="font-size:12px;font-weight:700;">Full name</label><input class="arch-input" id="co-name" required autocomplete="name" placeholder="First & Last Name" />
           <div class="arch-row">
-            <label for="co-email" style="font-size:12px;font-weight:700;">Email</label><input class="arch-input" id="co-email" type="email" required autocomplete="email" inputmode="email" placeholder="Email Address" />
-            <label for="co-phone" style="font-size:12px;font-weight:700;">Mobile (WhatsApp)</label><input class="arch-input" id="co-phone" type="tel" required autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" />
+            <div><label for="co-email" style="font-size:12px;font-weight:700;">Email</label><input class="arch-input" id="co-email" type="email" required autocomplete="email" inputmode="email" placeholder="Email Address" /></div>
+            <div><label for="co-phone" style="font-size:12px;font-weight:700;">Mobile (WhatsApp)</label><input class="arch-input" id="co-phone" type="tel" required autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" /></div>
           </div>
 
           <div class="sec-lbl">SHIPPING</div>
           <label for="co-addr" style="font-size:12px;font-weight:700;">Address</label><input class="arch-input" id="co-addr" required autocomplete="street-address" placeholder="House / Street / Landmark" />
           <div class="arch-row">
-            <label for="co-city" style="font-size:12px;font-weight:700;">City</label><input class="arch-input" id="co-city" required autocomplete="address-level2" placeholder="City" />
-            <label for="co-state" style="font-size:12px;font-weight:700;">State</label><input class="arch-input" id="co-state" required autocomplete="address-level1" placeholder="State" />
-            <label for="co-pin" style="font-size:12px;font-weight:700;">PIN code</label><input class="arch-input" id="co-pin" required pattern="[0-9]{6}" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN code" />
+            <div><label for="co-city" style="font-size:12px;font-weight:700;">City</label><input class="arch-input" id="co-city" required autocomplete="address-level2" placeholder="City" /></div>
+            <div><label for="co-state" style="font-size:12px;font-weight:700;">State</label><input class="arch-input" id="co-state" required autocomplete="address-level1" placeholder="State" /></div>
+            <div><label for="co-pin" style="font-size:12px;font-weight:700;">PIN code</label><input class="arch-input" id="co-pin" required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN code" /></div>
           </div>
 
           <div class="sec-lbl">PAYMENT</div>
-          <select class="arch-select" id="co-mode" onchange="renderSummary()">
+          <label for="co-mode" style="font-size:12px;font-weight:700;">Payment method</label><select class="arch-select" id="co-mode" onchange="renderSummary()">
             <option value="UPI">Instant UPI / QR — ₹0 Shipping &amp; Handling</option>
             <option value="COD">Cash on Delivery (COD) — +₹149 Handling Fee</option>
           </select>
-          <p style="font-size:12px;color:var(--muted);margin-top:8px;">Dispatch in 24–48 business hours · Delivery in 5–7 business days across India · UPI prepaid ₹0 handling fee · COD +₹149 handling fee · 7-day size exchange on standard items.</p>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;">Dispatch in 24–48 business hours · Delivery 5–7 business days after dispatch across India · UPI prepaid ₹0 handling fee · COD +₹149 handling fee · 7-day size exchange on standard items.</p>
         </div>
 
         <aside class="summary-card">
           <h2>ORDER SUMMARY</h2>
           <div id="co-items"></div>
           <div style="margin-top:12px;">
-            <div style="display:flex;gap:8px;">
-              <input class="arch-input" id="co-coupon" placeholder="Coupon code — FIRST50 = ₹300 off on ₹2,500+" style="margin-bottom:0;text-transform:uppercase;" />
+            <div style="display:flex;gap:8px;align-items:flex-end;">
+              <div style="flex:1;"><label for="co-coupon" style="font-size:12px;font-weight:700;">Coupon code</label><input class="arch-input" id="co-coupon" autocomplete="off" placeholder="FIRST50 = ₹300 off on ₹2,500+" style="margin-bottom:0;text-transform:uppercase;" /></div>
               <button type="button" onclick="applyCouponCode()" style="padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--ink);color:#F5F0E6;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;">Apply</button>
             </div>
-            <div id="co-coupon-msg" style="font-size:12px;margin-top:6px;min-height:16px;color:var(--muted);"></div>
+            <div id="co-coupon-msg" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:16px;color:var(--muted);"></div>
           </div>
           <div class="sum-totals">
             <div class="sum-line"><span>SUBTOTAL</span><span id="co-sub">₹0</span></div>
@@ -273,11 +275,37 @@
       <a href="https://wa.me/919202142350?text=Hi%20TRIV%C3%89%20Support%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener noreferrer" style="padding:10px 16px;border-radius:6px;background:#25D366;color:#111;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.06em;">💬 WhatsApp Support</a>
     </div>
   </div>
-  <script src="trive-config.js"></script>
+  <script src="products.js"></script>
+  <script src="trive-config.js?v=round7"></script>
   <script>
     const MIN_COUPON_SUBTOTAL = 2500;
-    const bag = JSON.parse(localStorage.getItem("trive_cart") || localStorage.getItem("nw_trive_bag") || "[]");
-    const saved = JSON.parse(localStorage.getItem("trive_shipping") || "null");
+    function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
+    function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN");}
+    function reconcile(rawBag){
+      const out=[];
+      for(const raw of (Array.isArray(rawBag)?rawBag:[])){
+        if(!raw||typeof raw!=="object")continue;
+        const qty=Math.max(1,Math.min(10,parseInt(raw.quantity,10)||1));
+        if(raw.sku==="TRV-CUSTOM-01"){
+          const hoodie=String(raw.name||"").toLowerCase().includes("hoodie");
+          out.push({id:String(raw.id||"custom"),sku:"TRV-CUSTOM-01",name:String(raw.name||"Custom Atelier piece").slice(0,90),price:hoodie?1599:1299,color:"Bespoke UPI Only",size:["S","M","L","XL"].includes(raw.size)?raw.size:"L",quantity:qty});
+          continue;
+        }
+        const prod=(typeof PRODUCTS!=="undefined"?PRODUCTS:[]).find(x=>x.id===raw.id);
+        if(!prod||(prod.tag||"").toLowerCase().includes("coming soon"))continue;
+        const col=(prod.colors||[]).find(c=>c.name===raw.color)||(prod.colors||[])[0]||{name:"Standard"};
+        const sizes=Array.isArray(prod.sizes)&&prod.sizes.length?prod.sizes:["S","M","L","XL","XXL"];
+        const size=sizes.includes(raw.size)?raw.size:(sizes.includes("L")?"L":sizes[0]);
+        const found=out.find(i=>i.id===prod.id&&i.color===col.name&&i.size===size);
+        if(found)found.quantity=Math.min(10,found.quantity+qty);
+        else out.push({id:prod.id,sku:prod.sku,name:prod.name,price:Number(prod.price),color:col.name,size,quantity:qty});
+      }
+      return out;
+    }
+    const bag = reconcile(safeParse(localStorage.getItem("trive_cart") || localStorage.getItem("nw_trive_bag"), []));
+    localStorage.setItem("trive_cart",JSON.stringify(bag)); localStorage.setItem("nw_trive_bag",JSON.stringify(bag));
+    const saved = safeParse(localStorage.getItem("trive_shipping"), null);
     if (saved) ["name","email","phone","addr","city","state","pin"].forEach(k => { const el = document.getElementById("co-" + k); if (el && saved[k]) el.value = saved[k]; });
     const pm = localStorage.getItem("trive_pay_mode");
     if (pm && document.getElementById("co-mode")) document.getElementById("co-mode").value = pm;
@@ -320,7 +348,7 @@
     function renderSummary() {
       const mode = document.getElementById("co-mode").value;
       document.getElementById("co-items").innerHTML = bag.length
-        ? bag.map((i, idx) => `<div class="sum-item"><div><strong>${i.name || ("ITEM " + (idx + 1))}</strong><small>${i.color || "Standard"} • Size ${i.size || "L"} × ${i.quantity || 1}</small></div><strong>₹${Number(i.price) * (Number(i.quantity) || 1)}</strong></div>`).join("")
+        ? bag.map((i, idx) => `<div class="sum-item"><div><strong>${esc(i.name || ("ITEM " + (idx + 1)))}</strong><small>${esc(i.color || "Standard")} • Size ${esc(i.size || "L")} × ${i.quantity || 1}</small></div><strong>${inr(Number(i.price) * (Number(i.quantity) || 1))}</strong></div>`).join("")
         : `<p style="font-size:13px;color:var(--muted);">Your bag is empty. <a href="index.html" style="color:var(--vermilion);">Return to store</a>.</p>`;
 
       const sub = getSubtotal();
@@ -345,16 +373,16 @@
       if (coupon.valid && discount > 0) {
         discRow.style.display = "flex";
         document.getElementById("co-disc-code").textContent = coupon.code;
-        document.getElementById("co-disc-val").textContent = "-₹" + discount;
+        document.getElementById("co-disc-val").textContent = "-" + inr(discount);
       } else {
         discRow.style.display = "none";
         document.getElementById("co-disc-code").textContent = "";
         document.getElementById("co-disc-val").textContent = "-₹0";
       }
 
-      document.getElementById("co-sub").textContent = "₹" + sub;
-      document.getElementById("co-fee").textContent = "₹" + fee; document.getElementById("co-fee-label").textContent = mode === "COD" ? "Cash on Delivery handling fee" : "Handling fee (UPI prepaid)";
-      document.getElementById("co-total").textContent = "₹" + grandTotal;
+      document.getElementById("co-sub").textContent = inr(sub);
+      document.getElementById("co-fee").textContent = inr(fee); document.getElementById("co-fee-label").textContent = mode === "COD" ? "Cash on Delivery handling fee" : "Handling fee (UPI prepaid)";
+      document.getElementById("co-total").textContent = inr(grandTotal);
     }
 
 
@@ -401,14 +429,16 @@
       const coupon = evaluateCoupon(appliedCode, sub);
       if (appliedCode && !coupon.valid) {
         renderSummary();
-        return alert(coupon.msg);
+        errBox.style.display="block"; errBox.textContent=coupon.msg+" Remove the code or add items to continue.";
+        document.getElementById("co-coupon").focus();
+        return;
       }
       const discount = coupon.valid ? coupon.discount : 0;
       const total = Math.max(0, sub - discount + fee);
       const ship = {
         name: document.getElementById("co-name").value.trim(),
         email: document.getElementById("co-email").value.trim(),
-        phone: document.getElementById("co-phone").value.trim(),
+        phone: document.getElementById("co-phone").value.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,""),
         addr: document.getElementById("co-addr").value.trim(),
         city: document.getElementById("co-city").value.trim(),
         state: document.getElementById("co-state").value.trim(),
@@ -416,6 +446,7 @@
       };
       localStorage.setItem("trive_shipping", JSON.stringify(ship));
       localStorage.setItem("trive_payment_draft", JSON.stringify({
+        orderId: "TV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
         mode,
         subtotal: sub,
         couponCode: coupon.valid ? coupon.code : "",

@@ -294,3 +294,9 @@ section[id]{scroll-margin-top:92px}
 .nw-fabric-proof-note{font-size:12px;color:var(--ink-muted);margin-top:10px}
 .nw-fabric-proof-note a{color:var(--gold);font-weight:800}
 @media(max-width:640px){.nw-trust{gap:8px 14px;font-size:11px;padding:12px}.nw-order-steps{font-size:12px;padding:12px}.nw-modal-card{padding:20px 16px}}
+
+/* Round 7 audit fixes */
+#trive-float-support{max-width:calc(100vw - 24px)}
+@media(max-width:640px){#trive-float-support{right:12px!important;bottom:76px!important}#trive-float-support a:first-child{display:none}}
+@media (prefers-reduced-motion: reduce){.nw-marquee{animation:none!important}.nw-flip-img{transition:none!important}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8C6A12;outline-offset:2px}

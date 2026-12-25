@@ -1,15 +1,11 @@
 const NW_DATA = {
-  reviews: [
-    { name: "Rohan M. • Bhopal", quote: "Heavyweight drape on the hoodie is spot-on and the back artwork hits immediately without feeling cheap." },
-    { name: "Kabir S. • Delhi", quote: "Oversized tee fit holds structure after wash, and color swatches make picking shades easy." },
-    { name: "Ananya V. • Indore", quote: "Clean editorial vibe and fast dispatch updates. The Born to Rule theme gives the label real character." }
-  ],
+  reviews: [], // No unverified written testimonials are published.
   faqs: [
-    { q: "1. What is the fabric GSM and fit?", a: "Heavyweight hoodies feature 380–420 GSM French Terry fleece and graphic tees feature 240–260 GSM combed cotton (see each product card) in a relaxed drop-shoulder oversized street silhouette." },
+    { q: "1. What is the fabric GSM and fit?", a: "Fabric weight varies by piece; the GSM stated on each product card is the figure for that piece in a relaxed drop-shoulder oversized street silhouette." },
     { q: "2. Which size should I pick?", a: "Our fit is boxy and oversized. Take your regular size for the signature drape, or size down one for a cleaner fit. Tap SIZE & FIT GUIDE on this page for chest, length and shoulder measurements." },
     { q: "3. How do UPI Prepaid and Cash on Delivery (COD) work?", a: "UPI Prepaid has a ₹0 handling fee — after payment, you must enter the 12-digit UTR so your order can be confirmed. Cash on Delivery (COD) is available on standard items with a ₹149 handling fee, payable with the order amount at delivery. Custom Atelier orders require UPI Prepaid." },
     { q: "4. How do I use the FIRST50 code?", a: "FIRST50 gives ₹300 off on orders of ₹2,500 or more. Add your items to the bag, go to checkout, enter FIRST50 in the coupon box and apply it before paying — the ₹300 discount will show in your total. One coupon can be used per order." },
-    { q: "5. How long does delivery take?", a: "Orders dispatch in 24–48 business hours from Bhopal and delivery typically takes 5–7 business days across India, with AWB tracking shared after dispatch." },
+    { q: "5. How long does delivery take?", a: "Orders dispatch in 24–48 business hours from Bhopal and delivery typically takes 5–7 business days across India after dispatch, with AWB tracking shared after dispatch." },
     { q: "6. How do I track my order?", a: "After dispatch, your AWB tracking number is shared on WhatsApp or email. Tap Track AWB at the top of this site, enter the AWB number, and you will see the latest courier status." },
     { q: "7. Do you deliver outside India?", a: "We currently deliver across India only (pan-India). International shipping is not available yet — follow @the_trivestore on Instagram for updates." },
     { q: "8. Can I exchange my size?", a: "Yes — 7-day size exchanges are supported on unworn, unwashed standard items with original tags intact, starting from the delivery date. WhatsApp +91 92021 42350 or email support.trive@gmail.com with your order ID and the size you want; we will confirm the exchange process, address and who bears the return courier cost in writing before you ship anything back." },

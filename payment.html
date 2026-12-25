@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRIVÉ // Payment</title>
+  <meta name="description" content="Complete your TRIVÉ order payment." />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="assets/Main/fevicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#F5F0E6; --card:#EFE9DD; --ink:#221D19; --muted:#6E655C; --line:rgba(34,29,25,.28); --vermilion:#9E2A2B; }
+    :root { --bg:#F5F0E6; --card:#EFE9DD; --ink:#221D19; --muted:#6E655C; --line:rgba(34,29,25,.28); --vermilion:#8C6A12; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; min-height:100vh; position:relative; overflow-x:hidden; }
     .engrave-side { position:fixed; top:0; bottom:0; width:185px; pointer-events:none; opacity:.25; z-index:0; }
@@ -44,14 +46,14 @@
     </header>
 
     <div class="box" id="pay-step">
-      <p id="pay-meta" style="font-size:14px;color:var(--muted);margin-bottom:14px;"></p>
+      <div id="pay-items" style="font-size:14px;margin-bottom:14px;"></div><p id="pay-meta" style="font-size:14px;color:var(--muted);margin-bottom:14px;"></p>
 
       <div id="upi-panel" class="qr-dark" style="display:none;">
         <div style="font-size:11px;letter-spacing:.14em;color:#D4AF37;font-weight:700;">INSTANT UPI QR // SCAN TO PAY</div>
         <div id="pay-big" style="font-size:28px;font-weight:800;margin:6px 0;">₹0</div>
         <div id="qr-slot"></div>
         <div style="font-size:13px;margin-top:8px;">UPI ID: <strong>Dev11verma@ybl</strong></div>
-        <input id="pay-utr" placeholder="Enter 12-digit UPI UTR / Ref No. (required)" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{12}" required aria-label="12-digit UPI UTR number" style="margin-top:12px;width:100%;max-width:340px;padding:10px;border-radius:6px;border:1px solid #444;background:#24201c;color:#fff;" />
+        <label for="pay-utr" style="display:block;font-size:13px;font-weight:700;margin-top:14px;">12-digit UPI UTR / reference number</label><input id="pay-utr" placeholder="Enter 12-digit UPI UTR / Ref No. (required)" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{12}" required aria-label="12-digit UPI UTR number" style="margin-top:12px;width:100%;max-width:340px;padding:10px;border-radius:6px;border:1px solid #444;background:#24201c;color:#fff;" />
       </div>
 
       <div id="cod-panel" style="display:none;padding:16px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.45);margin:14px 0;font-size:14px;">
@@ -60,8 +62,8 @@
 
       <button type="button" id="payu-btn" class="btn-vermilion" style="display:none;background:#181512;">PAY SECURELY — UPI / CARD / NETBANKING</button>
       <p id="payu-note" style="display:none;font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">Secure payment powered by PayU. Or pay with the UPI QR above and enter your UTR.</p>
-      <a href="https://u.payu.in/PAYUMN/JJqAlvmjUBgK" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#8C6A12;color:#F5F0E6;border-radius:6px;padding:15px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-top:10px;">PAY VIA PAYU</a>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">PayU payment link — please confirm your order total on WhatsApp before paying through this link.</p>
+      <a id="payu-link" href="https://u.payu.in/PAYUMN/JJqAlvmjUBgK" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#8C6A12;color:#F5F0E6;border-radius:6px;padding:15px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-top:10px;">PAY VIA PAYU</a>
+      <p id="payu-link-note" style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">PayU payment link — please confirm your order total on WhatsApp before paying through this link.</p>
       <button type="button" id="confirm-btn" class="btn-vermilion">CONFIRM &amp; PLACE ORDER</button>
     </div>
 
@@ -79,26 +81,64 @@
     </div>
   </div>
 
-  <script src="trive-config.js"></script>
+  <script src="products.js"></script>
+  <script src="trive-config.js?v=round7"></script>
   <script src="upi-qr.js"></script>
   <script>
-    const draft = JSON.parse(localStorage.getItem("trive_payment_draft") || "null");
+    function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
+    function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN");}
+    function reconcileItems(rawItems){
+      const out=[];
+      for(const raw of (Array.isArray(rawItems)?rawItems:[])){
+        if(!raw||typeof raw!=="object")continue;
+        const qty=Math.max(1,Math.min(10,parseInt(raw.quantity,10)||1));
+        if(raw.sku==="TRV-CUSTOM-01"){
+          const hoodie=String(raw.name||"").toLowerCase().includes("hoodie");
+          out.push({id:String(raw.id||"custom"),sku:"TRV-CUSTOM-01",name:String(raw.name||"Custom Atelier piece").slice(0,90),price:hoodie?1599:1299,color:"Bespoke UPI Only",size:["S","M","L","XL"].includes(raw.size)?raw.size:"L",quantity:qty});
+          continue;
+        }
+        const prod=(typeof PRODUCTS!=="undefined"?PRODUCTS:[]).find(x=>x.id===raw.id);
+        if(!prod||(prod.tag||"").toLowerCase().includes("coming soon"))continue;
+        const col=(prod.colors||[]).find(c=>c.name===raw.color)||(prod.colors||[])[0]||{name:"Standard"};
+        const sizes=Array.isArray(prod.sizes)&&prod.sizes.length?prod.sizes:["S","M","L","XL","XXL"];
+        out.push({id:prod.id,sku:prod.sku,name:prod.name,price:Number(prod.price),color:col.name,size:sizes.includes(raw.size)?raw.size:"L",quantity:qty});
+      }
+      return out;
+    }
+    let draft = safeParse(localStorage.getItem("trive_payment_draft"), null);
+    if(draft && typeof draft==="object"){
+      draft.items=reconcileItems(draft.items);
+      draft.mode=draft.mode==="COD"?"COD":"UPI";
+      draft.subtotal=draft.items.reduce((s,i)=>s+i.price*i.quantity,0);
+      draft.discount=(draft.couponCode==="FIRST50"&&draft.subtotal>=2500)?300:0;
+      if(!draft.discount)draft.couponCode="";
+      draft.fee=draft.mode==="COD"?149:0;
+      draft.total=Math.max(0,draft.subtotal-draft.discount+draft.fee);
+      if(!draft.orderId)draft.orderId="TV-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+      localStorage.setItem("trive_payment_draft",JSON.stringify(draft));
+    } else draft=null;
     const confirmBtn = document.getElementById("confirm-btn");
 
-    if (!draft || !draft.items || !draft.items.length) {
+    const shipOk = draft && draft.shipping && draft.shipping.name && draft.shipping.city && draft.shipping.state && /^[1-9]\d{5}$/.test(String(draft.shipping.pin||"")) && /^[6-9]\d{9}$/.test(String(draft.shipping.phone||"").replace(/\D/g,"").slice(-10));
+    if (!draft || !draft.items || !draft.items.length || !shipOk) {
       document.getElementById("pay-meta").innerHTML = `No active order found. <a href="checkout.html" style="color:var(--vermilion);">Return to Checkout</a>.`;
       confirmBtn.style.display = "none";
+      document.getElementById("payu-link").style.display = "none";
+      document.getElementById("payu-link-note").style.display = "none";
     } else {
-      document.getElementById("pay-meta").textContent = `${draft.shipping.name} • ${draft.shipping.city} (${draft.shipping.pin}) • Grand Total: ₹${draft.total}`;
-      document.getElementById("pay-big").textContent = "₹" + draft.total;
-      document.getElementById("cod-big").textContent = "₹" + draft.total;
+      document.getElementById("pay-items").innerHTML = "<strong>Your order</strong>" + draft.items.map(i=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);"><span>${esc(i.name)}<br><small style="color:var(--muted);">${esc(i.color)} • Size ${esc(i.size)} × ${i.quantity}</small></span><strong>${inr(i.price*i.quantity)}</strong></div>`).join("") + (draft.discount?`<div style="display:flex;justify-content:space-between;padding:7px 0;"><span>FIRST50 discount</span><strong>-${inr(draft.discount)}</strong></div>`:"") + (draft.fee?`<div style="display:flex;justify-content:space-between;padding:7px 0;"><span>COD handling fee</span><strong>${inr(draft.fee)}</strong></div>`:"");
+      if(draft.mode!=="UPI"){document.getElementById("payu-link").style.display="none";document.getElementById("payu-link-note").style.display="none";}
+      document.getElementById("pay-meta").textContent = `${draft.shipping.name} • ${draft.shipping.city} (${draft.shipping.pin}) • Grand Total: ${inr(draft.total)}`;
+      document.getElementById("pay-big").textContent = inr(draft.total);
+      document.getElementById("cod-big").textContent = inr(draft.total);
       if (draft.mode === "UPI") {
         document.getElementById("upi-panel").style.display = "block";
         const upiUrl = `upi://pay?pa=Dev11verma@ybl&pn=TRIVE&am=${encodeURIComponent(draft.total)}&cu=INR`;
         const slot = document.getElementById("qr-slot");
         if (typeof window.renderUPIQR === "function") window.renderUPIQR(slot, { amount: draft.total, upiId: "Dev11verma@ybl", name: "TRIVE" });
         else if (typeof window.generateUPIQR === "function") slot.innerHTML = window.generateUPIQR(draft.total);
-        else slot.innerHTML = `<a href="${upiUrl}" style="display:inline-block;margin-top:8px;padding:10px 18px;background:#9E2A2B;color:#F5F0E6;border-radius:6px;font-weight:700;text-decoration:none;">Pay ₹${draft.total} in UPI App</a>`;
+        else slot.innerHTML = `<a href="${upiUrl}" style="display:inline-block;margin-top:8px;padding:10px 18px;background:#8C6A12;color:#F5F0E6;border-radius:6px;font-weight:700;text-decoration:none;">Pay ${inr(draft.total)} in UPI App</a>`;
       } else {
         document.getElementById("cod-panel").style.display = "block";
       }
@@ -169,8 +209,9 @@
       }
     })();
 
+    let submitting=false;
     confirmBtn.addEventListener("click", async function () {
-      if (!draft) return;
+      if (!draft || submitting) return;
       if (draft.mode === "COD" && (draft.items || []).some(i => i.sku === "TRV-CUSTOM-01")) { alert("Custom Atelier pieces are available on UPI Prepaid only. Please go back to checkout and choose UPI Prepaid."); return; }
       const utrRaw = (document.getElementById("pay-utr")?.value || "").trim();
       if (draft.mode === "UPI" && !window.__payuVerified && !/^\d{12}$/.test(utrRaw)) {
@@ -178,14 +219,14 @@
         document.getElementById("pay-utr")?.focus();
         return;
       }
-      confirmBtn.disabled = true;
+      submitting=true; confirmBtn.disabled = true;
       confirmBtn.textContent = "PLACING ORDER...";
       const utr = draft.mode === "COD" ? "COD" : (window.__payuVerified ? "PAYU:" + (window.__payuVerified.mihpayid || window.__payuVerified.txnid) : utrRaw);
-      const oid = "TV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const oid = draft.orderId;
       const payload = {
         orderId: oid,
         customer: { name: draft.shipping.name, phone: draft.shipping.phone, email: draft.shipping.email },
-        address: { street: draft.shipping.addr, city: draft.shipping.city, state: (draft.shipping.state || "Madhya Pradesh"), pincode: draft.shipping.pin },
+        address: { street: draft.shipping.addr, city: draft.shipping.city, state: draft.shipping.state, pincode: draft.shipping.pin },
         product: { name: draft.items[0]?.name || "TRIVE Drop 01", sku: draft.items[0]?.sku || "TRV-01", price: draft.total },
         items: draft.items,
         totalAmount: draft.total,
@@ -216,7 +257,7 @@
         const waText = encodeURIComponent(`Hi TRIVÉ! Please confirm my order 🙏\nOrder ID: #${finalOid}\nName: ${draft.shipping.name}\nItems:\n${waLines.join("\n")}\nTotal: ₹${draft.total} • Payment: ${draft.mode}${draft.mode === "UPI" ? " • UTR: " + utr : ""}\nDelivery: ${draft.shipping.city} (${draft.shipping.pin})`);
         document.getElementById("done-wa").href = `https://wa.me/919202142350?text=${waText}`;
       } catch (err) {
-        confirmBtn.disabled = false;
+        submitting=false; confirmBtn.disabled = false;
         confirmBtn.textContent = "CONFIRM & PLACE ORDER";
         alert("Your order could not be submitted: " + err.message + " — please send your order details on WhatsApp and we will confirm it manually.");
       }
