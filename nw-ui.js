@@ -8,7 +8,7 @@ function mountShell() {
   document.getElementById("root-header").innerHTML = `<div class="nw-header"><nav class="nw-nav"><a href="index.html" class="nw-brand">TRIVÉ</a><div class="nw-links"><a href="#root-drop01" data-i18n="navDrop01">Drop 01</a><a href="#root-heroes" data-i18n="navHeroes">Bestsellers</a><a href="#root-hoodies" data-i18n="navHoodies">Hoodies</a><a href="#root-zip-hoodies" data-i18n="navZip">Zip Hoodies</a><a href="#root-jackets" data-i18n="navJackets">Jackets</a><a href="#root-tees" data-i18n="navTees">Tees &amp; Sweatshirts</a><a href="#root-lowerwear" data-i18n="navLower">Lowerwear</a><a href="#root-custom" data-i18n="navCustom">Custom Atelier</a><a href="#root-drop02" data-i18n="navDrop02">Drop 02</a><a href="#root-coming-soon" data-i18n="navComingSoon">Coming Soon</a><a href="#root-reviews" data-i18n="navReviews">Reviews</a><a href="#root-story" data-i18n="navStory">Our Story</a><a href="#root-faq">FAQ</a><a href="#root-wardrobe" data-i18n="navWardrobe">Wardrobe</a></div><div class="nw-actions"><button type="button" class="nw-btn ghost nw-burger" aria-label="Menu" onclick="document.querySelector('.nw-links').classList.toggle('open')">☰</button><button type="button" class="nw-btn ghost" id="nw-lang-btn" onclick="toggleLang()">हिंदी / EN</button><button type="button" class="nw-btn ghost" onclick="openWishlist()">🤍 <span id="nw-wish-count">0</span></button><button type="button" class="nw-btn ghost" onclick="openTrackModal()" data-i18n="track">Track AWB</button><button type="button" class="nw-btn" onclick="openBag()"><span data-i18n="bag">Bag</span> (<span id="nw-bag-count">0</span>)</button></div></nav></div>`;
   document.getElementById("root-banner").innerHTML = `<div class="nw-banner"><div class="nw-banner-box" style="position:relative;background:#100E0C;"><video id="nw-banner-video" muted loop playsinline preload="none" poster="assets/Main/banner.svg" style="width:100%;display:block;aspect-ratio:16/9;max-height:520px;object-fit:cover;" aria-label="TRIVÉ card — name on the front, baoli artwork on the back"></video><div class="nw-banner-bar"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;">DROP 01 // ARCHIVAL HEAVYWEAR</span></div></div><div class="nw-trust"><span data-i18n="trustCod">✓ COD Available</span><span data-i18n="trustExchange">✓ 7-Day Size Exchange</span><span data-i18n="trustDelivery">✓ Pan-India Delivery 5–7 Days</span><span data-i18n="trustUpi">✓ UPI Prepaid ₹0 Fee</span><a href="https://instagram.com/the_trivestore" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:none;" data-i18n="dmOrder">📩 DM 'TRIVE' to order</a></div><div class="nw-order-steps" aria-label="How ordering works"><span><strong>1</strong> Place your order</span><span>→</span><span><strong>2</strong> We confirm on WhatsApp</span><span>→</span><span><strong>3</strong> Dispatch in 24–48 hours</span><span>→</span><span><strong>4</strong> Delivery in 5–7 days</span><span>→</span><span><strong>5</strong> Pay by COD or UPI</span></div><p class="nw-pay-honesty">Honest payment note: UPI prepaid is confirmed with your 12-digit UTR, and every order is confirmed with you on WhatsApp before dispatch. Prefer zero risk? Choose Cash on Delivery and pay when your order arrives.</p></div>`;
   document.getElementById("root-lookbook").innerHTML = `<div class="nw-sec" style="margin-bottom:0;"><div class="nw-sec-head"><div><span class="nw-eyebrow">On the Street</span><h2>THE LOOKBOOK</h2></div><span class="nw-sec-sub">Drop 01 worn, styled and lived in.</span></div></div><div class="nw-lookbook" style="margin-top:0;"><div class="nw-marquee" id="nw-lookbook-track"></div></div>`;
-  document.getElementById("root-slogan").innerHTML = `<div class="nw-creed"><span class="nw-seal">त्रि वे • ARCHIVE 01</span><h1>BORN TO RULE</h1><p>Heavyweight silhouettes rooted in Indian heritage, sovereign self-expression, and fearless street culture. Designed back-artwork first so your presence speaks before you turn around.</p><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;"><a href="#root-hoodies" class="nw-btn">Shop Heavy Hoodies</a><a href="#root-tees" class="nw-btn ghost">Shop Tees &amp; Sweatshirts</a></div></div><div class="nw-searchbar"><input type="search" id="nw-search" placeholder="Search products… e.g. Karan Arjun, Wabi Sabi" data-i18n-ph="searchPh" oninput="setSearch(this.value)" aria-label="Search products" /><div class="nw-chips"><button type="button" class="nw-chip active" data-filter="all" onclick="setFilter('all',this)">All</button><button type="button" class="nw-chip" data-filter="hoodie" onclick="setFilter('hoodie',this)">Hoodies</button><button type="button" class="nw-chip" data-filter="zip" onclick="setFilter('zip',this)">Zip</button><button type="button" class="nw-chip" data-filter="jacket" onclick="setFilter('jacket',this)">Jackets</button><button type="button" class="nw-chip" data-filter="tee" onclick="setFilter('tee',this)">Tees</button><button type="button" class="nw-chip" data-filter="lower" onclick="setFilter('lower',this)">Lowerwear</button></div><p id="nw-no-results" style="display:none;text-align:center;color:var(--ink-muted);font-size:14px;margin-top:12px;">Nothing found — try another name, or ask us on WhatsApp.</p></div>`;
+  document.getElementById("root-slogan").innerHTML = `<div class="nw-creed"><span class="nw-seal">त्रि वे • ARCHIVE 01</span><h1>BORN TO RULE</h1><p>Heavyweight silhouettes rooted in Indian heritage, sovereign self-expression, and fearless street culture. Designed back-artwork first so your presence speaks before you turn around.</p><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;"><a href="#root-hoodies" class="nw-btn">Shop Heavy Hoodies</a><a href="#root-tees" class="nw-btn ghost">Shop Tees &amp; Sweatshirts</a></div></div><div class="nw-searchbar"><input type="search" id="nw-search" placeholder="Search products… e.g. Karan Arjun, Wabi Sabi" data-i18n-ph="searchPh" oninput="setSearch(this.value)" aria-label="Search products" /><div class="nw-chips"><button type="button" class="nw-chip active" data-filter="all" onclick="setFilter('all',this)">All</button><button type="button" class="nw-chip" data-filter="hoodie" onclick="setFilter('hoodie',this)">Hoodies</button><button type="button" class="nw-chip" data-filter="zip" onclick="setFilter('zip',this)">Zip</button><button type="button" class="nw-chip" data-filter="jacket" onclick="setFilter('jacket',this)">Jackets</button><button type="button" class="nw-chip" data-filter="tee" onclick="setFilter('tee',this)">Tees</button><button type="button" class="nw-chip" data-filter="lower" onclick="setFilter('lower',this)">Lowerwear</button></div><div class="nw-popular" aria-label="Popular searches"><span>Popular:</span><button type="button" onclick="quickSearch('hoodie')">Hoodies</button><button type="button" onclick="quickSearch('zip')">Zip hoodies</button><button type="button" onclick="quickSearch('jacket')">Jackets</button><button type="button" onclick="quickSearch('tee')">Tees</button><button type="button" onclick="quickSearch('jogger')">Joggers</button><button type="button" onclick="quickSearch('Karan Arjun')">Karan Arjun</button></div><p id="nw-no-results" style="display:none;text-align:center;color:var(--ink-muted);font-size:14px;margin-top:12px;">Nothing matched that search. Try &ldquo;hoodie&rdquo;, &ldquo;zip&rdquo;, &ldquo;jacket&rdquo; or &ldquo;tee&rdquo; — or <a href="https://wa.me/919202142350?text=Hi%20TRIV%C3%89!%20I%20am%20looking%20for%20a%20product." target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700;">ask us on WhatsApp</a> and we will find it for you.</p></div>`;
   document.getElementById("root-hoodies").innerHTML = `<div class="nw-sec"><div class="nw-sec-head"><div><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;">380–420 GSM FRENCH TERRY</span><h2 data-i18n="hHoodies">HEAVYWEIGHT HOODIES</h2></div><span style="font-size:13px;color:var(--ink-muted);">Tap or hover a card for front view</span></div><div class="nw-grid" id="nw-hoodie-grid"></div><div class="nw-showall-wrap"><button type="button" class="nw-btn ghost" id="nw-showall-hoodie" onclick="toggleShowAll('nw-hoodie-grid',this)">Show all hoodies</button></div></div>`;
 
   if (document.getElementById("root-zip-hoodies")) {
@@ -155,7 +155,7 @@ function buildCard(p, hero) {
     ? `<button type="button" class="nw-add" disabled style="opacity:.55;cursor:not-allowed;">Coming Soon // Drop 03</button>`
     : `<button type="button" class="nw-add" onclick="addProd('${p.id}')">+ Add (${c.name} / ${sz})</button><a class="nw-wa-btn" href="https://wa.me/919202142350?text=${waText}" target="_blank" rel="noopener noreferrer">💬 Order on WhatsApp</a>`;
   const wished = getWishlist().includes(p.id);
-  return `<article class="nw-card${hero ? " nw-hero-card" : ""}" data-name="${p.name.toLowerCase()}" data-cat="${(p.category || "").toLowerCase().replace(/\s+/g, "")}"><div class="nw-img"><span class="nw-tag">${p.tag || "Drop 01"}</span><button type="button" class="nw-heart${wished ? " active" : ""}" aria-label="Wishlist" title="Add to wishlist" onclick="toggleWish('${p.id}',event)">${wished ? "❤️" : "🤍"}</button><img src="${m}" alt="${p.name}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" onmouseover="this.src='${f}'" onmouseout="this.src='${b}'" onclick="openProduct('${p.id}')" style="cursor:pointer;" /></div><div class="nw-body"><strong style="font-size:15px;cursor:pointer;" onclick="openProduct('${p.id}')">${p.name}</strong>${infoLine}${hero ? `<div class="nw-limited">🔥 Limited Drop 01 — get it before it sells out</div>` : ""}<div style="margin:6px 0;"><strong style="font-size:16px;">₹${Number(p.price).toLocaleString("en-IN")}</strong>${p.originalPrice ? `<span style="text-decoration:line-through;color:var(--ink-muted);font-size:13px;margin-left:6px;">₹${Number(p.originalPrice).toLocaleString("en-IN")}</span>` : ""}</div><div class="nw-swatches">${sw}</div><div class="nw-sizes">${sl}</div>${actionBtn}</div></article>`;
+  return `<article class="nw-card${hero ? " nw-hero-card" : ""}" data-name="${p.name.toLowerCase()}" data-search="${(p.name+" "+(p.category||"")+" "+(p.tag||"")+" "+(p.desc||"")).toLowerCase().replace(/"/g,"")}" data-cat="${(p.category || "").toLowerCase().replace(/\s+/g, "")}"><div class="nw-img"><span class="nw-tag">${p.tag || "Drop 01"}</span><button type="button" class="nw-heart${wished ? " active" : ""}" aria-label="Wishlist" title="Add to wishlist" aria-pressed="${wished}" onclick="toggleWish('${p.id}',event)">${wished ? "❤️" : "🤍"}</button><img src="${m}" alt="${p.name} — TRIVÉ heavyweight streetwear" width="800" height="1000" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" onmouseover="this.src='${f}'" onmouseout="this.src='${b}'" onclick="openProduct('${p.id}')" style="cursor:pointer;" /></div><div class="nw-body"><strong style="font-size:15px;cursor:pointer;" onclick="openProduct('${p.id}')">${p.name}</strong>${infoLine}${hero ? `<div class="nw-limited">🔥 Limited Drop 01 — get it before it sells out</div>` : ""}<div style="margin:6px 0;"><strong style="font-size:16px;">₹${Number(p.price).toLocaleString("en-IN")}</strong>${p.originalPrice ? `<span style="text-decoration:line-through;color:var(--ink-muted);font-size:13px;margin-left:6px;">₹${Number(p.originalPrice).toLocaleString("en-IN")}</span>` : ""}</div><div class="nw-swatches">${sw}</div><div class="nw-sizes">${sl}</div>${actionBtn}</div></article>`;
 }
 
 function renderComingSoon() {
@@ -204,6 +204,19 @@ function renderCatalogs() {
 }
 
 function setSearch(v){searchQuery=(v||"").trim().toLowerCase();applyFilters();}
+function quickSearch(v){const el=document.getElementById("nw-search");if(el)el.value=v;setSearch(v);const s=document.getElementById("root-heroes");if(s)s.scrollIntoView({behavior:"smooth"});}
+const NW_SYNONYMS={hoodie:["hoodie","hoodies","hudi","sweatshirt"],zip:["zip","zipper","zip-up"],jacket:["jacket","varsity","outerwear"],tee:["tee","t-shirt","tshirt","t shirt"],jogger:["jogger","joggers","sweatpants","track","lower"],pant:["pant","pants","sweatpants","jogger","lower"],black:["black","onyx"],white:["white","chalk"],oversized:["oversized","boxy","drop-shoulder"]};
+function searchMatches(hay){
+  if(!searchQuery)return true;
+  const words=searchQuery.split(/\s+/).filter(Boolean);
+  return words.every(w=>{
+    if(hay.includes(w))return true;
+    const syn=Object.keys(NW_SYNONYMS).find(k=>NW_SYNONYMS[k].includes(w));
+    if(syn)return NW_SYNONYMS[syn].some(s=>hay.includes(s));
+    // light typo tolerance: shared 4-letter prefix
+    return w.length>=5 && hay.split(/[^a-z0-9]+/).some(h=>h.length>=5 && h.slice(0,4)===w.slice(0,4));
+  });
+}
 function setFilter(f,btn){activeFilter=f;document.querySelectorAll(".nw-chip").forEach(c=>c.classList.toggle("active",c===btn));applyFilters();if(f!=="all"){const map={hoodie:"root-hoodies",zip:"root-zip-hoodies",jacket:"root-jackets",tee:"root-tees",shirt:"root-shirts",lower:"root-lowerwear"};const el=document.getElementById(map[f]);if(el)el.scrollIntoView({behavior:"smooth"});}}
 function catMatches(cat){
   if(activeFilter==="all")return true;
@@ -219,7 +232,7 @@ function applyFilters(){
   let anyVisible=false;
   document.querySelectorAll(".nw-card").forEach(card=>{
     const grid=card.closest(".nw-grid"); const curatedHidden=card.dataset.extra==="1" && !(grid&&expandedGrids.has(grid.id)) && !searchQuery && activeFilter==="all";
-    const show=(!searchQuery||(card.dataset.name||"").includes(searchQuery))&&catMatches(card.dataset.cat||"")&&!curatedHidden;
+    const show=searchMatches(card.dataset.search||card.dataset.name||"")&&catMatches(card.dataset.cat||"")&&!curatedHidden;
     card.style.display=show?"":"none";
     if(show)anyVisible=true;
   });
@@ -277,6 +290,25 @@ function openPolicy(k){const[t,b]=NW_DATA.policies[k]||["TRIVÉ",""];document.ge
 function openTrackModal(){document.getElementById("nw-track-modal").classList.add("open")}
 
 
+
+function deliveryEstimate(){
+  const fmt=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  const addBiz=(d,n)=>{const x=new Date(d);let added=0;while(added<n){x.setDate(x.getDate()+1);if(x.getDay()!==0)added++;}return x;};
+  const now=new Date();
+  return "Order today — dispatch by "+fmt(addBiz(now,2))+", delivery expected "+fmt(addBiz(now,7))+" to "+fmt(addBiz(now,9))+" (5–7 business days after dispatch).";
+}
+function relatedProducts(p){
+  const buyable=x=>x.id!==p.id&&!(x.tag||"").toLowerCase().includes("coming soon");
+  const isLower=x=>(x.category||"").toLowerCase()==="lower";
+  const pool=PRODUCTS.filter(buyable);
+  const cross=isLower(p)?pool.filter(x=>!isLower(x)):pool.filter(isLower);
+  const same=pool.filter(x=>(x.category||"")===(p.category||""));
+  const picks=[];[...cross.slice(0,2),...same].forEach(x=>{if(picks.length<3&&!picks.includes(x))picks.push(x);});
+  return picks;
+}
+function rememberViewed(id){
+  try{let v=JSON.parse(localStorage.getItem("trive_recent")||"[]");v=[id,...v.filter(x=>x!==id)].slice(0,6);localStorage.setItem("trive_recent",JSON.stringify(v));return v;}catch(e){return[];}
+}
 function escHtml(s){return String(s||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function openProduct(id){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
@@ -306,9 +338,28 @@ function openProduct(id){
           <li><a href="#root-reviews" onclick="closeProduct()" style="color:var(--gold);font-weight:700;">See real customer delivery photos ↓</a></li>
         </ul>
         ${isSoon ? `<button type="button" class="nw-add" disabled style="opacity:.55;cursor:not-allowed;">Coming Soon // Drop 03</button>` : `<button type="button" class="nw-add" onclick="addProd('${p.id}'); closeProduct();">+ Add to Bag (${escHtml(c.name)} / ${sz})</button><a class="nw-wa-btn" style="margin-top:8px;padding:11px;" href="https://wa.me/919202142350?text=${encodeURIComponent(`Hi TRIVÉ! I would like to order this: ${p.name} — ₹${p.price}, Size ${sz}, Colour ${c.name}`)}" target="_blank" rel="noopener noreferrer">💬 Order on WhatsApp</a><button type="button" class="nw-btn ghost" style="width:100%;margin-top:8px;" onclick="shareProduct('${p.id}',this)">🔗 Share this product</button>`}
+        <p style="font-size:13px;margin-top:12px;background:rgba(201,162,39,.12);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;">🚚 ${deliveryEstimate()}</p>
+        <details style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+          <summary style="cursor:pointer;font-weight:700;font-size:13px;">Size guide (inches) — boxy oversized fit</summary>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;text-align:center;">
+            <tr><th style="padding:6px;border:1px solid var(--border);">Size</th><th style="padding:6px;border:1px solid var(--border);">Chest</th><th style="padding:6px;border:1px solid var(--border);">Length</th><th style="padding:6px;border:1px solid var(--border);">Shoulder</th></tr>
+            <tr><td style="padding:6px;border:1px solid var(--border);">S</td><td style="padding:6px;border:1px solid var(--border);">42</td><td style="padding:6px;border:1px solid var(--border);">27</td><td style="padding:6px;border:1px solid var(--border);">20.5</td></tr>
+            <tr><td style="padding:6px;border:1px solid var(--border);">M</td><td style="padding:6px;border:1px solid var(--border);">44</td><td style="padding:6px;border:1px solid var(--border);">28</td><td style="padding:6px;border:1px solid var(--border);">21.5</td></tr>
+            <tr><td style="padding:6px;border:1px solid var(--border);">L</td><td style="padding:6px;border:1px solid var(--border);">46</td><td style="padding:6px;border:1px solid var(--border);">29</td><td style="padding:6px;border:1px solid var(--border);">22.5</td></tr>
+            <tr><td style="padding:6px;border:1px solid var(--border);">XL</td><td style="padding:6px;border:1px solid var(--border);">48</td><td style="padding:6px;border:1px solid var(--border);">30</td><td style="padding:6px;border:1px solid var(--border);">23.5</td></tr>
+          </table>
+          <p style="font-size:12px;color:var(--ink-muted);margin-top:8px;">Take your regular size for the signature drape, or size down one for a cleaner fit. XXL is available on most styles — ask on WhatsApp for exact measurements. 7-day size exchange on unworn pieces with tags intact.</p>
+        </details>
+      </div>
+    </div>
+    <div style="margin-top:22px;border-top:1px solid var(--border);padding-top:16px;">
+      <strong style="font-size:14px;letter-spacing:.06em;">COMPLETE THE LOOK</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:12px;">
+      ${relatedProducts(p).map(r=>{const img=(r.colors&&r.colors[0]&&r.colors[0].images&&r.colors[0].images[0])||"";return `<button type="button" onclick="openProduct('${r.id}')" style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:10px;cursor:pointer;text-align:left;"><img src="${img}" alt="${escHtml(r.name)}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;" onerror="this.style.display='none'" /><span style="display:block;font-size:12px;font-weight:700;margin-top:8px;">${escHtml(r.name)}</span><span style="display:block;font-size:12px;color:var(--gold);font-weight:800;">₹${Number(r.price).toLocaleString("en-IN")}</span></button>`;}).join("")}
       </div>
     </div>`;
   document.getElementById("nw-product-modal").classList.add("open");
+  rememberViewed(p.id);
   setProductUrl(p.id, p.name);
   modalImages = (c.images || []).filter(Boolean); modalImgIdx = 0;
   clearInterval(modalFlipTimer);

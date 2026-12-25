@@ -223,19 +223,19 @@
     <form id="co-form" onsubmit="proceedToPayment(event)">
       <div class="co-grid">
         <div>
-          <div class="sec-lbl">CONTACT</div>
-          <input class="arch-input" id="co-name" required placeholder="First & Last Name" />
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Guest checkout — no account or password needed. We confirm every order with you on WhatsApp before dispatch.</p><div class="sec-lbl">CONTACT</div>
+          <label for="co-name" style="font-size:12px;font-weight:700;">Full name</label><input class="arch-input" id="co-name" required autocomplete="name" placeholder="First & Last Name" />
           <div class="arch-row">
-            <input class="arch-input" id="co-email" type="email" required placeholder="Email Address" />
-            <input class="arch-input" id="co-phone" type="tel" required placeholder="Mobile Number (WhatsApp)" />
+            <label for="co-email" style="font-size:12px;font-weight:700;">Email</label><input class="arch-input" id="co-email" type="email" required autocomplete="email" inputmode="email" placeholder="Email Address" />
+            <label for="co-phone" style="font-size:12px;font-weight:700;">Mobile (WhatsApp)</label><input class="arch-input" id="co-phone" type="tel" required autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" />
           </div>
 
           <div class="sec-lbl">SHIPPING</div>
-          <input class="arch-input" id="co-addr" required placeholder="Street Address / House / Landmark" />
+          <label for="co-addr" style="font-size:12px;font-weight:700;">Address</label><input class="arch-input" id="co-addr" required autocomplete="street-address" placeholder="House / Street / Landmark" />
           <div class="arch-row">
-            <input class="arch-input" id="co-city" required placeholder="City" />
-            <input class="arch-input" id="co-state" required placeholder="State" />
-            <input class="arch-input" id="co-pin" required pattern="[0-9]{6}" placeholder="PIN Code (6 digits)" />
+            <label for="co-city" style="font-size:12px;font-weight:700;">City</label><input class="arch-input" id="co-city" required autocomplete="address-level2" placeholder="City" />
+            <label for="co-state" style="font-size:12px;font-weight:700;">State</label><input class="arch-input" id="co-state" required autocomplete="address-level1" placeholder="State" />
+            <label for="co-pin" style="font-size:12px;font-weight:700;">PIN code</label><input class="arch-input" id="co-pin" required pattern="[0-9]{6}" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN code" />
           </div>
 
           <div class="sec-lbl">PAYMENT</div>
@@ -258,14 +258,14 @@
           </div>
           <div class="sum-totals">
             <div class="sum-line"><span>SUBTOTAL</span><span id="co-sub">₹0</span></div>
-            <div class="sum-line"><span>Shipping &amp; Handling</span><span id="co-fee">FREE (₹0)</span></div>
+            <div class="sum-line"><span>Shipping</span><span>FREE</span></div><div class="sum-line"><span id="co-fee-label">Handling fee (UPI prepaid)</span><span id="co-fee">₹0</span></div>
             <div class="sum-line" id="co-disc-row" style="display:none;color:var(--vermilion);font-weight:600;"><span>Discount (<span id="co-disc-code"></span>)</span><span id="co-disc-val">-₹0</span></div>
             <div class="sum-grand"><span>GRAND TOTAL</span><span id="co-total">₹0</span></div>
           </div>
         </aside>
       </div>
 
-      <div class="cta-wrap">
+      <div id="co-errors" role="alert" aria-live="polite" style="display:none;max-width:720px;margin:18px auto 0;background:rgba(179,35,42,.08);border:1px solid #B3232A;color:#7A1F24;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.7;"></div><p id="co-eta" style="text-align:center;font-size:13px;color:var(--muted);margin-top:16px;"></p><div class="cta-wrap">
         <button type="submit" class="btn-complete">COMPLETE ORDER</button>
       </div>
     </form>    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px;">
@@ -352,13 +352,42 @@
       }
 
       document.getElementById("co-sub").textContent = "₹" + sub;
-      document.getElementById("co-fee").textContent = fee === 0 ? "FREE (₹0)" : "₹" + fee;
+      document.getElementById("co-fee").textContent = "₹" + fee; document.getElementById("co-fee-label").textContent = mode === "COD" ? "Cash on Delivery handling fee" : "Handling fee (UPI prepaid)";
       document.getElementById("co-total").textContent = "₹" + grandTotal;
     }
 
+
+    function deliveryEstimateText(){
+      const fmt=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+      const addBiz=(d,n)=>{const x=new Date(d);let a=0;while(a<n){x.setDate(x.getDate()+1);if(x.getDay()!==0)a++;}return x;};
+      const now=new Date();
+      return "Order today: dispatch by "+fmt(addBiz(now,2))+" · delivery expected "+fmt(addBiz(now,7))+" to "+fmt(addBiz(now,9))+".";
+    }
+    function validateCheckout(){
+      const v=id=>document.getElementById(id).value.trim();
+      const errors=[];
+      if(v("co-name").length<3)errors.push(["co-name","Please enter your full name."]);
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("co-email")))errors.push(["co-email","Please enter a valid email address."]);
+      const phone=v("co-phone").replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+      if(!/^[6-9]\d{9}$/.test(phone))errors.push(["co-phone","Please enter a valid 10-digit Indian mobile number (WhatsApp)."]);
+      if(v("co-addr").length<10)errors.push(["co-addr","Please enter your complete address with house number and landmark."]);
+      if(v("co-city").length<2)errors.push(["co-city","Please enter your city."]);
+      if(v("co-state").length<2)errors.push(["co-state","Please enter your state."]);
+      if(!/^[1-9]\d{5}$/.test(v("co-pin")))errors.push(["co-pin","Please enter a valid 6-digit PIN code."]);
+      return errors;
+    }
     function proceedToPayment(e) {
       e.preventDefault();
-      if (!bag.length) return alert("Your bag is empty.");
+      const errBox=document.getElementById("co-errors");
+      if (!bag.length) { errBox.style.display="block"; errBox.textContent="Your bag is empty. Please add a product before checkout."; return; }
+      const errors=validateCheckout();
+      if(errors.length){
+        errBox.style.display="block";
+        errBox.innerHTML="<strong>Please fix the following:</strong><br>"+errors.map(x=>"• "+x[1]).join("<br>");
+        const first=document.getElementById(errors[0][0]); first.focus(); first.scrollIntoView({behavior:"smooth",block:"center"});
+        return;
+      }
+      errBox.style.display="none";
       const mode = document.getElementById("co-mode").value;
       const sub = getSubtotal();
       const fee = mode === "COD" ? 149 : 0;
@@ -391,6 +420,7 @@
       }));
       location.href = "payment.html";
     }
+    document.getElementById("co-eta").textContent = deliveryEstimateText();
     renderSummary();
   </script>
 </body>
