@@ -1,5 +1,5 @@
 ﻿const https = require('https');
-const token = '9234651103:AAGBmV8-rDbKecvvFXB8Pr0pRX-qFMxSESI';
+const token = 'REDACTED_ROTATE_THIS';
 const url = `https://api.telegram.org/bot${token}/getUpdates`;
 
 https.get(url, (res) => {

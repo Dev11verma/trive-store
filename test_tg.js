@@ -1,5 +1,5 @@
 ﻿const https = require('https');
-const token = '9234651103:AAGBmV8-rDbKecvvFXB8Pr0pRX-qFMxSESI';
+const token = 'REDACTED_ROTATE_THIS';
 const chatId = '1167472555';
 const message = '🚨 TEST PING FROM TRIVÉ BACKEND!';
 

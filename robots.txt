@@ -1,3 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /bot.js
+Disallow: /apps-script.gs
+Disallow: /backup_index_text.txt
+Disallow: /TRIVE_AUDIT_REPORT.txt
+Disallow: /orders.json
+Disallow: /backend/
 Sitemap: https://trivestore.in/sitemap.xml
