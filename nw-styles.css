@@ -176,3 +176,30 @@ body{background:linear-gradient(180deg,#F6F0E4 0%,#EFE6D6 55%,#F6F0E4 100%)}
 .nw-look-card h3{color:#C9A227}
 .nw-size.active{color:#C9A227}
 .nw-chip.active{color:#C9A227}
+
+/* Structure polish: consistent headings, anchor offset, mobile rhythm */
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:92px}
+.nw-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.nw-sec-sub{font-size:13px;color:var(--ink-muted)}
+.nw-sec-head h2{margin-top:4px}
+.nw-footer-base{max-width:1360px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(246,242,234,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:rgba(246,242,234,.62)}
+@media(max-width:860px){
+  section[id]{scroll-margin-top:76px}
+  .nw-sec{margin:40px auto;padding:0 16px}
+  .nw-sec-head h2{font-size:21px}
+  .nw-banner{padding:0 16px;margin-top:16px}
+  .nw-creed{margin:32px 16px;padding:30px 18px}
+  .nw-searchbar{padding:0 16px}
+  .nw-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .nw-nav{flex-wrap:wrap}
+  .nw-actions{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:480px){
+  .nw-grid{grid-template-columns:1fr 1fr}
+  .nw-body{padding:12px}
+  .nw-brand{font-size:20px}
+  .nw-creed h1{font-size:1.7rem}
+  .nw-look{width:150px}
+  .nw-look img{height:185px}
+}
