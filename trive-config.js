@@ -119,16 +119,20 @@ window.TRIVE_CONFIG = {
       email: opts.email || "",
       phone: String(opts.phone || "").replace(/\D/g, "").slice(-10)
     };
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timeout = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
     return fetch(cfg.apiBase + "/api/payu/hash", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok || !data.hash) throw new Error(data.error || "Secure payment could not start. Please use the UPI QR option below.");
         return data;
       });
     }).then(function (data) {
+      if (timeout) clearTimeout(timeout);
       var fields = {
         key: data.key || payload.key,
         txnid: data.txnid || payload.txnid,
@@ -153,6 +157,9 @@ window.TRIVE_CONFIG = {
       document.body.appendChild(form);
       form.submit(); // browser leaves for PayU hosted checkout
       return fields; // (page unloads; kept for testability)
+    }).catch(function (err) {
+      if (timeout) clearTimeout(timeout);
+      throw err;
     });
   };
 })();

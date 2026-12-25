@@ -3,16 +3,46 @@ import express from 'express';
 import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 const DB_FILE = path.resolve('orders.json');
 
 const QIKINK_CLIENT_ID = process.env.QIKINK_CLIENT_ID || '979710787663166';
-const QIKINK_CLIENT_SECRET = process.env.QIKINK_CLIENT_SECRET || '748049b9438fb541618c6b7bd2a43f4574ee1917b591ae8c51f69b98a50c39f3';
+const QIKINK_CLIENT_SECRET = process.env.QIKINK_CLIENT_SECRET || '';
 
 app.use(cors());
 app.use(express.json());
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+function requireAdmin(req, res, next) {
+  const expected = process.env.ADMIN_TOKEN || '';
+  if (!expected) {
+    res.set('WWW-Authenticate', 'Basic realm="TRIVE Admin"');
+    return res.status(503).send('Admin access is not configured. Set ADMIN_TOKEN in the backend environment.');
+  }
+  let supplied = req.get('x-admin-token') || '';
+  const auth = req.get('authorization') || '';
+  if (!supplied && auth.startsWith('Basic ')) {
+    try {
+      const decoded = Buffer.from(auth.slice(6), 'base64').toString('utf8');
+      const idx = decoded.indexOf(':');
+      if (idx >= 0 && decoded.slice(0, idx) === 'admin') supplied = decoded.slice(idx + 1);
+    } catch {}
+  }
+  const a = Buffer.from(supplied);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    res.set('WWW-Authenticate', 'Basic realm="TRIVE Admin"');
+    return res.status(401).send('Unauthorized');
+  }
+  next();
+}
+
 
 function loadOrders() {
   try {
@@ -111,7 +141,7 @@ app.get('/', (req, res) => {
   });
 });
 
-app.get('/admin', (req, res) => {
+app.get('/admin', requireAdmin, (req, res) => {
   orders = loadOrders();
   const orderCards = orders.slice().reverse().map(o => {
     const isAccepted = o.acceptanceStatus === 'ACCEPTED';
@@ -127,36 +157,36 @@ app.get('/admin', (req, res) => {
       <div style="background:#141414;border:1px solid #2a2a2a;border-radius:12px;padding:20px;margin-bottom:16px;color:#eee;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span style="font-weight:900;color:#d7ff3e;font-size:17px;">#${o.orderId}</span>
+            <span style="font-weight:900;color:#d7ff3e;font-size:17px;">#${escapeHtml(o.orderId)}</span>
             ${statusBadge}
           </div>
-          <span style="font-size:12px;color:#888;">${o.createdAt}</span>
+          <span style="font-size:12px;color:#888;">${escapeHtml(o.createdAt)}</span>
         </div>
-        <div style="font-size:15px;font-weight:bold;margin-bottom:4px;">${o.product}</div>
+        <div style="font-size:15px;font-weight:bold;margin-bottom:4px;">${escapeHtml(o.product)}</div>
         <div style="font-size:13px;color:#d7ff3e;margin-bottom:8px;">
-          <strong>Color:</strong> ${o.color} &bull; <strong>Size:</strong> ${o.size} &bull; <strong>Qty:</strong> ${o.quantity}
+          <strong>Color:</strong> ${escapeHtml(o.color)} &bull; <strong>Size:</strong> ${escapeHtml(o.size)} &bull; <strong>Qty:</strong> ${escapeHtml(o.quantity)}
         </div>
         <div style="color:#aaa;font-size:13px;line-height:1.6;margin-bottom:12px;">
-          <strong>Customer:</strong> ${o.customer} (<a href="tel:${o.phone}" style="color:#d7ff3e;">${o.phone}</a>)<br>
-          <strong>Address:</strong> ${o.address}<br>
-          <strong>Payment:</strong> ₹${o.total.toLocaleString('en-IN')} &bull; ${o.paymentStatus}<br>
-          <strong>Qikink Status:</strong> <span style="color:#38bdf8;">${o.qikinkStatus || 'Awaiting Review'}</span>
+          <strong>Customer:</strong> ${escapeHtml(o.customer)} (<a href="tel:${escapeHtml(o.phone)}" style="color:#d7ff3e;">${escapeHtml(o.phone)}</a>)<br>
+          <strong>Address:</strong> ${escapeHtml(o.address)}<br>
+          <strong>Payment:</strong> ₹${Number(o.total || 0).toLocaleString('en-IN')} &bull; ${escapeHtml(o.paymentStatus)}<br>
+          <strong>Qikink Status:</strong> <span style="color:#38bdf8;">${escapeHtml(o.qikinkStatus || 'Awaiting Review')}</span>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid #222;padding-top:12px;">
           ${!isAccepted ? `
-            <button onclick="updateOrderStatus('${o.orderId}', 'ACCEPTED')" style="background:#d7ff3e;color:#000;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer;">
+            <button onclick="updateOrderStatus(${JSON.stringify(String(o.orderId || ''))}, 'ACCEPTED')" style="background:#d7ff3e;color:#000;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer;">
               ✓ Accept Order
             </button>
           ` : ''}
           ${!isRejected ? `
-            <button onclick="updateOrderStatus('${o.orderId}', 'REJECTED')" style="background:#222;color:#ef4444;border:1px solid #444;padding:8px 14px;border-radius:6px;font-size:12px;cursor:pointer;">
+            <button onclick="updateOrderStatus(${JSON.stringify(String(o.orderId || ''))}, 'REJECTED')" style="background:#222;color:#ef4444;border:1px solid #444;padding:8px 14px;border-radius:6px;font-size:12px;cursor:pointer;">
               ✕ Reject
             </button>
           ` : ''}
-          <a href="${o.whatsappLink}" target="_blank" style="background:#25D366;color:#000;text-decoration:none;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:bold;text-transform:uppercase;">
+          <a href="${escapeHtml(String(o.whatsappLink || '').startsWith('https://wa.me/') ? o.whatsappLink : '#')}" target="_blank" rel="noopener noreferrer" style="background:#25D366;color:#000;text-decoration:none;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:bold;text-transform:uppercase;">
             📲 WhatsApp
           </a>
-          <button onclick="navigator.clipboard.writeText(decodeURIComponent('${encodeURIComponent(JSON.stringify(o.qikinkPayload))}')); alert('Qikink payload copied!');" style="background:#1a1a1a;color:#fff;border:1px solid #333;padding:8px 14px;border-radius:6px;font-size:12px;cursor:pointer;">
+          <button onclick="navigator.clipboard.writeText(decodeURIComponent('${encodeURIComponent(JSON.stringify(o.qikinkPayload)).replace(/'/g, '%27')}')); alert('Qikink payload copied!');" style="background:#1a1a1a;color:#fff;border:1px solid #333;padding:8px 14px;border-radius:6px;font-size:12px;cursor:pointer;">
             📋 Copy Payload
           </button>
         </div>
@@ -189,6 +219,7 @@ app.get('/admin', (req, res) => {
               const res = await fetch('/api/order/status', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin',
                 body: JSON.stringify({ orderId, status })
               });
               if (res.ok) window.location.reload();
@@ -202,8 +233,9 @@ app.get('/admin', (req, res) => {
   `);
 });
 
-app.post('/api/order/status', (req, res) => {
+app.post('/api/order/status', requireAdmin, (req, res) => {
   const { orderId, status } = req.body || {};
+  if (!['ACCEPTED', 'REJECTED'].includes(status)) return res.status(400).json({ error: 'Invalid status' });
   orders = loadOrders();
   const order = orders.find(o => o.orderId === orderId);
   if (order) {
@@ -351,7 +383,7 @@ app.post('/api/order', async (req, res) => {
   });
 });
 
-app.get('/api/orders', (req, res) => res.json({ brand: 'TRIVÉ', total: orders.length, orders: loadOrders() }));
+app.get('/api/orders', requireAdmin, (req, res) => res.json({ brand: 'TRIVÉ', total: orders.length, orders: loadOrders() }));
 
 app.listen(PORT, () => {
   console.log(`TRIVÉ Engine running on http://localhost:${PORT}`);

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRIVÉ // Checkout</title>
   <meta name="description" content="Secure guest checkout for TRIVÉ Drop 01." />
@@ -276,7 +277,7 @@
     </div>
   </div>
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round13"></script>
+  <script src="trive-config.js?v=round17"></script>
   <script>
     const MIN_COUPON_SUBTOTAL = 2500;
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}

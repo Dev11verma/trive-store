@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRIVÉ // Payment</title>
   <meta name="description" content="Complete your TRIVÉ order payment." />
@@ -83,7 +84,7 @@
   </div>
 
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round16"></script>
+  <script src="trive-config.js?v=round17"></script>
   <script src="upi-qr.js"></script>
   <script>
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
@@ -151,19 +152,26 @@
       }
     }
 
-    async function postOrder(url, payload) {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const text = await res.text();
-      let data = {};
-      try { data = JSON.parse(text); } catch (e) {}
-      if (!res.ok || data.success === false) {
-        throw new Error(data.error || `HTTP ${res.status}`);
+    async function postOrder(url, payload, timeoutMs) {
+      const controller = timeoutMs && typeof AbortController === "function" ? new AbortController() : null;
+      const timeout = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
+        });
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (e) {}
+        if (!res.ok || data.success === false) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        return data;
+      } finally {
+        if (timeout) clearTimeout(timeout);
       }
-      return data;
     }
 
     const payuBtn = document.getElementById("payu-btn");
@@ -202,7 +210,8 @@
       const fields = {};
       ["txnid", "amount", "productinfo", "firstname", "email", "status", "hash", "mihpayid", "mode", "udf1", "udf2", "udf3", "udf4", "udf5", "additionalCharges"].forEach(k => { if (params.get(k)) fields[k] = params.get(k); });
       try {
-        const v = await postOrder(window.TRIVE_CONFIG.apiBase + "/api/payu/verify", fields);
+        const apiBase = (window.TRIVE_CONFIG && window.TRIVE_CONFIG.apiBase) || "https://trive-api.abhayvermasoni604.workers.dev";
+        const v = await postOrder(apiBase + "/api/payu/verify", fields, 15000);
         if (!v || v.verified !== true || fields.status !== "success") throw new Error("verification failed");
         if (Math.abs(Number(fields.amount) - Number(draft.total)) > 0.01) throw new Error("amount mismatch");
         window.__payuVerified = fields;

@@ -530,7 +530,7 @@ app.js : Line 707 : console.error('[TRIVE Order Dispatch Error]:', err);
 app.js : Line 708 : alert(`Order dispatch failed: ${err.message}`);
 app.js : Line 712 : submitBtn.textContent = 'Confirm & Place Order';
 bot.js : Line 3 : // Initialize bot with your Telegram token (Regenerate a fresh token via @BotFather after testing)
-bot.js : Line 4 : const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '9234651103:AAGBmV8-rDbKecvvFXB8Pr0pRX-qFMxSESI';
+bot.js : Line 4 : const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '[REDACTED-TELEGRAM-TOKEN]';
 bot.js : Line 5 : const bot = new Telegraf(BOT_TOKEN);
 bot.js : Line 7 : // In-memory session store for active user orders
 bot.js : Line 14 : ? `${process.env.RENDER_EXTERNAL_URL}/api/order`
@@ -639,7 +639,7 @@ generate_payloads.js : Line 41 : order_number: "TRIVÉ-SANDBOX-03",
 generate_payloads.js : Line 49 : country_code: "IN",
 generate_payloads.js : Line 56 : gateway: "COD",
 generate_payloads.js : Line 57 : qikink_shipping: "1"
-get_chat_id.js : Line 2 : const token = '9234651103:AAGBmV8-rDbKecvvFXB8Pr0pRX-qFMxSESI';
+get_chat_id.js : Line 2 : const token = '[REDACTED-TELEGRAM-TOKEN]';
 get_chat_id.js : Line 3 : const url = `https://api.telegram.org/bot${token}/getUpdates`;
 get_chat_id.js : Line 18 : console.log("\n[!] No messages found yet. Make sure you sent 'Test' or '/start' to t.me/TRIVÉorderbot on Telegram first!");
 header.html : Line 3 : <img src="assets/Main/fevicon.png" alt="TRIVÉ Logo" style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px;">
@@ -921,7 +921,7 @@ test_sandbox.js : Line 32 : path: '/api/v1/orders/create', // standard qikink en
 test_sandbox.js : Line 37 : // 'Authorization': 'Bearer YOUR_SANDBOX_API_KEY' if required by your setup
 test_sandbox.js : Line 41 : console.log("Dispatching sandbox order to Qikink...");
 test_sandbox.js : Line 46 : console.log("QIKINK SANDBOX RESPONSE:", resData);
-test_tg.js : Line 2 : const token = '9234651103:AAGBmV8-rDbKecvvFXB8Pr0pRX-qFMxSESI';
+test_tg.js : Line 2 : const token = '[REDACTED-TELEGRAM-TOKEN]';
 test_tg.js : Line 15 : path: `/bot${token}/sendMessage`,
 upi-qr.js : Line 2 : const TRIVE_UPI_ID = window.TRIVE_UPI_ID || 'Dev11verma@ybl';
 upi-qr.js : Line 16 : if (window.QRCode) return callback();

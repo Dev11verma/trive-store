@@ -1,21 +1,24 @@
 # Security Policy
 
-## Supported Versions
+## Supported version
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Security fixes are applied to the live TRIVÉ storefront and its current
+backend integrations. Older backup, prototype and test files in this
+repository are not supported production versions.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Email **support.trive@gmail.com** with:
 
-Use this section to tell people how to report a vulnerability.
+- the affected page or endpoint;
+- clear reproduction steps;
+- the expected and actual behaviour;
+- any relevant timestamps and browser/device details.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Do not include passwords, payment credentials, API secrets, one-time codes or
+customer personal data in a report. Do not place real orders, make payments,
+access another customer's data or disrupt the store while testing.
+
+Please allow a reasonable opportunity to investigate and fix a valid issue
+before public disclosure. This policy does not promise a bounty or a fixed
+response time.

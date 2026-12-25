@@ -2,12 +2,47 @@
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
 
 app.use(cors());
 app.use(express.json());
+
+function requireAdmin(req, res, next) {
+  const expected = process.env.ADMIN_TOKEN || '';
+  if (!expected) {
+    res.set('WWW-Authenticate', 'Basic realm="TRIVE Admin"');
+    return res.status(503).json({ success: false, message: 'Admin access is not configured. Set ADMIN_TOKEN in the backend environment.' });
+  }
+  let supplied = req.get('x-admin-token') || '';
+  const auth = req.get('authorization') || '';
+  if (!supplied && auth.startsWith('Basic ')) {
+    try {
+      const decoded = Buffer.from(auth.slice(6), 'base64').toString('utf8');
+      const idx = decoded.indexOf(':');
+      if (idx >= 0 && decoded.slice(0, idx) === 'admin') supplied = decoded.slice(idx + 1);
+    } catch {}
+  }
+  const a = Buffer.from(supplied);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    res.set('WWW-Authenticate', 'Basic realm="TRIVE Admin"');
+    return res.status(401).json({ success: false, message: 'Unauthorized' });
+  }
+  next();
+}
+
+
+app.use((req, res, next) => {
+  let p = req.path || '';
+  try { p = decodeURIComponent(p); } catch {}
+  const blocked = /^\/(?:backend|classic-backup|new-web|triox-site|v2-launch|data|images|\.vscode)(?:\/|$)/.test(p)
+    || /^\/(?:TRIVE_AUDIT_REPORT\.txt|app\.js|apps-script\.gs|backup_index_text\.txt|bot\.js|cart\.js|catalog-view\.html|checkout-views\.html|footer\.html|generate_payloads\.js|get_chat_id\.js|header\.html|index-classic-backup\.html|index-v2\.html|instagram-teaser\.html|order\.js|orders\.json|package(?:-lock)?\.json|products-generated\.json|reviews\.(?:js|json)|server\.js|styles\.css|test_sandbox\.js|test_tg\.js|trive_catalogue\.csv|update\.ps1)$/.test(p);
+  if (blocked) return res.status(404).send('Not found');
+  next();
+});
 app.use(express.static(__dirname));
 
 const ORDERS_FILE = path.join(__dirname, 'orders.json');
@@ -163,7 +198,7 @@ app.post('/api/order', async (req, res) => {
 
 const paidUpiRefs = new Set();
 
-app.post('/api/payment-confirm', (req, res) => {
+app.post('/api/payment-confirm', requireAdmin, (req, res) => {
   const ref = String(req.body?.refId || req.body?.tr || req.body?.reference || '').trim();
   if (!ref) {
     return res.status(400).json({ success: false, message: 'Missing payment reference ID.' });
@@ -182,7 +217,7 @@ app.get('/api/payment-status/:refId', (req, res) => {
   });
 });
 
-app.get('/api/orders', (req, res) => {
+app.get('/api/orders', requireAdmin, (req, res) => {
   const orders = readOrdersSafe();
   res.json({ count: orders.length, orders });
 });
