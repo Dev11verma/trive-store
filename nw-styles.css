@@ -105,22 +105,22 @@ body{padding-bottom:84px}
 }
 
 /* TRIVÉ Wardrobe 2026-12-24 */
-.nw-wardrobe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.nw-wardrobe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
 .nw-look-card{background:var(--bg-card);border:1.5px solid var(--gold-soft);border-radius:18px;padding:22px;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(22,20,18,.08)}
 .nw-look-card h3{font-family:'Cinzel',serif;font-size:21px;letter-spacing:.05em;margin-bottom:6px}
 .nw-look-line{font-size:14px;color:var(--ink-muted);margin-bottom:16px}
 .nw-look-items{display:flex;align-items:flex-start;gap:8px;margin-bottom:14px}
 .nw-look-item{flex:1;min-width:0;cursor:pointer;text-align:center}
-.nw-look-item img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);background:#E4DEC9;display:block}
+.nw-look-item img{width:100%;height:clamp(150px,20vw,210px);max-height:210px;aspect-ratio:auto;object-fit:cover;object-position:center top;border-radius:12px;border:1px solid var(--border);background:#E4DEC9;display:block}
 .nw-look-item-name{display:block;font-size:11px;font-weight:700;margin-top:7px;line-height:1.35}
 .nw-look-item-price{display:block;font-size:12px;color:var(--gold);font-weight:800;margin-top:2px}
-.nw-look-plus{font-size:20px;font-weight:800;color:var(--gold);padding-top:52px}
+.nw-look-plus{font-size:20px;font-weight:800;color:var(--gold);padding-top:72px;flex:0 0 auto}
 .nw-look-badge{background:rgba(37,211,102,.15);border:1px solid #25D366;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;text-align:center;margin-bottom:12px}
 .nw-look-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;margin-top:auto}
 .nw-look-total span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
 .nw-look-total strong{font-size:21px}
 .nw-look-note{font-size:12px;color:var(--ink-muted);margin:8px 0 14px}
-@media(max-width:640px){.nw-wardrobe-grid{grid-template-columns:1fr}.nw-look-plus{padding-top:42px}}
+@media(max-width:640px){.nw-wardrobe-grid{grid-template-columns:1fr}.nw-look-plus{padding-top:64px}.nw-look-item img{height:170px;max-height:170px}}
 
 /* Product front/back flip */
 .nw-flip-wrap{perspective:900px}
@@ -236,7 +236,7 @@ section[id]{scroll-margin-top:92px}
 .nw-d2-price span{text-decoration:line-through;color:rgba(246,242,234,.55);font-size:13px;margin-left:8px;font-weight:400}
 .nw-d2-look-items{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
 .nw-d2-look-item{flex:1;min-width:90px;cursor:pointer;text-align:center}
-.nw-d2-look-item img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block}
+.nw-d2-look-item img{width:100%;height:clamp(140px,18vw,200px);max-height:200px;aspect-ratio:auto;object-fit:cover;object-position:center top;border-radius:12px;display:block}
 .nw-d2-look-item span{display:block;font-size:11px;color:rgba(246,242,234,.8);margin-top:6px;line-height:1.4}
 .nw-d2-builder{margin-top:30px;border-top:1px solid rgba(201,162,39,.35);padding-top:26px;text-align:center}
 .nw-d2-builder h3{font-family:'Cinzel',serif;font-size:24px;color:#C9A227;margin-bottom:8px}
