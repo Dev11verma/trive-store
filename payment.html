@@ -82,7 +82,7 @@
   </div>
 
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round8"></script>
+  <script src="trive-config.js?v=round9"></script>
   <script src="upi-qr.js"></script>
   <script>
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
@@ -263,6 +263,13 @@
         alert("Your order could not be submitted: " + err.message + " — please send your order details on WhatsApp and we will confirm it manually.");
       }
     });
-  </script>
+  
+    (function(){if(localStorage.getItem("trive_lang")!=="hi")return;document.documentElement.lang="hi";
+      const set=(s,v)=>{const el=document.querySelector(s);if(el)el.textContent=v;};
+      set(".sub-t","भुगतान");set("#confirm-btn","पुष्टि करें और ऑर्डर दें");set("#payu-link","PayU से भुगतान करें");
+      set("#payu-link-note","PayU भुगतान लिंक — इस लिंक से भुगतान करने से पहले WhatsApp पर अपने ऑर्डर का कुल योग सुनिश्चित करें।");
+      const lb=document.querySelector('label[for="pay-utr"]');if(lb)lb.textContent="12 अंकों का UPI UTR / संदर्भ संख्या";
+    })();
+</script>
 </body>
 </html>

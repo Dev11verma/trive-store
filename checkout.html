@@ -268,7 +268,7 @@
       </div>
 
       <div id="co-errors" role="alert" aria-live="polite" style="display:none;max-width:720px;margin:18px auto 0;background:rgba(179,35,42,.08);border:1px solid #B3232A;color:#7A1F24;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.7;"></div><p style="text-align:center;margin-top:14px;"><button type="button" id="co-clear-saved" style="background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;">Clear saved details from this device</button></p><p id="co-eta" style="text-align:center;font-size:13px;color:var(--muted);margin-top:16px;"></p><div class="cta-wrap">
-        <button type="submit" class="btn-complete">COMPLETE ORDER</button>
+        <button type="submit" class="btn-complete" id="co-submit">COMPLETE ORDER</button>
       </div>
     </form>    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px;">
       <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support.trive@gmail.com&su=TRIV%C3%89%20Order%20Support" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;border:1px solid rgba(34,29,25,.28);border-radius:6px;background:rgba(255,255,255,.45);color:#221D19;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.06em;">✉ support.trive@gmail.com</a>
@@ -276,7 +276,7 @@
     </div>
   </div>
   <script src="products.js"></script>
-  <script src="trive-config.js?v=round8"></script>
+  <script src="trive-config.js?v=round9"></script>
   <script>
     const MIN_COUPON_SUBTOTAL = 2500;
     function safeParse(v,f){try{const x=JSON.parse(v||"");return x==null?f:x;}catch(e){return f;}}
@@ -405,8 +405,9 @@
       if(!/^[1-9]\d{5}$/.test(v("co-pin")))errors.push(["co-pin","Please enter a valid 6-digit PIN code."]);
       return errors;
     }
+    let coSubmitting=false;
     function proceedToPayment(e) {
-      e.preventDefault();
+      e.preventDefault(); if(coSubmitting)return;
       const errBox=document.getElementById("co-errors");
       if (!bag.length) { errBox.style.display="block"; errBox.textContent="Your bag is empty. Please add a product before checkout."; return; }
       const errors=validateCheckout();
@@ -445,8 +446,12 @@
         pin: document.getElementById("co-pin").value.trim()
       };
       localStorage.setItem("trive_shipping", JSON.stringify(ship));
+      coSubmitting=true; const sb=document.getElementById("co-submit"); sb.disabled=true; sb.textContent="PLEASE WAIT…";
+      const fingerprint=JSON.stringify({mode,total,items:bag.map(i=>[i.id,i.color,i.size,i.quantity]),phone:ship.phone});
+      const prev=safeParse(localStorage.getItem("trive_payment_draft"),null);
+      const stableOrderId=(prev&&prev.fingerprint===fingerprint&&prev.orderId)?prev.orderId:("TV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase());
       localStorage.setItem("trive_payment_draft", JSON.stringify({
-        orderId: "TV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+        orderId: stableOrderId, fingerprint,
         mode,
         subtotal: sub,
         couponCode: coupon.valid ? coupon.code : "",
@@ -460,6 +465,17 @@
     }
     document.getElementById("co-eta").textContent = deliveryEstimateText();
     document.getElementById("co-clear-saved").addEventListener("click",()=>{["trive_shipping","trive_payment_draft"].forEach(k=>localStorage.removeItem(k));["name","email","phone","addr","city","state","pin"].forEach(k=>{const el=document.getElementById("co-"+k);if(el)el.value="";});document.getElementById("co-clear-saved").textContent="Saved details cleared";});
+
+    // Hindi (Devanagari) for checkout headings/labels, follows homepage toggle
+    (function(){if(localStorage.getItem("trive_lang")!=="hi")return;document.documentElement.lang="hi";
+      const map={".page-title":"चेकआउट",".top-back":"← स्टोर पर वापस जाएँ"};
+      Object.entries(map).forEach(([s,v])=>{const el=document.querySelector(s);if(el)el.textContent=v;});
+      const labels={"co-name":"पूरा नाम","co-email":"ईमेल","co-phone":"मोबाइल (WhatsApp)","co-addr":"पता","co-city":"शहर","co-state":"राज्य","co-pin":"पिन कोड","co-mode":"भुगतान का तरीका","co-coupon":"कूपन कोड"};
+      Object.entries(labels).forEach(([id,v])=>{const el=document.querySelector('label[for="'+id+'"]');if(el)el.textContent=v;});
+      const secs=document.querySelectorAll(".sec-lbl");["संपर्क","डिलीवरी","भुगतान"].forEach((v,i)=>{if(secs[i])secs[i].textContent=v;});
+      const h=document.querySelector(".summary-card h2");if(h)h.textContent="ऑर्डर सारांश";
+      const sb=document.getElementById("co-submit");if(sb&&!coSubmitting)sb.textContent="ऑर्डर पूरा करें";
+    })();
     renderSummary();
     if (bag.length && window.triveTrack) window.triveTrack("InitiateCheckout", { value: getSubtotal(), ids: bag.map(i => i.id), numItems: bag.reduce((s,i)=>s+(Number(i.quantity)||1),0) });
   </script>
