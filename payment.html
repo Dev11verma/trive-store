@@ -65,7 +65,7 @@
       <div style="font-size:34px;color:var(--vermilion);">✓</div>
       <h2 style="font-family:'Cinzel',serif;font-size:22px;letter-spacing:.1em;margin:8px 0;">ORDER CONFIRMED</h2>
       <p id="done-msg" style="font-size:14px;color:var(--muted);margin-bottom:20px;"></p>
-      <a id="done-wa" href="#" target="_blank" rel="noopener noreferrer" style="display:block;background:#25D366;color:#111;border-radius:6px;padding:15px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-bottom:10px;">💬 WhatsApp par order confirm karo</a>
+      <a id="done-wa" href="#" target="_blank" rel="noopener noreferrer" style="display:block;background:#25D366;color:#111;border-radius:6px;padding:15px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-bottom:10px;">💬 Confirm your order on WhatsApp</a>
       <a href="index.html" class="btn-vermilion" style="display:inline-block;text-decoration:none;">RETURN TO STORE</a>
     </div>
 
@@ -118,7 +118,7 @@
       if (!draft) return;
       const utrRaw = (document.getElementById("pay-utr")?.value || "").trim();
       if (draft.mode === "UPI" && !/^\d{12}$/.test(utrRaw)) {
-        alert("UTR zaroori hai bhai — UPI payment ke baad jo 12-digit UTR / Ref No. mila hai, wo daalo. Bina UTR order confirm nahi hoga. (A valid 12-digit UTR is required for UPI orders.)");
+        alert("A valid 12-digit UTR is required. Please enter the UTR / reference number from your UPI payment. Your order cannot be confirmed without it.");
         document.getElementById("pay-utr")?.focus();
         return;
       }
@@ -153,12 +153,12 @@
         const finalOid = data.orderId || oid;
         document.getElementById("done-msg").textContent = `Order ID: #${finalOid} • Delivery to: ${draft.shipping.city} (${draft.shipping.pin}) • Payment: ${draft.mode} • Total: ₹${draft.total}`;
         const waLines = (draft.items || []).map(i => `- ${i.name} (${i.color || "Standard"} / ${i.size || "L"}) x${i.quantity || 1} — ₹${i.price * (i.quantity || 1)}`);
-        const waText = encodeURIComponent(`Hi TRIVÉ! Mera order confirm kar do 🙏\nOrder ID: #${finalOid}\nNaam: ${draft.shipping.name}\nItems:\n${waLines.join("\n")}\nTotal: ₹${draft.total} • Payment: ${draft.mode}${draft.mode === "UPI" ? " • UTR: " + utr : ""}\nDelivery: ${draft.shipping.city} (${draft.shipping.pin})`);
+        const waText = encodeURIComponent(`Hi TRIVÉ! Please confirm my order 🙏\nOrder ID: #${finalOid}\nName: ${draft.shipping.name}\nItems:\n${waLines.join("\n")}\nTotal: ₹${draft.total} • Payment: ${draft.mode}${draft.mode === "UPI" ? " • UTR: " + utr : ""}\nDelivery: ${draft.shipping.city} (${draft.shipping.pin})`);
         document.getElementById("done-wa").href = `https://wa.me/919202142350?text=${waText}`;
       } catch (err) {
         confirmBtn.disabled = false;
         confirmBtn.textContent = "CONFIRM & PLACE ORDER";
-        alert("Order submit nahi ho paya: " + err.message + " — please WhatsApp par order details bhej do, hum manually confirm kar denge.");
+        alert("Your order could not be submitted: " + err.message + " — please send your order details on WhatsApp and we will confirm it manually.");
       }
     });
   </script>
