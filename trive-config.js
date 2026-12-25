@@ -1,16 +1,22 @@
-/* TRIVÉ storefront configuration + tracking + Razorpay scaffold.
+/* TRIVÉ storefront configuration + tracking + PayU scaffold.
    ---------------------------------------------------------------
-   TOMORROW (26 Dec 2026) Dev provides ONLY:
-     - razorpayKeyId : Razorpay "Key ID" (starts with rzp_test_ or rzp_live_)
-     - metaPixelId   : Meta Pixel ID (numbers only, from Events Manager)
-   Paste them between the quotes below and push. Nothing else changes.
-   The Razorpay SECRET key must NEVER be put in this file, any frontend
-   file, or chat. It lives only in the Cloudflare Worker backend, which
-   creates orders and verifies payment signatures (see audit report).
-   While both values are empty, the store behaves exactly as before:
-   no Razorpay script, no Meta Pixel script, zero extra network calls. */
+   Dev made a PayU account (25 Dec 2026) instead of Razorpay.
+   To activate, fill ONLY:
+     - payuMerchantKey : PayU "Merchant Key" (public identifier, safe here)
+     - payuMode        : "test" first, then "live" after a successful test
+     - metaPixelId     : Meta Pixel ID (numbers only, from Events Manager)
+   The PayU SALT is SECRET. It must NEVER be put in this file, any
+   frontend file, the repo, or chat. It lives only in the Cloudflare
+   Worker backend as a secret, which creates the SHA-512 hash and
+   verifies PayU's response hash (see audit report for the contract
+   and ready-to-paste Worker code).
+   While payuMerchantKey is empty, the store behaves exactly as before:
+   no PayU button, no PayU calls, no Meta Pixel script. The existing
+   UPI QR + 12-digit UTR and COD flows are untouched. */
 window.TRIVE_CONFIG = {
-  razorpayKeyId: "",
+  paymentProvider: "payu",
+  payuMerchantKey: "",
+  payuMode: "test",
   metaPixelId: "",
   gaMeasurementId: "G-272VM2K95T",
   apiBase: "https://trive-api.abhayvermasoni604.workers.dev"
@@ -76,65 +82,77 @@ window.TRIVE_CONFIG = {
     } catch (e) { /* ignore */ }
   };
 
-  /* ---- Razorpay scaffold ----
-     window.triveRazorpayReady() -> true only when a Key ID is configured.
-     window.trivePayWithRazorpay({ amountRupees, name, email, phone, receipt })
-       1. Asks the Worker backend to create a Razorpay order
-          (POST {apiBase}/api/razorpay/order {amount: paise, currency, receipt})
-          -> expects { orderId: "order_..." }.
-       2. Loads Razorpay Checkout.js (only now, only if key present) and opens it.
-       3. Resolves with { razorpay_order_id, razorpay_payment_id, razorpay_signature }
-          for the backend to verify (POST {apiBase}/api/razorpay/verify).
-     Rejects with a readable Error on cancel/failure/backend-missing so the
-     page can fall back to the existing UPI QR + UTR flow. */
-  window.triveRazorpayReady = function () { return !!(cfg.razorpayKeyId && cfg.razorpayKeyId.trim()); };
+  /* ---- PayU scaffold (hosted checkout) ----
+     window.trivePayuReady() -> true only when a Merchant Key is configured.
+     window.trivePayWithPayU({ amountRupees, name, email, phone, productinfo, txnid })
+       1. Asks the Worker backend for the SHA-512 hash
+          (POST {apiBase}/api/payu/hash {txnid, amount, productinfo, firstname, email, phone})
+          -> expects { hash: "...", key, txnid, amount, productinfo, firstname, email, phone, surl, furl }.
+          The Salt stays in the Worker; the browser never sees it.
+       2. Builds a hidden form and submits it to PayU hosted checkout
+          (test: https://test.payu.in/_payment, live: https://secure.payu.in/_payment).
+       3. PayU POSTs the result to the Worker return endpoint
+          ({apiBase}/api/payu/return), which verifies the reverse hash
+          server-side and redirects back to payment.html?payu=success|failure
+          with the PayU response fields. payment.html then re-checks via
+          POST {apiBase}/api/payu/verify before placing the order.
+     Rejects with a readable Error if not configured / backend missing, so
+     the page falls back to the existing UPI QR + UTR flow. */
+  window.trivePayuReady = function () {
+    return cfg.paymentProvider === "payu" && !!(cfg.payuMerchantKey && cfg.payuMerchantKey.trim());
+  };
+  window.trivePayuAction = function () {
+    return cfg.payuMode === "live" ? "https://secure.payu.in/_payment" : "https://test.payu.in/_payment";
+  };
 
-  function loadRazorpayScript() {
-    return new Promise(function (resolve, reject) {
-      if (window.Razorpay) return resolve();
-      var s = document.createElement("script");
-      s.src = "https://checkout.razorpay.com/v1/checkout.js";
-      s.onload = resolve;
-      s.onerror = function () { reject(new Error("Razorpay checkout could not load. Please use the UPI QR option below.")); };
-      document.head.appendChild(s);
-    });
-  }
-
-  window.trivePayWithRazorpay = function (opts) {
+  window.trivePayWithPayU = function (opts) {
     opts = opts || {};
-    if (!window.triveRazorpayReady()) return Promise.reject(new Error("Razorpay is not configured yet."));
-    var amountPaise = Math.round(Number(opts.amountRupees) * 100);
-    if (!amountPaise || amountPaise < 100) return Promise.reject(new Error("Invalid payment amount."));
-    return fetch(cfg.apiBase + "/api/razorpay/order", {
+    if (!window.trivePayuReady()) return Promise.reject(new Error("PayU is not configured yet."));
+    var amount = Number(opts.amountRupees);
+    if (!amount || amount < 1) return Promise.reject(new Error("Invalid payment amount."));
+    var payload = {
+      key: cfg.payuMerchantKey.trim(),
+      txnid: opts.txnid || ("TV" + Date.now().toString(36).toUpperCase()),
+      amount: amount.toFixed(2),
+      productinfo: (opts.productinfo || "TRIVE order").slice(0, 100),
+      firstname: (opts.name || "Customer").split(" ")[0],
+      email: opts.email || "",
+      phone: String(opts.phone || "").replace(/\D/g, "").slice(-10)
+    };
+    return fetch(cfg.apiBase + "/api/payu/hash", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount: amountPaise, currency: "INR", receipt: opts.receipt || ("TV-" + Date.now()) })
+      body: JSON.stringify(payload)
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok || !data.orderId) throw new Error(data.error || "Payment order could not be created. Please use the UPI QR option below.");
-        return data.orderId;
+        if (!res.ok || !data.hash) throw new Error(data.error || "Secure payment could not start. Please use the UPI QR option below.");
+        return data;
       });
-    }).then(function (orderId) {
-      return loadRazorpayScript().then(function () { return orderId; });
-    }).then(function (orderId) {
-      return new Promise(function (resolve, reject) {
-        var rzp = new window.Razorpay({
-          key: cfg.razorpayKeyId.trim(),
-          amount: amountPaise,
-          currency: "INR",
-          name: "TRIVÉ",
-          description: opts.description || "TRIVÉ order",
-          order_id: orderId,
-          prefill: { name: opts.name || "", email: opts.email || "", contact: opts.phone || "" },
-          theme: { color: "#8C6A12" },
-          handler: function (resp) { resolve(resp); },
-          modal: { ondismiss: function () { reject(new Error("Payment window closed. You can pay with the UPI QR option below.")); } }
-        });
-        rzp.on("payment.failed", function (resp) {
-          reject(new Error((resp && resp.error && resp.error.description) || "Payment failed. Please try the UPI QR option below."));
-        });
-        rzp.open();
+    }).then(function (data) {
+      var fields = {
+        key: data.key || payload.key,
+        txnid: data.txnid || payload.txnid,
+        amount: data.amount || payload.amount,
+        productinfo: data.productinfo || payload.productinfo,
+        firstname: data.firstname || payload.firstname,
+        email: data.email || payload.email,
+        phone: data.phone || payload.phone,
+        surl: data.surl || (cfg.apiBase + "/api/payu/return"),
+        furl: data.furl || (cfg.apiBase + "/api/payu/return"),
+        hash: data.hash
+      };
+      var form = document.createElement("form");
+      form.method = "POST";
+      form.action = window.trivePayuAction();
+      form.style.display = "none";
+      Object.keys(fields).forEach(function (name) {
+        var input = document.createElement("input");
+        input.type = "hidden"; input.name = name; input.value = fields[name];
+        form.appendChild(input);
       });
+      document.body.appendChild(form);
+      form.submit(); // browser leaves for PayU hosted checkout
+      return fields; // (page unloads; kept for testability)
     });
   };
 })();

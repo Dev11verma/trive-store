@@ -58,8 +58,8 @@
         <strong>Cash on Delivery (COD)</strong> — Pay <span id="cod-big">₹0</span> at your doorstep (+₹149 handling included).
       </div>
 
-      <button type="button" id="razorpay-btn" class="btn-vermilion" style="display:none;background:#181512;">PAY SECURELY — UPI / CARD / NETBANKING</button>
-      <p id="razorpay-note" style="display:none;font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">Secure payment powered by Razorpay. Or pay with the UPI QR above and enter your UTR.</p>
+      <button type="button" id="payu-btn" class="btn-vermilion" style="display:none;background:#181512;">PAY SECURELY — UPI / CARD / NETBANKING</button>
+      <p id="payu-note" style="display:none;font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">Secure payment powered by PayU. Or pay with the UPI QR above and enter your UTR.</p>
       <button type="button" id="confirm-btn" class="btn-vermilion">CONFIRM &amp; PLACE ORDER</button>
     </div>
 
@@ -100,9 +100,9 @@
       } else {
         document.getElementById("cod-panel").style.display = "block";
       }
-      if (draft.mode === "UPI" && window.triveRazorpayReady && window.triveRazorpayReady()) {
-        document.getElementById("razorpay-btn").style.display = "block";
-        document.getElementById("razorpay-note").style.display = "block";
+      if (draft.mode === "UPI" && window.trivePayuReady && window.trivePayuReady()) {
+        document.getElementById("payu-btn").style.display = "block";
+        document.getElementById("payu-note").style.display = "block";
       }
     }
 
@@ -121,43 +121,64 @@
       return data;
     }
 
-    const razorpayBtn = document.getElementById("razorpay-btn");
-    if (razorpayBtn) razorpayBtn.addEventListener("click", async function () {
+    const payuBtn = document.getElementById("payu-btn");
+    if (payuBtn) payuBtn.addEventListener("click", async function () {
       if (!draft) return;
-      razorpayBtn.disabled = true;
-      razorpayBtn.textContent = "OPENING SECURE PAYMENT...";
+      payuBtn.disabled = true;
+      payuBtn.textContent = "OPENING SECURE PAYMENT...";
       try {
-        const resp = await window.trivePayWithRazorpay({
+        // Hash is created by the Worker backend (Salt never reaches the browser).
+        // The form then submits to PayU hosted checkout; PayU returns via the
+        // Worker, which verifies the response hash server-side.
+        await window.trivePayWithPayU({
           amountRupees: draft.total,
           name: draft.shipping.name, email: draft.shipping.email, phone: draft.shipping.phone,
-          description: "TRIVÉ order — " + (draft.items || []).map(i => i.name).join(", "),
-          receipt: "TV-" + Date.now().toString(36).toUpperCase()
+          productinfo: "TRIVE order - " + (draft.items || []).map(i => i.name).join(", "),
+          txnid: "TV" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase()
         });
-        // Backend verifies the signature with the secret key (never in frontend).
-        const v = await postOrder(window.TRIVE_CONFIG.apiBase + "/api/razorpay/verify", resp);
-        if (!v || v.verified !== true) throw new Error("Payment verification failed. Please contact us on WhatsApp with your payment ID: " + resp.razorpay_payment_id);
-        window.__rzpVerified = resp;
-        confirmBtn.click();
       } catch (err) {
-        alert(err.message || "Payment could not be completed. Please use the UPI QR option.");
-      } finally {
-        razorpayBtn.disabled = false;
-        razorpayBtn.textContent = "PAY SECURELY — UPI / CARD / NETBANKING";
+        payuBtn.disabled = false;
+        payuBtn.textContent = "PAY SECURELY — UPI / CARD / NETBANKING";
+        alert(err.message || "Payment could not be started. Please use the UPI QR option.");
       }
     });
+
+    // Return from PayU (via Worker /api/payu/return, which already verified
+    // the reverse hash). Re-verify server-side before placing the order:
+    // the order is marked paid ONLY if /api/payu/verify confirms it.
+    (async function handlePayuReturn() {
+      const params = new URLSearchParams(location.search);
+      if (!params.get("payu") || !draft) return;
+      history.replaceState(null, "", location.pathname);
+      if (params.get("payu") !== "success") {
+        alert("Payment was not completed. You can try again, or pay with the UPI QR and enter your UTR.");
+        return;
+      }
+      const fields = {};
+      ["txnid", "amount", "productinfo", "firstname", "email", "status", "hash", "mihpayid", "mode", "udf1", "udf2", "udf3", "udf4", "udf5", "additionalCharges"].forEach(k => { if (params.get(k)) fields[k] = params.get(k); });
+      try {
+        const v = await postOrder(window.TRIVE_CONFIG.apiBase + "/api/payu/verify", fields);
+        if (!v || v.verified !== true || fields.status !== "success") throw new Error("verification failed");
+        if (Math.abs(Number(fields.amount) - Number(draft.total)) > 0.01) throw new Error("amount mismatch");
+        window.__payuVerified = fields;
+        confirmBtn.click();
+      } catch (err) {
+        alert("We could not verify this payment automatically. Please do not pay again — send your payment reference on WhatsApp and we will confirm your order manually.");
+      }
+    })();
 
     confirmBtn.addEventListener("click", async function () {
       if (!draft) return;
       if (draft.mode === "COD" && (draft.items || []).some(i => i.sku === "TRV-CUSTOM-01")) { alert("Custom Atelier pieces are available on UPI Prepaid only. Please go back to checkout and choose UPI Prepaid."); return; }
       const utrRaw = (document.getElementById("pay-utr")?.value || "").trim();
-      if (draft.mode === "UPI" && !window.__rzpVerified && !/^\d{12}$/.test(utrRaw)) {
+      if (draft.mode === "UPI" && !window.__payuVerified && !/^\d{12}$/.test(utrRaw)) {
         alert("A valid 12-digit UTR is required. Please enter the UTR / reference number from your UPI payment. Your order cannot be confirmed without it.");
         document.getElementById("pay-utr")?.focus();
         return;
       }
       confirmBtn.disabled = true;
       confirmBtn.textContent = "PLACING ORDER...";
-      const utr = draft.mode === "COD" ? "COD" : (window.__rzpVerified ? "RZP:" + window.__rzpVerified.razorpay_payment_id : utrRaw);
+      const utr = draft.mode === "COD" ? "COD" : (window.__payuVerified ? "PAYU:" + (window.__payuVerified.mihpayid || window.__payuVerified.txnid) : utrRaw);
       const oid = "TV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       const payload = {
         orderId: oid,
