@@ -166,7 +166,9 @@
         let data = {};
         try { data = JSON.parse(text); } catch (e) {}
         if (!res.ok || data.success === false) {
-          throw new Error(data.error || `HTTP ${res.status}`);
+          const err = new Error(data.error || `HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
         }
         return data;
       } finally {
@@ -242,9 +244,16 @@
         address: { street: draft.shipping.addr, city: draft.shipping.city, state: draft.shipping.state, pincode: draft.shipping.pin },
         product: { name: draft.items[0]?.name || "TRIVE Drop 01", sku: draft.items[0]?.sku || "TRV-01", price: draft.total },
         items: draft.items,
+        subtotal: draft.subtotal,
+        couponCode: draft.couponCode || "",
+        discount: draft.discount,
+        fee: draft.fee,
         totalAmount: draft.total,
         paymentMode: draft.mode,
-        utr
+        utr,
+        // PayU response fields let the backend re-verify the reverse hash
+        // and amount server-side before recording the order as paid.
+        payu: window.__payuVerified || undefined
       };
 
       try {
@@ -252,6 +261,10 @@
         try {
           data = await postOrder("https://trive-api.abhayvermasoni604.workers.dev/api/order", payload);
         } catch (primaryErr) {
+          // Fall back only when the primary backend is unreachable or failing
+          // (network error / 5xx). A 4xx validation or payment-verification
+          // rejection must not be bypassed through the fallback backend.
+          if (primaryErr && primaryErr.status && primaryErr.status < 500) throw primaryErr;
           data = await postOrder("https://trive-api.onrender.com/api/order", payload); // fallback backend
         }
 
