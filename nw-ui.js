@@ -448,7 +448,6 @@ function mountShell() {
   <div class="nw-review-cta"><div><strong data-i18n="addReviewTitle">Wore it? Loved it? Add your review.</strong><p data-i18n="addReviewNote">Send your photo and a few honest words. Photo reviews may be featured here — with your face hidden if you wish.</p></div><div class="nw-review-actions"><a class="nw-btn nw-review-wa" href="${reviewWa}" target="_blank" rel="noopener noreferrer" data-i18n="addReviewBtn">Add Your Review on WhatsApp</a><a class="nw-btn ghost" href="mailto:support.trive@gmail.com?subject=My%20TRIV%C3%89%20Review" data-i18n="addReviewEmail">Review by Email</a></div></div>
   <p class="nw-review-honesty">We show delivery photos here instead of written testimonials we cannot verify on this page. New photo reviews are added only with the customer&rsquo;s permission.</p></div>`;
   renderFaq();
-  if(!silent && typeof PRODUCTS!=="undefined"){ renderCatalogs(); renderDrop02(); renderComingSoon(); renderBag(); renderWishlist(); if(document.getElementById("cust-garment")) updateCustomPreview(); }
   document.getElementById("root-story").innerHTML = `<div class="nw-sec">
     <div style="text-align:center;max-width:820px;margin:0 auto 36px;">
       <span style="font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;" data-i18n="storyEyebrow">Our Story</span>
@@ -990,6 +989,7 @@ function applyLang(lang, silent){
   renderFaq();
   const cb=document.getElementById("nw-coming-btn"), cw=document.getElementById("nw-coming-wrap");
   if(cb&&cw) cb.textContent = cw.hidden ? (lang==="hi" ? "आने वाला संग्रह देखें" : "See What's Coming") : (lang==="hi" ? "छिपाएँ" : "Hide");
+  if(!silent && typeof PRODUCTS!=="undefined"){ renderCatalogs(); renderDrop02(); renderComingSoon(); renderBag(); renderWishlist(); if(document.getElementById("cust-garment")) updateCustomPreview(); }
 }
 function toggleLang(){
   const cur = localStorage.getItem("trive_lang") || "en";
