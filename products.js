@@ -15,8 +15,8 @@ const PRODUCTS = [
         "name": "Pure White",
         "hex": "#f8fafc",
         "images": [
-          "assets/tagged/trophy-collector-front.svg",
-          "assets/tagged/trophy-collector-back.svg"
+          "assets/tagged/trophy-collector-back.svg",
+          "assets/tagged/trophy-collector-front.svg"
         ]
       }
     ]
