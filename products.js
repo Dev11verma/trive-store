@@ -1,6 +1,27 @@
 // TRIVÉ Complete Product Catalog & Global State
 const PRODUCTS = [
   {
+    "id": "trophy-collector-hoodie-01",
+    "name": "Trophy Collector // Heavyweight Hoodie",
+    "price": 1699,
+    "originalPrice": 2299,
+    "gender": "unisex",
+    "category": "hoodie",
+    "sku": "TRV-TRP-01",
+    "tag": "Drop 01 // New Arrival",
+    "desc": "Heavyweight white hoodie with trophy silhouettes across the chest and a bold back print: From Ticket Collector to Trophy Collector. Oversized streetwear fit with roomy hood and kangaroo pocket.",
+    "colors": [
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/tagged/trophy-collector-front.svg",
+          "assets/tagged/trophy-collector-back.svg"
+        ]
+      }
+    ]
+  },
+  {
     "id": "deal-01",
     "name": "You Can't Please Everyone // Acid Wash Hoodie",
     "price": 1499,
