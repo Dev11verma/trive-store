@@ -62,8 +62,15 @@ const PRODUCTS = [
     "category": "t-shirt",
     "sku": "TRV-CREST-01",
     "tag": "Drop 01 // New Arrival",
-    "desc": "Crewneck sweatshirt with a small TRIVÉ crest emblem on the chest. Clean minimal front, ribbed cuffs and hem, relaxed streetwear fit across six colourways.",
+    "desc": "Crewneck sweatshirt with a small TRIVÉ crest emblem on the chest. Clean minimal front, ribbed cuffs and hem, relaxed streetwear fit across seven colourways.",
     "colors": [
+      {
+        "name": "Pure White",
+        "hex": "#f8fafc",
+        "images": [
+          "assets/tagged/crest-sweatshirt-white.svg"
+        ]
+      },
       {
         "name": "Lavender Lilac",
         "hex": "#c4b5fd",
