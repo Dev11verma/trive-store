@@ -205,7 +205,7 @@ const PRODUCTS = [
         "hex": "#18181b",
         "images": [
           "assets/PATTERN/11.png",
-          "assets/PATTERN/11.png"
+          "assets/tagged/break-pattern-front.svg"
         ]
       },
       {
