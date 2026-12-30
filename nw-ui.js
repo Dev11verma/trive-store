@@ -436,6 +436,7 @@ function mountShell() {
     document.getElementById("root-coming-soon").innerHTML = `<div class="nw-sec"><div class="nw-sec-head"><div><span class="nw-eyebrow" data-i18n="comingSoonEyebrow">The Next Archive</span><h2 data-i18n="hComingSoon">COMING SOON</h2></div><span class="nw-sec-sub" data-i18n="comingSoonSub">Drop 03 is in the works. Preview what is arriving next.</span></div><div style="text-align:center;margin:6px 0 4px;"><button type="button" class="nw-btn" id="nw-coming-btn" aria-expanded="false" aria-controls="nw-coming-wrap" onclick="toggleComingSoon()">See What's Coming</button></div><div id="nw-coming-wrap" class="nw-coming-wrap" hidden><div class="nw-grid" id="nw-coming-grid" style="margin-top:26px;"></div></div></div>`;
   }
   const reviewPhotos = [
+    ["assets/reviews/review-trive-hoodie-worn.svg", "Worn by a customer — TRIVÉ hoodie fit"],
     ["assets/reviews/review-panda-hoodie.svg", "Delivered — acid-wash hoodie with back artwork"],
     ["assets/reviews/review-custom-back-print.svg", "Delivered — custom back-print hoodie"],
     ["assets/reviews/review-black-hoodie-front.svg", "Delivered — black hoodie, front print detail"],
