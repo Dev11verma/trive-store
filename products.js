@@ -18,6 +18,38 @@ const PRODUCTS = [
           "assets/tagged/trophy-collector-back.svg",
           "assets/tagged/trophy-collector-front.svg"
         ]
+      },
+      {
+        "name": "Bottle Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/tagged/trophy-collector-green-back.svg",
+          "assets/tagged/trophy-collector-green-front.svg"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/tagged/trophy-collector-navy-back.svg",
+          "assets/tagged/trophy-collector-navy-front.svg"
+        ]
+      },
+      {
+        "name": "Maroon",
+        "hex": "#4a252c",
+        "images": [
+          "assets/tagged/trophy-collector-maroon-back.svg",
+          "assets/tagged/trophy-collector-maroon-front.svg"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/tagged/trophy-collector-black-back.svg",
+          "assets/tagged/trophy-collector-black-front.svg"
+        ]
       }
     ]
   },
