@@ -54,6 +54,61 @@ const PRODUCTS = [
     ]
   },
   {
+    "id": "trive-crest-sweatshirt-01",
+    "name": "TRIVÉ Crest // Sweatshirt",
+    "price": 1299,
+    "originalPrice": 1899,
+    "gender": "unisex",
+    "category": "t-shirt",
+    "sku": "TRV-CREST-01",
+    "tag": "Drop 01 // New Arrival",
+    "desc": "Crewneck sweatshirt with a small TRIVÉ crest emblem on the chest. Clean minimal front, ribbed cuffs and hem, relaxed streetwear fit across six colourways.",
+    "colors": [
+      {
+        "name": "Lavender Lilac",
+        "hex": "#c4b5fd",
+        "images": [
+          "assets/tagged/crest-sweatshirt-lavender.svg"
+        ]
+      },
+      {
+        "name": "Blush Pink",
+        "hex": "#f9a8d4",
+        "images": [
+          "assets/tagged/crest-sweatshirt-pink.svg"
+        ]
+      },
+      {
+        "name": "Maroon",
+        "hex": "#4a252c",
+        "images": [
+          "assets/tagged/crest-sweatshirt-maroon.svg"
+        ]
+      },
+      {
+        "name": "Bottle Green",
+        "hex": "#14532d",
+        "images": [
+          "assets/tagged/crest-sweatshirt-green.svg"
+        ]
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1e293b",
+        "images": [
+          "assets/tagged/crest-sweatshirt-navy.svg"
+        ]
+      },
+      {
+        "name": "Onyx Black",
+        "hex": "#18181b",
+        "images": [
+          "assets/tagged/crest-sweatshirt-black.svg"
+        ]
+      }
+    ]
+  },
+  {
     "id": "deal-01",
     "name": "You Can't Please Everyone // Acid Wash Hoodie",
     "price": 1499,
